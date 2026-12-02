@@ -240,6 +240,19 @@ LAYOUT BAYER (2 códigos APILADOS en la columna "Código de producto") — CRÍT
   OJO: el código de arriba a veces también tiene 7 dígitos (ej. "4480949" arriba,
   "9549749" abajo): el C.N. sigue siendo el de ABAJO.
 
+LAYOUT HARTMANN (cabecera "CN / Cod.Art.Cliente" + "Codigo PH-Art./BODE REF-No.") — CRÍTICO:
+- La PRIMERA columna ("CN / Cod.Art.Cliente") es el C.N. español (6 dígitos):
+  va a "nationalCode". La segunda columna ("Codigo PH-Art./BODE REF-No.") trae
+  DOS códigos internos de Hartmann apilados (ej. "9251621" y debajo "925162"):
+  NO son C.N. aunque tengan 6-7 dígitos. Aquí NO aplica la regla Bayer de "el
+  de abajo es el C.N.". El de arriba va a "code".
+  Ejemplo: "232629  9251621  Thermoval Rapid P1  96  9,3800  3,5644  342,18"
+           "        925162"
+  Salida correcta: nationalCode="232629", code="9251621",
+  codes=["232629", "9251621", "925162"].
+- Una fila sin CN en la primera columna (ej. "852424 Expositor ..." empezando
+  en la segunda columna) lleva nationalCode="".
+
 LAYOUT HARTMANN (etiqueta "Dto. por articulo -XX,00%") — IMPORTANTE:
 - Otros proveedores (Hartmann/Peha-soft) usan un formato donde cada ítem trae
   columnas "Precio Bruto Unit EUR" y "Precio Neto Unit EUR" separadas. El
@@ -306,7 +319,23 @@ const RESPONSE_SCHEMA = {
           netUnitPrice: { type: 'number' },
           freeUnits: { type: 'number' },
         },
-        required: ['description', 'quantity', 'unitPrice'],
+        // NOTE: códigos obligatorios (vacío si no hay): opcionales, Gemini a veces
+        // los omitía en TODAS las líneas (Hartmann 6261886886) y nada cruzaba.
+        required: ['nationalCode', 'codes', 'description', 'quantity', 'unitPrice'],
+        propertyOrdering: [
+          'nationalCode',
+          'codes',
+          'code',
+          'ean',
+          'description',
+          'quantity',
+          'unitPrice',
+          'discount',
+          'invoiceDiscount',
+          'discountAmount',
+          'netUnitPrice',
+          'freeUnits',
+        ],
       },
     },
   },
