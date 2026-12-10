@@ -47,6 +47,11 @@ Vienen en muchos formatos; adáptate. Extrae cabecera y TODAS las líneas
   vacío y "28" en Dto. Factura → discount=0, invoiceDiscount=28). No los sumes tú:
   devuélvelos por separado, el sistema los combina. Si el proveedor solo tiene una
   columna de descuento, deja invoiceDiscount vacío o 0.
+- "discountSteps" = lista con CADA porcentaje de descuento de ESA línea por
+  separado y en el orden en que aparece (varias columnas de descuento en la misma
+  fila, ej. "DTO1-%  DTO1-%" con 29,00 y 30,00 → [29, 30]; filas "Descuento del
+  20.00%" + "Descuento del 1.50%" → [20, 1.5]). Si solo hay uno → [29]. Si no hay
+  descuento → []. Esto NO cambia cómo rellenas "discount": rellena los dos.
 - "discountAmount" = importe absoluto en € del descuento de ESA línea, siempre
   positivo (aunque en el PDF venga con signo -). Es el número que aparece a la
   derecha del porcentaje en la línea B ("10,00% -7,60" → discountAmount = 7,60).
@@ -315,6 +320,7 @@ const RESPONSE_SCHEMA = {
           unitPrice: { type: 'number' },
           discount: { type: 'number' },
           invoiceDiscount: { type: 'number' },
+          discountSteps: { type: 'array', items: { type: 'number' } },
           discountAmount: { type: 'number' },
           netUnitPrice: { type: 'number' },
           freeUnits: { type: 'number' },
@@ -332,6 +338,7 @@ const RESPONSE_SCHEMA = {
           'unitPrice',
           'discount',
           'invoiceDiscount',
+          'discountSteps',
           'discountAmount',
           'netUnitPrice',
           'freeUnits',
@@ -352,6 +359,7 @@ const lineSchema = z.object({
   unitPrice: z.number(),
   discount: z.number().optional(),
   invoiceDiscount: z.number().optional(),
+  discountSteps: z.array(z.number()).optional(),
   discountAmount: z.number().optional(),
   netUnitPrice: z.number().optional(),
   freeUnits: z.number().optional(),

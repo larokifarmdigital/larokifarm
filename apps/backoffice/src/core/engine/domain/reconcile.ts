@@ -1,5 +1,6 @@
 import { descriptionMatches } from './descriptionMatch';
 import { dropBorrowedCodes } from './dropBorrowedCodes';
+import { applyCascadeDiscount, usesCascadeDiscounts } from './cascadeDiscounts';
 import { cleanAlt, cleanNationalCode, cnCandidates, combineDiscounts, parseNumber, rescueNationalCode } from './numbers';
 import type {
   DeliveryNoteData,
@@ -156,8 +157,10 @@ export function reconcile(deliveryNote: DeliveryNoteData, order: OrderData): Rec
     false,
   );
 
+  const cascade = usesCascadeDiscounts(deliveryNote.supplier, order.supplierName);
   const deliveryItems = group(
-    dropBorrowedCodes(deliveryNote.lines, order.lines).map((l) => {
+    dropBorrowedCodes(deliveryNote.lines, order.lines).map((raw) => {
+      const l = cascade ? applyCascadeDiscount(raw) : raw;
       // Caso Bayer y similares: la celda "Código de producto" trae 2 códigos apilados
       // (interno + C.N.) y Gemini no siempre elige bien el C.N. Todos los códigos de la línea
       // (code, ean y la lista `codes`) pasan a cnAlts: findMatch los prueba tras el cn principal.

@@ -145,11 +145,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-11-25T10:07:50Z).
+Actualizado automáticamente al hacer commit (2026-12-02T11:30:31Z).
 
-- `8a36531` 2026-11-25 — Fix(backoffice): name search works when Farmavázquez blocks the server
-- `0192461` 2026-11-25 — Fix(backoffice): identify para-pharmacy products when Farmavázquez fails
-- `a1ab352` 2026-11-25 — Fix(backoffice): restore placeholder values in .env.example
-- `383faa4` 2026-11-25 — Fix(backoffice): help always opens a dialog and missing email key is visible
-- `db32c46` 2026-11-25 — Feat(backoffice): support form and error report emails via Web3Forms
+- `b75b818` 2026-12-02 — Fix(conciliador): require product codes in the AI extraction schema
+- `fd58a39` 2026-11-27 — Fix(farmacias): block publishing while a save is in flight
+- `6bf2700` 2026-11-27 — Feat(farmacias): compact section dropdown instead of the mobile bottom sheet
+- `8ece784` 2026-11-27 — Feat(farmacias): published snapshot and unpublished-change markers in the editor
+- `18ede14` 2026-11-27 — Chore: trim redundant comments in backoffice, torrents and chamarro
 <!-- auto:recent-commits:end -->

@@ -147,6 +147,7 @@ function mergeLines(group: Source[]): DeliveryNoteLine[] {
       unitPrice: o.line.unitPrice ?? 0,
       discount: o.line.discount,
       invoiceDiscount: o.line.invoiceDiscount,
+      discountSteps: o.line.discountSteps,
       freeUnits: o.line.freeUnits ?? 0,
     }));
   }
@@ -170,6 +171,7 @@ function mergeLines(group: Source[]): DeliveryNoteLine[] {
         pickNum(anyOrder, (l) => l.discount) ??
         pickNumIncl0(invoiceOrder, (l) => l.discount),
       invoiceDiscount: pickNum(anyOrder, (l) => l.invoiceDiscount),
+      discountSteps: invoiceOrder.find((o) => (o.line.discountSteps?.length ?? 0) > 0)?.line.discountSteps,
       freeUnits: pickNum(deliveryNoteOrder, (l) => l.freeUnits),
     },
   ];

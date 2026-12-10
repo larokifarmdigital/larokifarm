@@ -20,6 +20,12 @@ export interface DeliveryNoteLine {
    */
   invoiceDiscount?: number;
   /**
+   * Cada % de descuento de la línea por separado, en el orden impreso (columnas
+   * "DTO1-%" repetidas de Beiersdorf → [29, 30]). Solo lo usan los proveedores
+   * de la regla "descuentos en cascada" (`cascadeDiscounts.ts`).
+   */
+  discountSteps?: number[];
+  /**
    * Importe absoluto del descuento en € (línea B "10,00% -7,60" → 7.60,
    * siempre positivo). Sirve como señal redundante para reconstruir el
    * `discount` porcentual si Gemini se lo come. Post-proceso lo consume
