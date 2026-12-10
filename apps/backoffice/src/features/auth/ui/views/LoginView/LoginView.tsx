@@ -76,16 +76,12 @@ function PanelMarca() {
       className="relative isolate hidden w-[46%] max-w-[640px] flex-col justify-between overflow-hidden bg-[linear-gradient(155deg,#1265b5_0%,#0d5397_55%,#0a4576_100%)] px-12 py-10 text-white lg:flex xl:px-16"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.06]" />
-        <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-[#36a0da]/20 blur-2xl" />
-        <div className="absolute right-16 bottom-40 h-40 w-40 rounded-full border border-white/10" />
+        <BrandMark variante="isologo" alto={620} decorativo className="absolute -bottom-44 -right-52 opacity-[0.08]" />
+        <div className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-[#36a0da]/20 blur-3xl" />
       </div>
 
-      <span className="inline-flex items-center gap-2.5">
-        <span aria-hidden className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-white text-[18px] font-semibold text-[var(--color-accent)]">
-          L
-        </span>
-        <span className="text-[19px] font-semibold tracking-[-0.02em]">Larokifarm</span>
+      <span className="inline-flex self-start rounded-[14px] bg-white px-4 py-3 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)]">
+        <BrandMark alto={40} />
       </span>
 
       <div className="my-10">

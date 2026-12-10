@@ -33,7 +33,10 @@ Todo en `src/app/globals.css` como CSS vars (`@theme`):
   de los `<button>`; fuera de capa, el anillo pisaba `focus-visible:*`).
 - **Borde de controles** `--color-control-border #8294AB` (3,1:1, WCAG 1.4.11)
   para `.field` y chips; `--color-hairline*` solo para separadores decorativos.
-- **Logo**: único sitio en `shared/components/atoms/BrandMark` (provisional).
+- **Logo**: único sitio en `shared/components/atoms/BrandMark` (logo real de larokifarm, ya no provisional). Renderiza el SVG con `next/image` (`unoptimized`, `loading="eager"`). Props: `variante` `'logo'|'isologo'`, `size` sm/md/lg/xl o `alto` (px), `decorativo` (`alt=""`). SVGs en `src/assets/icons/` (`logo-larokifarm.svg`, `isologo-larokifarm.svg`); favicon `src/app/icon.svg` (copia del isologo) y `src/app/apple-icon.png` (180×180).
+  - Los SVG llevan el rombo interior blanco incluido: la R y los `< >` son blancos sólidos, nunca transparentes (decisión: todo logo de rombo lleva interior blanco).
+  - Mantiene los colores de marca; sobre fondo azul debe ir sobre algo blanco (el rombo azul desaparecería). Ej.: el panel azul del login usa el logo en una insignia blanca más el isologo grande como marca de agua (opacidad 8%).
+  - El sidebar colapsado muestra el isologo.
 - **Soporte**: `NEXT_PUBLIC_SUPPORT_EMAIL` (`shared/lib/support.ts`). Si no
   está definido, los enlaces de ayuda no se muestran.
 

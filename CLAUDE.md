@@ -145,11 +145,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-02T11:30:31Z).
+Actualizado automáticamente al hacer commit (2026-12-10T13:00:52Z).
 
+- `04398f8` 2026-12-10 — Fix(conciliador): apply cascade discounts for Beiersdorf invoices
 - `b75b818` 2026-12-02 — Fix(conciliador): require product codes in the AI extraction schema
 - `fd58a39` 2026-11-27 — Fix(farmacias): block publishing while a save is in flight
 - `6bf2700` 2026-11-27 — Feat(farmacias): compact section dropdown instead of the mobile bottom sheet
 - `8ece784` 2026-11-27 — Feat(farmacias): published snapshot and unpublished-change markers in the editor
-- `18ede14` 2026-11-27 — Chore: trim redundant comments in backoffice, torrents and chamarro
 <!-- auto:recent-commits:end -->

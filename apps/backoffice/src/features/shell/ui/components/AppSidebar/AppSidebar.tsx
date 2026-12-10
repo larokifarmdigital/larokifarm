@@ -35,16 +35,7 @@ export function AppSidebar({ shell }: { shell: ShellInfo }) {
             aria-label={collapsed ? 'Larokifarm, inicio' : undefined}
             className="flex items-center rounded-[8px]"
           >
-            {collapsed ? (
-              <span
-                aria-hidden
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[var(--color-accent)] text-white text-[14px] font-semibold"
-              >
-                L
-              </span>
-            ) : (
-              <BrandMark />
-            )}
+            {collapsed ? <BrandMark variante="isologo" size="sm" decorativo /> : <BrandMark />}
           </Link>
         </div>
 
