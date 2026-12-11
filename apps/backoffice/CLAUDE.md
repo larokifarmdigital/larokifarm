@@ -488,6 +488,11 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     react-pdf y espera 250 ms tras teclear. Subida: `useSoltarArchivos`
     (Dropzone) hace zona de soltar también de «Añadir más archivos» y de los
     huecos «Falta…»; la página evita que soltar fuera abra el archivo.
+    **Varios Excels por envío** (11-12-2026): `matchFiles` agrupa los Excels
+    con la misma clave (`excels: T[]`); `repartir` junta todos los sueltos si
+    hay 1 PDF o 1 Excel (aviso «juntado por nosotros» si son más de 2). Cada
+    tarjeta lleva «¿Otro Excel/PDF…?» (`HuecoVacio otro`) y «¿Qué pedido es?»
+    ofrece también envíos completos.
 18. **Usuarios** (fase 5, 20-11-2026): `/ajustes/usuarios`, solo SUPER_ADMIN
     (item "Usuarios" del sidebar; `/ajustes` redirige ahí o a `/inicio`).
     Tabla (antes lista agrupada por farmacia: mareaba) con buscador y filtros;

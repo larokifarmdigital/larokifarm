@@ -34,16 +34,16 @@ export interface FileItem {
 export interface MatchedPair<T> {
   /** 1..N PDFs with the same key (multi-PDF case: delivery note + invoice of the same shipment). */
   pdfs: T[];
-  excel: T;
+  /** 1..N Excels with the same key (the order split into several files). */
+  excels: T[];
   key: string;
 }
 
-// NOTE: si 2 XLSX comparten key, el segundo queda unmatched (un Excel solo pertenece a un pair).
 export function matchFiles<T extends FileItem>(
   items: T[],
 ): { pairs: Array<MatchedPair<T>>; unmatched: T[] } {
   const pdfsByKey = new Map<string, T[]>();
-  const excelByKey = new Map<string, T>();
+  const excelsByKey = new Map<string, T[]>();
   const unmatched: T[] = [];
 
   for (const it of items) {
@@ -57,22 +57,23 @@ export function matchFiles<T extends FileItem>(
       arr.push(it);
       pdfsByKey.set(k, arr);
     } else {
-      if (excelByKey.has(k)) unmatched.push(it);
-      else excelByKey.set(k, it);
+      const arr = excelsByKey.get(k) ?? [];
+      arr.push(it);
+      excelsByKey.set(k, arr);
     }
   }
 
   const pairs: Array<MatchedPair<T>> = [];
   for (const [key, pdfs] of pdfsByKey) {
-    const excel = excelByKey.get(key);
-    if (excel) {
-      pairs.push({ pdfs, excel, key });
-      excelByKey.delete(key);
+    const excels = excelsByKey.get(key);
+    if (excels) {
+      pairs.push({ pdfs, excels, key });
+      excelsByKey.delete(key);
     } else {
       unmatched.push(...pdfs);
     }
   }
-  for (const excel of excelByKey.values()) unmatched.push(excel);
+  for (const excels of excelsByKey.values()) unmatched.push(...excels);
 
   return { pairs, unmatched };
 }

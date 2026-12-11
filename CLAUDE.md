@@ -145,11 +145,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-10T13:01:32Z).
+Actualizado automáticamente al hacer commit (2026-12-11T08:12:12Z).
 
+- `162ed55` 2026-12-11 — Feat(backoffice): rounder UI, smooth transitions and new favicon
 - `712bc7a` 2026-12-10 — Feat(backoffice): apply brand logo to login, sidebar and favicon
 - `04398f8` 2026-12-10 — Fix(conciliador): apply cascade discounts for Beiersdorf invoices
 - `b75b818` 2026-12-02 — Fix(conciliador): require product codes in the AI extraction schema
 - `fd58a39` 2026-11-27 — Fix(farmacias): block publishing while a save is in flight
-- `6bf2700` 2026-11-27 — Feat(farmacias): compact section dropdown instead of the mobile bottom sheet
 <!-- auto:recent-commits:end -->

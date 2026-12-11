@@ -465,7 +465,18 @@ function ChipArchivo({ archivo, onQuitar, bloqueado }: { archivo: ArchivoCargado
   );
 }
 
-function HuecoVacio({ kind, onAnadir, bloqueado }: { kind: UploadKind; onAnadir: (files: File[]) => void; bloqueado: boolean }) {
+/** `otro`: el envío ya tiene archivos de ese tipo; sirve para añadir más (albarán + factura, pedido en varios Excels). */
+function HuecoVacio({
+  kind,
+  onAnadir,
+  bloqueado,
+  otro = false,
+}: {
+  kind: UploadKind;
+  onAnadir: (files: File[]) => void;
+  bloqueado: boolean;
+  otro?: boolean;
+}) {
   const ref = useRef<HTMLInputElement>(null);
   const { arrastrando, props: soltar } = useSoltarArchivos(onAnadir, bloqueado);
   return (
@@ -483,7 +494,13 @@ function HuecoVacio({ kind, onAnadir, bloqueado }: { kind: UploadKind; onAnadir:
           'Suelta aquí el archivo'
         ) : (
           <>
-            {kind === 'pdf' ? 'Falta el albarán o factura (PDF)' : 'Falta tu pedido (Excel)'}
+            {otro
+              ? kind === 'pdf'
+                ? '¿Otro PDF del mismo envío?'
+                : '¿Otro Excel del mismo pedido?'
+              : kind === 'pdf'
+                ? 'Falta el albarán o factura (PDF)'
+                : 'Falta tu pedido (Excel)'}
             <span className="hidden sm:inline"> · puedes arrastrarlo aquí</span>
           </>
         )}
@@ -494,7 +511,7 @@ function HuecoVacio({ kind, onAnadir, bloqueado }: { kind: UploadKind; onAnadir:
         onClick={() => ref.current?.click()}
         className="min-h-11 px-3 rounded-md text-[14px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] disabled:opacity-40"
       >
-        Añadir
+        {otro ? <span>Añadir<span className="sr-only">{kind === 'pdf' ? ' otro PDF' : ' otro Excel'}</span></span> : 'Añadir'}
       </button>
       <input
         ref={ref}
@@ -543,10 +560,9 @@ function EnvioCard({
     else if (yaEdito.current) lapizRef.current?.focus();
   }, [editando]);
   const completo = estaCompleto(envio);
-  // Para el selector "¿Qué pedido es?": envíos que solo tienen Excel (y al revés)
-  const candidatos = otros.filter((o) =>
-    envio.excels.length === 0 ? o.pdfs.length === 0 && o.excels.length > 0 : o.excels.length === 0 && o.pdfs.length > 0,
-  );
+  // Para el selector "¿Qué pedido es?": envíos con Excel (y al revés). Incluye
+  // los ya completos: un pedido puede venir en varios Excels (o varios PDFs).
+  const candidatos = otros.filter((o) => (envio.excels.length === 0 ? o.excels.length > 0 : o.pdfs.length > 0));
 
   return (
     <article
@@ -605,7 +621,7 @@ function EnvioCard({
       {envio.juntadoPorNosotros && (
         <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md bg-[var(--color-yellow-soft)] px-3 py-2 text-[13.5px] text-[var(--color-yellow-ink)]">
           <NavIcon name="Warning" size={16} />
-          <span className="flex-1 min-w-0">Los hemos juntado nosotros: comprueba que los PDFs son del mismo envío.</span>
+          <span className="flex-1 min-w-0">Los hemos juntado nosotros: comprueba que los archivos son del mismo envío.</span>
           <button type="button" onClick={onConfirmarJuntado} className="min-h-11 px-2.5 rounded-sm font-semibold underline underline-offset-2">
             Sí, son del mismo
           </button>
@@ -616,11 +632,14 @@ function EnvioCard({
         <div>
           <h3 className="m-0 mb-1.5 text-[13px] font-semibold text-[var(--color-muted)]">Del proveedor</h3>
           {envio.pdfs.length > 0 ? (
-            <ul className="space-y-1.5">
-              {envio.pdfs.map((a) => (
-                <ChipArchivo key={a.id} archivo={a} bloqueado={bloqueado} onQuitar={() => onQuitarArchivo(a)} />
-              ))}
-            </ul>
+            <div className="space-y-1.5">
+              <ul className="space-y-1.5">
+                {envio.pdfs.map((a) => (
+                  <ChipArchivo key={a.id} archivo={a} bloqueado={bloqueado} onQuitar={() => onQuitarArchivo(a)} />
+                ))}
+              </ul>
+              <HuecoVacio kind="pdf" otro bloqueado={bloqueado} onAnadir={onAnadir} />
+            </div>
           ) : (
             <HuecoVacio kind="pdf" bloqueado={bloqueado} onAnadir={onAnadir} />
           )}
@@ -628,11 +647,14 @@ function EnvioCard({
         <div>
           <h3 className="m-0 mb-1.5 text-[13px] font-semibold text-[var(--color-muted)]">Tu pedido</h3>
           {envio.excels.length > 0 ? (
-            <ul className="space-y-1.5">
-              {envio.excels.map((a) => (
-                <ChipArchivo key={a.id} archivo={a} bloqueado={bloqueado} onQuitar={() => onQuitarArchivo(a)} />
-              ))}
-            </ul>
+            <div className="space-y-1.5">
+              <ul className="space-y-1.5">
+                {envio.excels.map((a) => (
+                  <ChipArchivo key={a.id} archivo={a} bloqueado={bloqueado} onQuitar={() => onQuitarArchivo(a)} />
+                ))}
+              </ul>
+              <HuecoVacio kind="excel" otro bloqueado={bloqueado} onAnadir={onAnadir} />
+            </div>
           ) : (
             <HuecoVacio kind="excel" bloqueado={bloqueado} onAnadir={onAnadir} />
           )}

@@ -45,8 +45,10 @@ function nuevoEnvio(pdfs: ArchivoCargado[], excels: ArchivoCargado[], juntado = 
  * 1. Los que coinciden por nombre (DENTAID_albaran.pdf ↔ DENTAID_pedido.xlsx)
  *    forman un envío completo.
  * 2. Con los sueltos (los nuevos + los de envíos aún incompletos):
- *    - Si hay UN único Excel suelto, todos los PDFs sueltos van con él
- *      (si son varios PDFs se marca "juntado por nosotros" para revisarlo).
+ *    - Si hay UN único Excel suelto, todos los PDFs sueltos van con él; si
+ *      hay UN único PDF, todos los Excels van con él (pedido en varios
+ *      archivos). Si se juntan más de 2 archivos se marca "juntado por
+ *      nosotros" para revisarlo.
  *    - Si no, cada archivo suelto queda en su propio envío incompleto y la
  *      persona elige a mano "¿Qué pedido es?" (juntarlos a ciegas mezclaría proveedores).
  */
@@ -55,14 +57,14 @@ export function repartir(envios: Envio[], nuevos: ArchivoCargado[]): Envio[] {
   const incompletos = envios.filter((e) => !estaCompleto(e));
 
   const { pairs, unmatched } = matchFiles(nuevos);
-  const resultado = [...completos, ...pairs.map((p) => nuevoEnvio(p.pdfs, [p.excel]))];
+  const resultado = [...completos, ...pairs.map((p) => nuevoEnvio(p.pdfs, p.excels))];
 
   const sueltos = [...incompletos.flatMap((e) => [...e.pdfs, ...e.excels]), ...unmatched];
   const pdfs = sueltos.filter((a) => a.kind === 'pdf');
   const excels = sueltos.filter((a) => a.kind === 'excel');
 
-  if (excels.length === 1 && pdfs.length >= 1) {
-    resultado.push(nuevoEnvio(pdfs, excels, pdfs.length > 1));
+  if (pdfs.length >= 1 && excels.length >= 1 && (pdfs.length === 1 || excels.length === 1)) {
+    resultado.push(nuevoEnvio(pdfs, excels, pdfs.length + excels.length > 2));
   } else {
     // Conserva los nombres que la persona ya hubiera puesto a sus envíos incompletos
     for (const e of incompletos) resultado.push(e);
