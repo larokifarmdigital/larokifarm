@@ -61,7 +61,7 @@ export const IconInput = forwardRef<HTMLInputElement, IconInputProps>(
           <Tooltip.Content
             side="top"
             sideOffset={4}
-            className="z-50 bg-[var(--color-ink)] text-[var(--color-surface)] text-[11.5px] px-2 py-1 rounded-[4px] shadow-[var(--shadow-elevated)]"
+            className="z-50 bg-[var(--color-ink)] text-[var(--color-surface)] text-[11.5px] px-2 py-1 rounded-xs shadow-[var(--shadow-elevated)]"
           >
             {label}
             <Tooltip.Arrow className="fill-[var(--color-ink)]" />

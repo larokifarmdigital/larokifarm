@@ -20,7 +20,7 @@ export function IndicadorEleccion({
       aria-hidden
       className={cn(
         'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors',
-        tipo === 'radio' ? 'rounded-full' : 'rounded-[5px]',
+        tipo === 'radio' ? 'rounded-full' : 'rounded-sm',
         marcado
           ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
           : 'border-[var(--color-control-border)] bg-[var(--color-surface)]',

@@ -43,16 +43,16 @@ export function GraficoMeses({ meses, mes }: { meses: UsoIaMes[]; mes: string })
                     scroll={false}
                     aria-current={elegido ? 'true' : undefined}
                     aria-label={`${m.etiqueta}: ${dolares(m.gasto)}, ${m.usos} ${m.usos === 1 ? 'uso' : 'usos'}`}
-                    className="group relative flex w-full flex-col items-center rounded-[6px] pt-1 hover:bg-[var(--color-surface-2)]"
+                    className="group relative flex w-full flex-col items-center rounded-sm pt-1 hover:bg-[var(--color-surface-2)]"
                   >
                     <span className="relative flex h-[120px] w-full items-end justify-center">
                       <span
-                        className="w-[70%] max-w-[28px] rounded-t-[4px] bg-[var(--color-accent)]"
+                        className="w-[70%] max-w-[28px] rounded-t-xs bg-[var(--color-accent)]"
                         style={{ height: `${alto}%` }}
                       />
                       <span
                         aria-hidden
-                        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-[6px] bg-[var(--color-ink)] px-2 py-1 text-[12px] text-white shadow-[var(--shadow-elevated)] group-hover:block group-focus-visible:block"
+                        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-sm bg-[var(--color-ink)] px-2 py-1 text-[12px] text-white shadow-[var(--shadow-elevated)] group-hover:block group-focus-visible:block"
                       >
                         {dolares(m.gasto)} · {m.usos} {m.usos === 1 ? 'uso' : 'usos'}
                       </span>
@@ -92,13 +92,13 @@ function TablaMeses({ meses, mes, actual, max }: { meses: UsoIaMes[]; mes: strin
   const num = (n: number) => n.toLocaleString('es-ES');
   return (
     <details className="group/tabla mt-4 border-t border-[var(--color-hairline)] pt-3">
-      <summary className="-mx-2 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-[8px] px-2 text-[14px] font-semibold text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] sm:min-h-8 [&::-webkit-details-marker]:hidden">
+      <summary className="-mx-2 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-md px-2 text-[14px] font-semibold text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] sm:min-h-8 [&::-webkit-details-marker]:hidden">
         <NavIcon name="CaretRight" size={14} className="shrink-0 transition-transform group-open/tabla:rotate-90 motion-reduce:transition-none" />
         <span className="group-open/tabla:hidden">Ver como tabla</span>
         <span className="hidden group-open/tabla:inline">Ocultar la tabla</span>
       </summary>
 
-      <div className="mt-3 overflow-hidden rounded-[10px] border border-[var(--color-hairline)]">
+      <div className="mt-3 overflow-hidden rounded-lg border border-[var(--color-hairline)]">
         <table className="w-full text-left text-[14px]">
           <caption className="sr-only">Gasto de IA por mes, del más reciente al más antiguo</caption>
           <thead>

@@ -278,7 +278,7 @@ export function TarjetaComparacion({
         {v === 'interrumpida' && ejecucion && (
           <>
             {titulo(ejecucion.hechos > 0 ? `La comparación se paró con ${numero(ejecucion.hechos)} de ${numero(ejecucion.total)} productos` : 'La comparación no ha podido empezar')}
-            <p className={cn('m-0', ejecucion.error && 'rounded-[8px] bg-[var(--color-yellow-soft)] px-3 py-2 text-[var(--color-yellow-ink)]')} role={ejecucion.error ? 'alert' : undefined}>
+            <p className={cn('m-0', ejecucion.error && 'rounded-md bg-[var(--color-yellow-soft)] px-3 py-2 text-[var(--color-yellow-ink)]')} role={ejecucion.error ? 'alert' : undefined}>
               {ejecucion.error ?? 'No se ha perdido nada: al reanudar, sigue por donde iba.'}
             </p>
             {esLaUltima &&

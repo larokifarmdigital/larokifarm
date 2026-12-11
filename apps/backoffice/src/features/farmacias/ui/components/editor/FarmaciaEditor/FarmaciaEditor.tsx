@@ -132,7 +132,7 @@ function FarmaciaEditorLayout({ volverA }: { volverA: string }) {
               )}
               {activeSection.multilang && <LangTabs sectionKey={activeSection.key} />}
               {readOnly && (
-                <p role="status" className="mb-4 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)] px-3 py-2 text-[13px] text-[var(--color-ink-2)]">
+                <p role="status" className="mb-4 rounded-md border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)] px-3 py-2 text-[13px] text-[var(--color-ink-2)]">
                   Modo solo lectura: tu usuario puede ver el contenido pero no modificarlo.
                 </p>
               )}

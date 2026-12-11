@@ -88,12 +88,12 @@ export async function ListaView({ id, params, esAdmin }: { id: string; params: L
               <p className="m-0 text-[14px] text-[var(--color-muted)]">{textoRecuento(resultados.total, lista.productos)}</p>
               {hayFiltros && (
                 <Suspense>
-                  <QuitarFiltrosResultados className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]" />
+                  <QuitarFiltrosResultados className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]" />
                 </Suspense>
               )}
             </div>
             {resultados.total === 0 ? (
-              <p className="m-0 rounded-[10px] bg-[var(--color-surface-2)] px-4 py-6 text-center text-[14.5px] text-[var(--color-ink-2)]">
+              <p className="m-0 rounded-lg bg-[var(--color-surface-2)] px-4 py-6 text-center text-[14.5px] text-[var(--color-ink-2)]">
                 Ningún producto coincide con estos filtros.
               </p>
             ) : (

@@ -59,7 +59,7 @@ export function TarjetaProducto({
       </div>
 
       {!receta && (
-        <div className="mt-5 rounded-[10px] bg-[var(--color-surface-2)] px-4 py-3.5">
+        <div className="mt-5 rounded-lg bg-[var(--color-surface-2)] px-4 py-3.5">
           {!terminado ? (
             <p className="m-0 text-[14px] text-[var(--color-ink-2)] inline-flex items-center gap-2">
               <NavIcon name="MagnifyingGlass" size={16} />

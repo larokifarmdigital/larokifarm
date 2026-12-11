@@ -110,7 +110,7 @@ export function SingleImageField({
       {value ? (
         <figure
           className={cn(
-            'group relative overflow-hidden rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)]',
+            'group relative overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)]',
             aspectClass,
           )}
         >
@@ -151,7 +151,7 @@ export function SingleImageField({
           disabled={isPending}
           className={cn(
             'w-full',
-            'relative flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-[10px] border-2 border-dashed cursor-pointer text-[13px] transition-colors',
+            'relative flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-lg border-2 border-dashed cursor-pointer text-[13px] transition-colors',
             aspect === 'og' && 'aspect-[1200/630]',
             dropZoneClass(dragging, isPending),
           )}

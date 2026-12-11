@@ -141,7 +141,7 @@ export async function HistoryListView({ params }: { params: HistoryListParams })
           <QuitarFiltros
             href={BASE}
             conIcono
-            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
           />
         )}
       </div>

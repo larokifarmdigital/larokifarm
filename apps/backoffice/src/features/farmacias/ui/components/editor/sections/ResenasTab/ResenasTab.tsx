@@ -38,7 +38,7 @@ export function ResenasTab() {
   return (
     <div className="space-y-10 max-w-3xl">
       {!visible && (
-        <p className="m-0 rounded-[10px] bg-[var(--color-surface-sunken)] px-4 py-3 text-[14px] text-[var(--color-ink-2)]">
+        <p className="m-0 rounded-lg bg-[var(--color-surface-sunken)] px-4 py-3 text-[14px] text-[var(--color-ink-2)]">
           Las reseñas están ocultas en tu web. Puedes preparar estos ajustes igualmente.
         </p>
       )}

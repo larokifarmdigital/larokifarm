@@ -59,7 +59,7 @@ export function ContrasenaTemporalDialog({
             <dt className="text-[13px] text-[var(--color-muted)]">Contraseña temporal</dt>
             <dd className="m-0 mt-1">
               <div role="group" aria-label="Contraseña temporal" className="flex flex-wrap items-center gap-2">
-              <code className="rounded-[8px] bg-[var(--color-surface-2)] px-3 py-2 font-mono-tabular text-[18px] tracking-[0.04em] text-[var(--color-ink)] select-all">
+              <code className="rounded-md bg-[var(--color-surface-2)] px-3 py-2 font-mono-tabular text-[18px] tracking-[0.04em] text-[var(--color-ink)] select-all">
                 {datos.contrasena}
               </code>
               <Button type="button" variant="secondary" onClick={copiar}>
@@ -71,7 +71,7 @@ export function ContrasenaTemporalDialog({
             </dd>
           </div>
         </dl>
-          <p className="m-0 rounded-[8px] bg-[var(--color-surface-2)] px-3 py-2 text-[13.5px] leading-[1.5] text-[var(--color-ink-2)]">
+          <p className="m-0 rounded-md bg-[var(--color-surface-2)] px-3 py-2 text-[13.5px] leading-[1.5] text-[var(--color-ink-2)]">
             Dile que, al entrar, la cambie desde el menú con su nombre → <strong>Cambiar mi contraseña</strong>.
           </p>
         </div>

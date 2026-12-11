@@ -112,7 +112,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
           role="alert"
           tabIndex={-1}
           className={cn(
-            'flex gap-3 rounded-[8px] border px-3.5 py-3 outline-none',
+            'flex gap-3 rounded-md border px-3.5 py-3 outline-none',
             aviso.tono === 'rojo'
               ? 'border-[color-mix(in_srgb,var(--color-red-ink)_25%,transparent)] bg-[var(--color-red-soft)] text-[var(--color-red-ink)]'
               : 'border-[color-mix(in_srgb,var(--color-yellow-ink)_25%,transparent)] bg-[var(--color-yellow-soft)] text-[var(--color-yellow-ink)]',
@@ -192,7 +192,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             aria-pressed={showPassword}
-            className="absolute right-1 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-[6px] text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
+            className="absolute right-1 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-sm text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
           >
             {showPassword ? <EyeSlashIcon size={18} /> : <EyeIcon size={18} />}
           </button>
@@ -211,7 +211,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
       </div>
 
       <div className="flex items-center gap-2">
-        <label className="-mx-1 flex min-h-11 cursor-pointer items-center gap-3 rounded-[8px] px-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--color-accent)] has-[:focus-visible]:outline-offset-2">
+        <label className="-mx-1 flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--color-accent)] has-[:focus-visible]:outline-offset-2">
           <input
             type="checkbox"
             name="recordar"

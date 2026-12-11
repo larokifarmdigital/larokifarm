@@ -33,7 +33,7 @@ export function AppSidebar({ shell }: { shell: ShellInfo }) {
           <Link
             href="/inicio"
             aria-label={collapsed ? 'Larokifarm, inicio' : undefined}
-            className="flex items-center rounded-[8px]"
+            className="flex items-center rounded-md"
           >
             {collapsed ? <BrandMark variante="isologo" size="sm" decorativo /> : <BrandMark />}
           </Link>
@@ -51,7 +51,7 @@ export function AppSidebar({ shell }: { shell: ShellInfo }) {
               aria-label={collapsed ? 'Ayuda y soporte' : undefined}
               aria-haspopup="dialog"
               className={cn(
-                'flex w-full items-center rounded-[8px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition-colors',
+                'flex w-full items-center rounded-md text-[var(--color-ink-2)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)] transition-colors',
                 collapsed ? 'h-10 w-10 justify-center mx-auto' : 'min-h-9 px-2.5 gap-2.5 text-[14px]',
               )}
             >

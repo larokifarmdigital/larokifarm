@@ -99,7 +99,7 @@ export function AppTopbar({ shell }: { shell: ShellInfo }) {
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Abrir menú"
-            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-md text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
           >
             <NavIcon name="List" size={20} />
           </button>
@@ -112,7 +112,7 @@ export function AppTopbar({ shell }: { shell: ShellInfo }) {
                   onClick={toggle}
                   aria-label="Menú lateral"
                   aria-expanded={!collapsed}
-                  className="hidden lg:flex h-9 w-9 items-center justify-center rounded-[8px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
+                  className="hidden lg:flex h-9 w-9 items-center justify-center rounded-md text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
                 >
                   <NavIcon name="SidebarSimple" size={17} weight={collapsed ? 'fill' : 'regular'} />
                 </button>
@@ -121,7 +121,7 @@ export function AppTopbar({ shell }: { shell: ShellInfo }) {
                 <Tooltip.Content
                   side="bottom"
                   sideOffset={6}
-                  className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-[4px]"
+                  className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-xs"
                 >
                   {collapsed ? 'Expandir menú' : 'Colapsar menú'}
                   <Tooltip.Arrow className="fill-[var(--color-ink)]" />

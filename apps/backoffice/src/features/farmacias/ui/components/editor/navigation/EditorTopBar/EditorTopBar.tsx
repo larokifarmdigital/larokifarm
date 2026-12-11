@@ -18,7 +18,7 @@ export function EditorTopBar({ volverA }: { volverA: string }) {
         <Link
           href={volverA}
           aria-label={volverA === '/inicio' ? 'Volver al inicio' : 'Volver a farmacias'}
-          className="flex h-11 w-11 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-[6px] text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
+          className="flex h-11 w-11 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-sm text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] transition-colors"
         >
           <NavIcon name="CaretRight" size={14} className="rotate-180" />
         </Link>

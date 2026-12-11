@@ -73,7 +73,7 @@ export function EditorHealthChip({ align = 'start' }: { align?: 'start' | 'cente
           side="bottom"
           align={align}
           sideOffset={8}
-          className="z-40 w-[300px] max-w-[calc(100vw-24px)] rounded-[10px] bg-[var(--color-surface)] border border-[var(--color-hairline)] shadow-[var(--shadow-elevated)] p-3.5 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+          className="z-40 w-[300px] max-w-[calc(100vw-24px)] rounded-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] shadow-[var(--shadow-elevated)] p-3.5 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
         >
           <div>
             <p className="text-[12.5px] font-semibold text-[var(--color-muted)] m-0 mb-2">

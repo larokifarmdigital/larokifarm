@@ -117,7 +117,7 @@ export function Modal({
           >
             {soloLectura ? (
               <fieldset disabled className="m-0 min-w-0 border-0 p-0">
-                <p className="m-0 mb-4 rounded-[8px] bg-[var(--color-surface-2)] px-3 py-2 text-[13.5px] text-[var(--color-ink-2)]">
+                <p className="m-0 mb-4 rounded-md bg-[var(--color-surface-2)] px-3 py-2 text-[13.5px] text-[var(--color-ink-2)]">
                   Solo consulta: puedes leerlo, pero no cambiarlo.
                 </p>
                 {children}
@@ -129,7 +129,7 @@ export function Modal({
 
           {soloLectura ? (
             <div className="shrink-0 flex items-center justify-end gap-2 px-5 py-3 border-t border-[var(--color-hairline)] bg-[var(--color-surface-2)]">
-              <Dialog.Close className="inline-flex min-h-11 sm:min-h-9 items-center justify-center px-4 rounded-[8px] border border-[var(--color-control-border)] bg-[var(--color-surface)] text-[14px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-sunken)]">
+              <Dialog.Close className="inline-flex min-h-11 sm:min-h-9 items-center justify-center px-4 rounded-md border border-[var(--color-control-border)] bg-[var(--color-surface)] text-[14px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-sunken)]">
                 Cerrar
               </Dialog.Close>
             </div>

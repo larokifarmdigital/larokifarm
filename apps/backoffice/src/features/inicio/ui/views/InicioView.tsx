@@ -81,7 +81,7 @@ function ListaConciliaciones({ items, conFarmacia }: { items: ComparisonRow[]; c
           <li key={c.id}>
             <Link
               href={`/albaranes/historial/${c.id}`}
-              className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-[8px] hover:bg-[var(--color-surface-2)] transition-colors"
+              className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-md hover:bg-[var(--color-surface-2)] transition-colors"
             >
               <span className="flex-1 min-w-0">
                 <span className="block text-[14.5px] font-medium text-[var(--color-ink)] truncate">
@@ -130,9 +130,9 @@ function Tarjeta({ titulo, accion, children, className }: {
 }
 
 const BTN_PRIMARIO =
-  'inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-[8px] bg-[var(--color-accent)] text-white text-[14.5px] font-semibold hover:bg-[var(--color-accent-hover)] transition-colors';
+  'inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md bg-[var(--color-accent)] text-white text-[14.5px] font-semibold hover:bg-[var(--color-accent-hover)] transition-colors';
 const BTN_SECUNDARIO =
-  'inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-[8px] border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] text-[14.5px] font-medium hover:bg-[var(--color-surface-2)] transition-colors';
+  'inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] text-[14.5px] font-medium hover:bg-[var(--color-surface-2)] transition-colors';
 const ENLACE = 'inline-flex min-h-11 sm:min-h-0 items-center gap-1 py-2 text-[14px] font-medium text-[var(--color-accent)] hover:underline underline-offset-2';
 
 const ATAJOS: { hash: string; label: string; icon: IconName }[] = [
@@ -196,7 +196,7 @@ function ListaFarmacias({ farmacias }: { farmacias: FarmaciaSummary[] }) {
           <li key={f.id}>
             <Link
               href={`/farmacias/${f.id}`}
-              className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-[8px] hover:bg-[var(--color-surface-2)] transition-colors"
+              className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-md hover:bg-[var(--color-surface-2)] transition-colors"
             >
               <FarmaciaAvatar farmacia={f} size={36} />
               <span className="flex-1 min-w-0">
@@ -273,7 +273,7 @@ function InicioFarmacia({ farmacias, conciliaciones, conConciliador, conComparad
                     <li key={a.label}>
                       <Link
                         href={`/farmacias/${farmacia.id}${a.hash}`}
-                        className="flex items-center gap-2.5 min-h-11 px-3 rounded-[8px] bg-[var(--color-surface-2)] text-[14px] text-[var(--color-ink)] hover:bg-[var(--color-surface-sunken)] transition-colors"
+                        className="flex items-center gap-2.5 min-h-11 px-3 rounded-md bg-[var(--color-surface-2)] text-[14px] text-[var(--color-ink)] hover:bg-[var(--color-surface-sunken)] transition-colors"
                       >
                         <NavIcon name={a.icon} size={16} className="text-[var(--color-accent)]" />
                         {a.label}
@@ -352,7 +352,7 @@ function InicioAdmin({ farmacias, conciliaciones, informes }: {
               <li key={f.id}>
                 <Link
                   href={`/farmacias/${f.id}`}
-                  className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-[8px] hover:bg-[var(--color-surface-2)] transition-colors"
+                  className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-md hover:bg-[var(--color-surface-2)] transition-colors"
                 >
                   <NavIcon name="Storefront" size={18} className="text-[var(--color-yellow-ink)] shrink-0" />
                   <span className="flex-1 min-w-0">
@@ -369,7 +369,7 @@ function InicioAdmin({ farmacias, conciliaciones, informes }: {
               <li key={r.id}>
                 <Link
                   href={`/albaranes/historial/${r.comparisonId}`}
-                  className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-[8px] hover:bg-[var(--color-surface-2)] transition-colors"
+                  className="flex items-center gap-3 min-h-14 py-2.5 -mx-2 px-2 rounded-md hover:bg-[var(--color-surface-2)] transition-colors"
                 >
                   <NavIcon name="Warning" size={18} className="text-[var(--color-red-ink)] shrink-0" />
                   <span className="flex-1 min-w-0">

@@ -83,7 +83,7 @@ export function Dropzone({ onArchivos, compacto = false, disabled = false }: Dro
       <div
         {...soltar}
         className={cn(
-          'flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-[10px] border-2 border-dashed px-3 py-3 transition-colors',
+          'flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 rounded-lg border-2 border-dashed px-3 py-3 transition-colors',
           arrastrando
             ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
             : 'border-[var(--color-hairline-strong)]',
@@ -94,7 +94,7 @@ export function Dropzone({ onArchivos, compacto = false, disabled = false }: Dro
           data-foco="anadir"
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-[8px] text-[14.5px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md text-[14.5px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <NavIcon name="Plus" size={16} />
           Añadir más archivos
@@ -111,7 +111,7 @@ export function Dropzone({ onArchivos, compacto = false, disabled = false }: Dro
     <div
       {...soltar}
       className={cn(
-        'flex flex-col items-center justify-center gap-4 rounded-[14px] border-2 border-dashed px-5 py-8 sm:py-12 text-center transition-colors',
+        'flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-5 py-8 sm:py-12 text-center transition-colors',
         arrastrando
           ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
           : 'border-[var(--color-hairline-strong)] bg-[var(--color-surface)]',
@@ -132,7 +132,7 @@ export function Dropzone({ onArchivos, compacto = false, disabled = false }: Dro
         disabled={disabled}
         aria-describedby={ayudaId}
         onClick={() => inputRef.current?.click()}
-        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-11 px-6 rounded-[8px] bg-[var(--color-accent)] text-white text-[15px] font-semibold hover:bg-[var(--color-accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-11 px-6 rounded-md bg-[var(--color-accent)] text-white text-[15px] font-semibold hover:bg-[var(--color-accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <NavIcon name="Plus" size={17} />
         Elegir archivos

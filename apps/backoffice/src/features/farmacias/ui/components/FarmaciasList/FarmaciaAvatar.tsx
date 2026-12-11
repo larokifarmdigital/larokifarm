@@ -19,7 +19,7 @@ export function FarmaciaAvatar({
   return (
     <span
       className={cn(
-        'relative shrink-0 rounded-[6px] overflow-hidden bg-[var(--color-surface-sunken)] border border-[var(--color-hairline)]',
+        'relative shrink-0 rounded-sm overflow-hidden bg-[var(--color-surface-sunken)] border border-[var(--color-hairline)]',
         size === 40 ? 'h-10 w-10' : 'h-9 w-9',
       )}
     >

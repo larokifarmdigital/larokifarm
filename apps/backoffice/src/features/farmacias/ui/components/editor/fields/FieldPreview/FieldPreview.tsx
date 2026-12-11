@@ -41,7 +41,7 @@ function renderPreview(props: Props) {
     <div className="flex items-center gap-3 w-full">
       <div
         className={cn(
-          'h-11 w-11 shrink-0 rounded-[10px] flex items-center justify-center',
+          'h-11 w-11 shrink-0 rounded-lg flex items-center justify-center',
           icono
             ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
             : 'bg-[var(--color-surface-sunken)] text-[var(--color-muted-2)]',

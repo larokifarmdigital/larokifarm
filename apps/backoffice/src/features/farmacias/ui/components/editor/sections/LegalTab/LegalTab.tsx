@@ -21,7 +21,7 @@ function isEmptyLocale(v: MultilangText | undefined, locale: Locale) {
 function FallbackNote({ empty }: { empty: boolean }) {
   if (!empty) return null;
   return (
-    <div className="mt-2 flex items-start gap-2 rounded-[6px] bg-[var(--color-yellow-soft)] px-3 py-2 text-[12px] text-[var(--color-yellow-ink)] leading-[1.5]">
+    <div className="mt-2 flex items-start gap-2 rounded-sm bg-[var(--color-yellow-soft)] px-3 py-2 text-[12px] text-[var(--color-yellow-ink)] leading-[1.5]">
       <NavIcon name="Info" size={13} className="mt-0.5 shrink-0" />
       <span>
         Vacío en este idioma. La landing mostrará el texto legal por defecto del sitio hasta que rellenes este campo.

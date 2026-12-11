@@ -49,7 +49,7 @@ function Estado({ f }: { f: FilaResultado }) {
 export function ResultadosLista({ filas, listaId, runId }: { filas: FilaResultado[]; listaId: string; runId: string }) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-[10px] border border-[var(--color-hairline)] xl:block">
+      <div className="hidden overflow-hidden rounded-lg border border-[var(--color-hairline)] xl:block">
         <table className="w-full text-left text-[14px]">
           <caption className="sr-only">Resultados de la comparación</caption>
           <thead>
@@ -95,7 +95,7 @@ export function ResultadosLista({ filas, listaId, runId }: { filas: FilaResultad
         </table>
       </div>
 
-      <ul className="m-0 p-0 list-none divide-y divide-[var(--color-hairline)] overflow-hidden rounded-[10px] border border-[var(--color-hairline)] xl:hidden">
+      <ul className="m-0 p-0 list-none divide-y divide-[var(--color-hairline)] overflow-hidden rounded-lg border border-[var(--color-hairline)] xl:hidden">
         {filas.map((f) => {
           const href = hrefDetalle(f, listaId, runId);
           const dentro = (

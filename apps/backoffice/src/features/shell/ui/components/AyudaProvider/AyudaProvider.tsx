@@ -99,7 +99,7 @@ function ContactoDialog({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col gap-3">
         <p className="m-0 text-[14px] text-[var(--color-ink-2)]">Nuestro correo de soporte:</p>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="select-all break-all rounded-[8px] bg-[var(--color-surface-2)] px-3 py-2 text-[15px] font-semibold text-[var(--color-ink)]">
+          <span className="select-all break-all rounded-md bg-[var(--color-surface-2)] px-3 py-2 text-[15px] font-semibold text-[var(--color-ink)]">
             {SUPPORT_EMAIL}
           </span>
           <Button type="button" variant="secondary" onClick={copiar}>
@@ -108,7 +108,7 @@ function ContactoDialog({ onClose }: { onClose: () => void }) {
           </Button>
         </div>
         {AVISO_DEV && (
-          <p className="m-0 rounded-[8px] bg-[var(--color-yellow-soft)] px-3 py-2 text-[13px] text-[var(--color-yellow-ink)]">{AVISO_DEV}</p>
+          <p className="m-0 rounded-md bg-[var(--color-yellow-soft)] px-3 py-2 text-[13px] text-[var(--color-yellow-ink)]">{AVISO_DEV}</p>
         )}
       </div>
     </Modal>
@@ -180,7 +180,7 @@ function AyudaDialog({ shell, onClose }: { shell: ShellInfo; onClose: () => void
     >
       <form id={`${id}-form`} onSubmit={enviar} noValidate className="flex flex-col gap-4">
         {errorGeneral && (
-          <p role="alert" className="m-0 rounded-[8px] bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
+          <p role="alert" className="m-0 rounded-md bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
             {errorGeneral}
           </p>
         )}

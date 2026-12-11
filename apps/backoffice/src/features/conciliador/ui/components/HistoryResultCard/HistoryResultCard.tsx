@@ -80,7 +80,7 @@ export function HistoryResultCard({
             {chips.length > 0 && (
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {chips.map((c) => (
-                  <li key={c.texto} className={cn('rounded-[6px] px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[c.tono])}>
+                  <li key={c.texto} className={cn('rounded-sm px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[c.tono])}>
                     {c.texto}
                   </li>
                 ))}
@@ -105,7 +105,7 @@ export function HistoryResultCard({
         </div>
 
         {mensajeError && (
-          <p className="m-0 mt-4 rounded-[8px] bg-[var(--color-red-soft)] px-3 py-2.5 text-[14px] text-[var(--color-red-ink)]">
+          <p className="m-0 mt-4 rounded-md bg-[var(--color-red-soft)] px-3 py-2.5 text-[14px] text-[var(--color-red-ink)]">
             {mensajeError}
           </p>
         )}

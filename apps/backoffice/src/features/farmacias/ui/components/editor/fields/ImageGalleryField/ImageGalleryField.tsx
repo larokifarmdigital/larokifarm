@@ -18,7 +18,7 @@ export function ImageGalleryField(props: MultiProps | SingleProps) {
   if (!props.field) return field;
   return (
     <CampoSinPublicar campo={props.field}>
-      <div id={id} className={error?.message ? 'rounded-[10px] outline outline-1 outline-offset-4 outline-[var(--color-red-ink)]' : undefined}>
+      <div id={id} className={error?.message ? 'rounded-lg outline outline-1 outline-offset-4 outline-[var(--color-red-ink)]' : undefined}>
         {field}
         {error && <FieldError {...error} />}
       </div>

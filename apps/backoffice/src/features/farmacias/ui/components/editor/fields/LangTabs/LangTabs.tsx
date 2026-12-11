@@ -79,7 +79,7 @@ export function LangTabs({ sectionKey }: { sectionKey: string }) {
       <button
         type="button"
         onClick={() => goToSection('idiomas', undefined, true)}
-        className="mb-1 inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13.5px] text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
+        className="mb-1 inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13.5px] text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
       >
         <NavIcon name="Translate" size={15} />
         <span className="hidden sm:inline">{readOnly ? 'Ver idiomas' : 'Gestionar idiomas'}</span>

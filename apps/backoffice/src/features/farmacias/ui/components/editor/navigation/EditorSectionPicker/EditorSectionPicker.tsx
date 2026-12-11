@@ -23,7 +23,7 @@ export function EditorSectionPicker({ activeKey, onSelect }: { activeKey: string
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger
         aria-label={`Sección: ${section.label}. Cambiar de sección`}
-        className="mb-3 flex min-h-12 w-full items-center gap-3 rounded-[10px] border border-[var(--color-control-border)] bg-[var(--color-surface)] px-3 py-2 text-left transition-colors hover:bg-[var(--color-surface-2)] data-[state=open]:border-[var(--color-accent)]"
+        className="mb-3 flex min-h-12 w-full items-center gap-3 rounded-lg border border-[var(--color-control-border)] bg-[var(--color-surface)] px-3 py-2 text-left transition-colors hover:bg-[var(--color-surface-2)] data-[state=open]:border-[var(--color-accent)]"
       >
         <NavIcon name={section.icon} size={18} className="shrink-0 text-[var(--color-accent)]" />
         <span className="min-w-0 flex-1 truncate text-[15.5px] font-semibold text-[var(--color-ink)]">{section.label}</span>
@@ -37,7 +37,7 @@ export function EditorSectionPicker({ activeKey, onSelect }: { activeKey: string
         align="start"
         sideOffset={4}
         collisionPadding={12}
-        className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)] outline-none"
+        className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)] outline-none"
       >
         <DropdownMenu.RadioGroup value={section.key} onValueChange={onSelect}>
           {gruposVisibles(esAdmin).map((group, i) => (
@@ -54,7 +54,7 @@ export function EditorSectionPicker({ activeKey, onSelect }: { activeKey: string
                     key={key}
                     value={key}
                     className={cn(
-                      'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[6px] px-2.5 text-[14.5px] outline-none data-[highlighted]:bg-[var(--color-surface-2)]',
+                      'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-sm px-2.5 text-[14.5px] outline-none data-[highlighted]:bg-[var(--color-surface-2)]',
                       activa ? 'bg-[var(--color-accent-soft)] font-semibold text-[var(--color-ink)]' : 'text-[var(--color-ink-2)]',
                     )}
                   >

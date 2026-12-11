@@ -44,7 +44,7 @@ function ToolbarButton({
       aria-pressed={active}
       tabIndex={first ? 0 : -1}
       className={cn(
-        'h-11 min-w-11 sm:h-7 sm:min-w-[28px] px-2 rounded-[4px] flex items-center justify-center text-[13px] sm:text-[12px] font-medium transition-colors',
+        'h-11 min-w-11 sm:h-7 sm:min-w-[28px] px-2 rounded-xs flex items-center justify-center text-[13px] sm:text-[12px] font-medium transition-colors',
         active
           ? 'bg-[var(--color-ink)] text-white'
           : 'text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]',
@@ -220,7 +220,7 @@ export function TiptapField({ value, onChange, placeholder, minHeight = 200, fie
     <div id={id || undefined} onBlur={error?.inputProps.onBlur}>
     <div
       className={cn(
-        'border rounded-[8px] bg-[var(--color-surface)] overflow-hidden',
+        'border rounded-md bg-[var(--color-surface)] overflow-hidden',
         error?.message ? 'border-[var(--color-red-ink)]' : 'border-[var(--color-hairline)]',
       )}
     >

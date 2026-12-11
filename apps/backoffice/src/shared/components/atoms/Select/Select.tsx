@@ -132,7 +132,7 @@ export function Select({
             className={cn(
               'z-50 min-w-[var(--radix-select-trigger-width)] max-w-[min(420px,calc(100vw-24px))] overflow-hidden',
               'max-h-[min(480px,var(--radix-select-content-available-height))]',
-              'rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[var(--shadow-elevated)]',
+              'rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[var(--shadow-elevated)]',
               'motion-reduce:animate-none',
             )}
           >
@@ -146,7 +146,7 @@ export function Select({
                   value={aRadix(o.value)}
                   disabled={o.disabled}
                   className={cn(
-                    'relative flex min-h-11 sm:min-h-10 cursor-pointer select-none items-center gap-2.5 rounded-[6px] py-2 pl-3 pr-9 text-[14px] text-[var(--color-ink-2)] !outline-none',
+                    'relative flex min-h-11 sm:min-h-10 cursor-pointer select-none items-center gap-2.5 rounded-sm py-2 pl-3 pr-9 text-[14px] text-[var(--color-ink-2)] !outline-none',
                     'data-[highlighted]:bg-[var(--color-surface-sunken)] data-[highlighted]:text-[var(--color-ink)]',
                     'data-[state=checked]:font-semibold data-[state=checked]:text-[var(--color-accent-ink)]',
                     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',

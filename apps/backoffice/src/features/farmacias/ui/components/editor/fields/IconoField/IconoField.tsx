@@ -25,7 +25,7 @@ export function IconoField({
     <div>
       <p className="label m-0">Icono</p>
       <div className="mt-1.5 flex items-center gap-3">
-        <span className="h-11 w-11 shrink-0 rounded-[8px] bg-[var(--color-accent-soft)] text-[var(--color-accent)] flex items-center justify-center">
+        <span className="h-11 w-11 shrink-0 rounded-md bg-[var(--color-accent-soft)] text-[var(--color-accent)] flex items-center justify-center">
           {value ? <IconoSVG nombre={value} size={20} /> : <NavIcon name="Image" size={16} />}
         </span>
         <span className="flex-1 min-w-0 text-[14px] text-[var(--color-ink-2)]">{nombre}</span>

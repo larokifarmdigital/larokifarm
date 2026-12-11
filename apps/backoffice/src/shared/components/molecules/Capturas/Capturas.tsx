@@ -107,7 +107,7 @@ export function CapturasField({ estado, idBase, deshabilitado }: { estado: Retur
           anadir([...e.dataTransfer.files]);
         }}
         className={cn(
-          'flex flex-col items-center gap-2 rounded-[10px] border-2 border-dashed px-4 py-4 text-center',
+          'flex flex-col items-center gap-2 rounded-lg border-2 border-dashed px-4 py-4 text-center',
           encima ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]' : 'border-[var(--color-control-border)] bg-[var(--color-surface-2)]',
         )}
       >
@@ -146,7 +146,7 @@ export function CapturasField({ estado, idBase, deshabilitado }: { estado: Retur
       {capturas.length > 0 && (
         <ul className="m-0 mt-3 grid list-none grid-cols-3 gap-2 p-0">
           {capturas.map((c, i) => (
-            <li key={c.id} className="relative overflow-hidden rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-surface-2)]">
+            <li key={c.id} className="relative overflow-hidden rounded-md border border-[var(--color-hairline)] bg-[var(--color-surface-2)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local (blob:) */}
               <img src={c.vista} alt={`Captura ${i + 1}`} className="block aspect-[4/3] w-full object-cover" />
               <button

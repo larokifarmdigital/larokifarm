@@ -84,7 +84,7 @@ export function FarmaciasList({
               setStatus('activas');
               document.getElementById(BUSCADOR_FARMACIAS_ID)?.focus();
             }}
-            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
           >
             <NavIcon name="X" size={14} />
             Quitar filtros

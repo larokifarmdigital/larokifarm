@@ -327,7 +327,7 @@ function CopyFromMenu({
         <DropdownMenu.Content
           align="start"
           sideOffset={4}
-          className="z-50 min-w-[200px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-[8px] shadow-[var(--shadow-elevated)] p-1"
+          className="z-50 min-w-[200px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-md shadow-[var(--shadow-elevated)] p-1"
         >
           {options.map((d) => {
             const info = DIAS.find((x) => x.key === d.dia)!;
@@ -335,7 +335,7 @@ function CopyFromMenu({
               <DropdownMenu.Item
                 key={d.dia}
                 onSelect={() => onCopy(d.dia)}
-                className="w-full flex items-center justify-between gap-3 px-2.5 min-h-11 sm:min-h-8 rounded-[4px] text-[12.5px] text-[var(--color-ink-2)] outline-none data-[highlighted]:bg-[var(--color-surface-sunken)] data-[highlighted]:text-[var(--color-ink)] cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-2.5 min-h-11 sm:min-h-8 rounded-xs text-[12.5px] text-[var(--color-ink-2)] outline-none data-[highlighted]:bg-[var(--color-surface-sunken)] data-[highlighted]:text-[var(--color-ink)] cursor-pointer"
               >
                 <span>{info.label}</span>
                 <span className="text-[10.5px] font-mono-tabular text-[var(--color-muted-2)] truncate max-w-[110px]">

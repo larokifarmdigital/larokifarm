@@ -36,7 +36,7 @@ const FICHA_TIPO = (kind: PreviewFile['kind']) =>
   cn('shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold', kind === 'pdf' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-800');
 
 const BTN =
-  'inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-[8px] border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[14px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-2)]';
+  'inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-md border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[14px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-2)]';
 
 /**
  * Visor de los archivos de una conciliación (los mismos en "Nueva conciliación"
@@ -89,7 +89,7 @@ export function FilePreviewModal({
             e.preventDefault();
             devolverFocoA.current?.focus();
           }}
-          className="fixed inset-2 sm:inset-6 z-50 mx-auto flex max-w-5xl flex-col overflow-hidden rounded-[14px] bg-[var(--color-surface)] shadow-2xl outline-none"
+          className="fixed inset-2 sm:inset-6 z-50 mx-auto flex max-w-5xl flex-col overflow-hidden rounded-xl bg-[var(--color-surface)] shadow-2xl outline-none"
         >
           <div className="flex flex-wrap items-center gap-2 border-b border-[var(--color-hairline)] px-3 sm:px-4 py-2">
             <Dialog.Title className="m-0 flex-1 min-w-0 truncate text-[15px] font-semibold text-[var(--color-ink)]">
@@ -107,7 +107,7 @@ export function FilePreviewModal({
             </button>
             <Dialog.Close
               aria-label="Cerrar"
-              className="flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
             >
               <NavIcon name="X" size={18} />
             </Dialog.Close>
@@ -123,7 +123,7 @@ export function FilePreviewModal({
                       onClick={() => setSelectedIdx(i)}
                       aria-current={i === selectedIdx ? 'true' : undefined}
                       className={cn(
-                        'inline-flex items-center gap-1.5 min-h-11 px-3 rounded-[8px] text-[13.5px]',
+                        'inline-flex items-center gap-1.5 min-h-11 px-3 rounded-md text-[13.5px]',
                         i === selectedIdx
                           ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-sm font-medium'
                           : 'text-[var(--color-ink-2)] hover:bg-[var(--color-surface)]',

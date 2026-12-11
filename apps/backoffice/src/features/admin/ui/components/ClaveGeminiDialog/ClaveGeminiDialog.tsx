@@ -52,7 +52,7 @@ export function ClaveGeminiDialog({ farmacia, onClose }: { farmacia: UsoIaFarmac
     >
       <form id={`${id}-form`} onSubmit={enviar} noValidate className="flex flex-col gap-4">
         {errorGeneral && (
-          <p role="alert" className="m-0 rounded-[8px] bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
+          <p role="alert" className="m-0 rounded-md bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
             {errorGeneral}
           </p>
         )}
@@ -97,7 +97,7 @@ export function ClaveGeminiDialog({ farmacia, onClose }: { farmacia: UsoIaFarmac
               onClick={() => setVer((v) => !v)}
               aria-label={ver ? 'Ocultar la clave' : 'Mostrar la clave'}
               aria-pressed={ver}
-              className="absolute inset-y-0 right-1 my-auto flex h-10 w-10 items-center justify-center rounded-[6px] text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
+              className="absolute inset-y-0 right-1 my-auto flex h-10 w-10 items-center justify-center rounded-sm text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]"
             >
               <NavIcon name={ver ? 'EyeSlash' : 'Eye'} size={18} />
             </button>

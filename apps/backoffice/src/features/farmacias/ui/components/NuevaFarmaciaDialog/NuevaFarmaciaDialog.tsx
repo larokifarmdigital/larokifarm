@@ -254,7 +254,7 @@ function FormularioNuevaFarmacia({
           onToggle={(e) => setAvanzadas((e.currentTarget as HTMLDetailsElement).open)}
           className="group"
         >
-          <summary className="-mx-2 inline-flex min-h-11 sm:min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-[8px] px-2 text-[13.5px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-2)] [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]">
+          <summary className="-mx-2 inline-flex min-h-11 sm:min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-md px-2 text-[13.5px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-2)] [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]">
             <NavIcon name="CaretRight" size={12} className="transition-transform group-open:rotate-90 motion-reduce:transition-none" />
             Opciones avanzadas
           </summary>
@@ -274,7 +274,7 @@ function FormularioNuevaFarmacia({
           ) : (
             <div className="mt-1 flex flex-wrap items-center gap-3">
               {slugFinal ? (
-                <code className="rounded-[6px] bg-[var(--color-surface-sunken)] px-2.5 py-1.5 text-[14px] text-[var(--color-ink)]">
+                <code className="rounded-sm bg-[var(--color-surface-sunken)] px-2.5 py-1.5 text-[14px] text-[var(--color-ink)]">
                   {slugFinal}
                 </code>
               ) : (
@@ -307,7 +307,7 @@ function FormularioNuevaFarmacia({
         </details>
 
         {state.status === 'error' && !CAMPOS.some((k) => state.fieldErrors?.[k]) && !state.fieldErrors?.ciudad && (
-          <div role="alert" className="px-3 py-2.5 rounded-[6px] bg-[var(--color-red-soft)] text-[var(--color-red-ink)] text-[14px]">
+          <div role="alert" className="px-3 py-2.5 rounded-sm bg-[var(--color-red-soft)] text-[var(--color-red-ink)] text-[14px]">
             {state.message}
           </div>
         )}

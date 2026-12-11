@@ -68,7 +68,7 @@ export function PublishMissingDialog({
               type="button"
               onClick={() => onReview(sec.key)}
               disabled={publishing}
-              className="group flex w-full items-center gap-2 py-2.5 text-left rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="group flex w-full items-center gap-2 py-2.5 text-left rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <span className="flex-1 text-[13.5px] font-medium text-[var(--color-ink)]">
                 {sec.label}

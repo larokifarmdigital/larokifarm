@@ -20,7 +20,7 @@ function initials(name: string) {
 }
 
 const ITEM =
-  'flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-[6px] text-[14px] text-[var(--color-ink-2)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-2)] data-[highlighted]:text-[var(--color-ink)]';
+  'flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-sm text-[14px] text-[var(--color-ink-2)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-2)] data-[highlighted]:text-[var(--color-ink)]';
 
 export function UserMenu({ shell }: { shell: ShellInfo }) {
   const miWeb = shell.miFarmacia ? landingUrl(shell.miFarmacia.web) : undefined;
@@ -32,7 +32,7 @@ export function UserMenu({ shell }: { shell: ShellInfo }) {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         aria-label={`Menú de usuario, sesión abierta como ${shell.nombre}`}
-        className="flex items-center gap-2 h-11 pl-1 pr-2 rounded-[8px] hover:bg-[var(--color-surface-sunken)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        className="flex items-center gap-2 h-11 pl-1 pr-2 rounded-md hover:bg-[var(--color-surface-sunken)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
       >
         <span
           aria-hidden
@@ -46,7 +46,7 @@ export function UserMenu({ shell }: { shell: ShellInfo }) {
         <DropdownMenu.Content
           sideOffset={8}
           align="end"
-          className="w-[260px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-[10px] shadow-[var(--shadow-elevated)] p-1.5 outline-none z-50 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+          className="w-[260px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-lg shadow-[var(--shadow-elevated)] p-1.5 outline-none z-50 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
         >
           <div className="px-2.5 py-2.5">
             <div className="text-[14px] font-semibold text-[var(--color-ink)] truncate">{shell.nombre}</div>
@@ -91,7 +91,7 @@ export function UserMenu({ shell }: { shell: ShellInfo }) {
               e.preventDefault();
               void signOut({ callbackUrl: '/login' });
             }}
-            className="flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-[6px] text-[14px] text-[var(--color-red-ink)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-red-soft)]"
+            className="flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-sm text-[14px] text-[var(--color-red-ink)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-red-soft)]"
           >
             <NavIcon name="SignOut" size={15} />
             Cerrar sesión

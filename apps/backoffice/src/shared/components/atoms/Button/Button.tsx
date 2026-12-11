@@ -8,10 +8,10 @@ import { cn } from '@/shared/lib/cn';
 const button = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap select-none',
-    'font-medium leading-none rounded-[6px]',
-    'transition-[background-color,color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]',
+    'font-medium leading-none rounded-sm',
+    'transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-accent)]',
-    'active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55',
+    'active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55',
   ],
   {
     variants: {
@@ -21,7 +21,7 @@ const button = cva(
           'bg-[var(--color-surface)] text-[var(--color-ink-2)] border border-[var(--color-hairline-strong)] hover:bg-[var(--color-surface-sunken)]',
         ghost: 'text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]',
         accent:
-          'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]',
+          'bg-[var(--color-accent)] text-white shadow-[0_1px_2px_rgba(11,24,41,0.12)] hover:bg-[var(--color-accent-hover)] hover:shadow-[var(--shadow-accent)]',
         danger:
           'bg-[var(--color-red-soft)] text-[var(--color-red-ink)] hover:bg-[color-mix(in_srgb,var(--color-red-soft)_92%,var(--color-red-ink))]',
         link: 'text-[var(--color-accent)] underline underline-offset-[3px] decoration-transparent hover:decoration-[var(--color-accent)] p-0 h-auto',

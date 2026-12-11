@@ -1,5 +1,7 @@
 # Backoffice larokifarm — contexto para Claude Code
 
+Última actualización: 2026-12-11
+
 Este archivo se carga automáticamente cuando el CWD está dentro de
 `apps/backoffice`. Léelo primero en cualquier sesión nueva antes de tocar
 archivos — evita re-leer las 500-1000 líneas del editor solo para orientarse.
@@ -33,10 +35,11 @@ Todo en `src/app/globals.css` como CSS vars (`@theme`):
   de los `<button>`; fuera de capa, el anillo pisaba `focus-visible:*`).
 - **Borde de controles** `--color-control-border #8294AB` (3,1:1, WCAG 1.4.11)
   para `.field` y chips; `--color-hairline*` solo para separadores decorativos.
-- **Logo**: único sitio en `shared/components/atoms/BrandMark` (logo real de larokifarm, ya no provisional). Renderiza el SVG con `next/image` (`unoptimized`, `loading="eager"`). Props: `variante` `'logo'|'isologo'`, `size` sm/md/lg/xl o `alto` (px), `decorativo` (`alt=""`). SVGs en `src/assets/icons/` (`logo-larokifarm.svg`, `isologo-larokifarm.svg`); favicon `src/app/icon.svg` (copia del isologo) y `src/app/apple-icon.png` (180×180).
+- **Logo**: único sitio en `shared/components/atoms/BrandMark` (logo real de larokifarm, ya no provisional). Renderiza el SVG con `next/image` (`unoptimized`, `loading="eager"`). Props: `variante` `'logo'|'isologo'`, `size` sm/md/lg/xl o `alto` (px), `decorativo` (`alt=""`). SVGs en `src/assets/icons/` (`logo-larokifarm.svg`, `isologo-larokifarm.svg`); favicon `src/app/icon.svg` = baldosa azul redondeada (degradado #1A74C9→#0D5397) con el rombo en BLANCO y la R/`< >` calados en azul (se lee en pestañas claras y oscuras); `src/app/apple-icon.png` (180×180) igual pero a sangre (iOS redondea).
   - Los SVG llevan el rombo interior blanco incluido: la R y los `< >` son blancos sólidos, nunca transparentes (decisión: todo logo de rombo lleva interior blanco).
   - Mantiene los colores de marca; sobre fondo azul debe ir sobre algo blanco (el rombo azul desaparecería). Ej.: el panel azul del login usa el logo en una insignia blanca más el isologo grande como marca de agua (opacidad 8%).
   - El sidebar colapsado muestra el isologo.
+- **Forma y movimiento (11-12-2026)**: radios `--radius-xs 6 · sm 10 · md 12 · lg 16 · xl 20 · 2xl 24`; usar `rounded-{xs..2xl}` (tokens), no `rounded-[Npx]`. Botón y `.field` = `sm`, `.card` = `lg`, login = `2xl`. `tw-animate-css` importado (los `animate-in`/`zoom-in-95` de Modal, cajón y menús ya funcionan). Transición por defecto 200 ms ease-out (`--default-transition-*`). Menús/popovers/tooltips de Radix entran y salen con `capa-entra/capa-sale` (en `@layer base`, las utilidades del componente mandan). Cada pantalla del panel entra con `.entrada-pagina` (`app/(dashboard)/template.tsx`, solo `backwards`: no deja transform que rompa las barras fijas). Login: `.entrada-suave` escalonada con `--retraso`.
 - **Soporte**: `NEXT_PUBLIC_SUPPORT_EMAIL` (`shared/lib/support.ts`). Si no
   está definido, los enlaces de ayuda no se muestran.
 

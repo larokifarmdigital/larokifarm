@@ -3,7 +3,7 @@ import { NavIcon } from '@/shared/components/atoms/NavIcon';
 import { cn } from '@/shared/lib/cn';
 
 const BTN =
-  'inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-[8px] border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[14.5px] font-medium';
+  'inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-md border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[14.5px] font-medium';
 
 export function Pagination({
   page,

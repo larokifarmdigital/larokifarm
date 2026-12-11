@@ -134,7 +134,7 @@ export async function ComparisonDetailView({ id }: { id: string }) {
     <div className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 sm:pt-6">
       <Link
         href="/albaranes/historial"
-        className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-[8px] px-2 -ml-2 text-[14.5px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
+        className="mb-3 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 -ml-2 text-[14.5px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]"
       >
         <NavIcon name="ArrowLeft" size={16} />
         Historial
@@ -177,7 +177,7 @@ export async function ComparisonDetailView({ id }: { id: string }) {
               <Dato label="Coste estimado" value={formatUsd(comparison.geminiCostUsd)} />
             </dl>
             {errorTecnico && (
-              <p className="m-0 mt-4 break-words rounded-[8px] bg-[var(--color-surface-2)] px-3 py-2.5 font-mono text-[13px] text-[var(--color-ink)]">
+              <p className="m-0 mt-4 break-words rounded-md bg-[var(--color-surface-2)] px-3 py-2.5 font-mono text-[13px] text-[var(--color-ink)]">
                 {errorTecnico}
               </p>
             )}
@@ -210,7 +210,7 @@ function DebugRawExtractionsPanel({ entries }: { entries: RawExtractionEntry[] }
         Tal cual, antes de unir PDFs y conciliar. Sirve para diagnosticar descuentos perdidos, códigos mal leídos o líneas duplicadas.
       </p>
       {entries.map((entry, i) => (
-        <details key={i} className="mb-2 overflow-hidden rounded-[10px] border border-[var(--color-hairline)]" open={i === 0}>
+        <details key={i} className="mb-2 overflow-hidden rounded-lg border border-[var(--color-hairline)]" open={i === 0}>
           <summary className="flex min-h-11 cursor-pointer select-none flex-wrap items-center gap-x-2 px-3 py-2 text-[14px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:-outline-offset-2">
             <span className="font-mono-tabular text-[var(--color-muted)]">#{i + 1}</span>
             <span className="break-all">{entry.filename}</span>

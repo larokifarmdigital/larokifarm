@@ -74,7 +74,7 @@ export function PublishChangesDialog({
             <h3 id={`cambios-${seccion}`} className="m-0 mb-1.5 text-[12.5px] font-semibold text-[var(--color-muted)]">
               {SECTION_BY_KEY[seccion]?.label ?? seccion}
             </h3>
-            <ul className="m-0 list-none divide-y divide-[var(--color-hairline)] rounded-[10px] border border-[var(--color-hairline)] p-0">
+            <ul className="m-0 list-none divide-y divide-[var(--color-hairline)] rounded-lg border border-[var(--color-hairline)] p-0">
               {items.map((c) => (
                 <li key={c.campo} className="flex items-center gap-2 py-1.5 pl-3 pr-1.5">
                   <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-yellow-ink)]" />
@@ -92,7 +92,7 @@ export function PublishChangesDialog({
                       onClick={() => deshacer(c)}
                       aria-label={`Deshacer el cambio en «${c.etiqueta}»`}
                       title="Deshacer: volver a lo publicado"
-                      className="flex h-11 shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] sm:h-8"
+                      className="flex h-11 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-[13px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] sm:h-8"
                     >
                       <NavIcon name="ArrowCounterClockwise" size={14} />
                       Deshacer
@@ -107,7 +107,7 @@ export function PublishChangesDialog({
         ))}
 
         {faltanTraducciones > 0 && (
-          <div className="flex items-start gap-2 rounded-[10px] bg-[var(--color-yellow-soft)] px-3 py-2.5 text-[13.5px] text-[var(--color-ink)]">
+          <div className="flex items-start gap-2 rounded-lg bg-[var(--color-yellow-soft)] px-3 py-2.5 text-[13.5px] text-[var(--color-ink)]">
             <NavIcon name="Translate" size={16} className="mt-0.5 shrink-0" />
             <p className="m-0 flex-1">
               {faltanTraducciones === 1 ? 'Falta 1 traducción' : `Faltan ${faltanTraducciones} traducciones`}: en esos

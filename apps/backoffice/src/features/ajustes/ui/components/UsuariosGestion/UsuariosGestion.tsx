@@ -268,7 +268,7 @@ export function UsuariosGestion({
       onClick={() => setEditando(c)}
       aria-label={`Editar a ${c.nombre}`}
       className={cn(
-        'min-h-11 min-w-11 md:min-h-0 md:min-w-0 -my-1 py-1 rounded-[4px] text-left hover:text-[var(--color-accent)] hover:underline underline-offset-2',
+        'min-h-11 min-w-11 md:min-h-0 md:min-w-0 -my-1 py-1 rounded-xs text-left hover:text-[var(--color-accent)] hover:underline underline-offset-2',
         clase,
       )}
     >

@@ -30,7 +30,7 @@ export function RowActionsMenu({
         {...triggerProps}
         aria-label={label}
         disabled={disabled}
-        className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)] data-[state=open]:bg-[var(--color-surface-sunken)] data-[state=open]:text-[var(--color-ink)] disabled:opacity-50"
+        className="flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)] data-[state=open]:bg-[var(--color-surface-sunken)] data-[state=open]:text-[var(--color-ink)] disabled:opacity-50"
       >
         <NavIcon name="DotsThree" size={20} weight="bold" />
       </DropdownMenu.Trigger>
@@ -38,7 +38,7 @@ export function RowActionsMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={6}
-          className="z-50 min-w-[230px] max-w-[min(300px,calc(100vw-24px))] rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)] outline-none"
+          className="z-50 min-w-[230px] max-w-[min(300px,calc(100vw-24px))] rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)] outline-none"
         >
           {children}
         </DropdownMenu.Content>
@@ -48,7 +48,7 @@ export function RowActionsMenu({
 }
 
 const ITEM =
-  'flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-[6px] text-[14px] text-[var(--color-ink-2)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-2)] data-[highlighted]:text-[var(--color-ink)] data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--color-muted)]';
+  'flex items-center gap-2.5 min-h-11 sm:min-h-10 px-2.5 rounded-sm text-[14px] text-[var(--color-ink-2)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-2)] data-[highlighted]:text-[var(--color-ink)] data-[disabled]:cursor-not-allowed data-[disabled]:text-[var(--color-muted)]';
 const PELIGRO =
   'text-[var(--color-red-ink)] data-[highlighted]:bg-[var(--color-red-soft)] data-[highlighted]:text-[var(--color-red-ink)]';
 

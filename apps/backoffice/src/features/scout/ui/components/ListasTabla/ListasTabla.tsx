@@ -101,7 +101,7 @@ export function ListasTabla({ listas, esAdmin }: { listas: ListaResumen[]; esAdm
               setTexto('');
               document.getElementById('buscador-listas')?.focus();
             }}
-            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
           >
             <NavIcon name="X" size={14} />
             Quitar filtros
@@ -164,7 +164,7 @@ export function ListasTabla({ listas, esAdmin }: { listas: ListaResumen[]; esAdm
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/scout/listas/${l.id}`}
-                    className="block break-words rounded-[4px] text-[15px] font-semibold text-[var(--color-ink)] after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] focus-visible:underline"
+                    className="block break-words rounded-xs text-[15px] font-semibold text-[var(--color-ink)] after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] focus-visible:underline"
                   >
                     {l.nombre}
                   </Link>

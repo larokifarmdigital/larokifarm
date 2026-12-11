@@ -299,7 +299,7 @@ export function ReconcilerView({ budgetStatus: budgetUnica, currentUser, farmaci
           )}
 
           {error && (
-            <p role="alert" className="mt-5 rounded-[10px] border border-[var(--color-red-ink)]/20 bg-[var(--color-red-soft)] px-4 py-3 text-[14px] text-[var(--color-red-ink)]">
+            <p role="alert" className="mt-5 rounded-lg border border-[var(--color-red-ink)]/20 bg-[var(--color-red-soft)] px-4 py-3 text-[14px] text-[var(--color-red-ink)]">
               {error}
             </p>
           )}
@@ -445,7 +445,7 @@ function PanelProcesando({ total }: { total: number }) {
 
 function ChipArchivo({ archivo, onQuitar, bloqueado }: { archivo: ArchivoCargado; onQuitar: () => void; bloqueado: boolean }) {
   return (
-    <li className="flex items-center gap-2 min-h-11 pl-3 pr-1 rounded-[8px] bg-[var(--color-surface-2)]">
+    <li className="flex items-center gap-2 min-h-11 pl-3 pr-1 rounded-md bg-[var(--color-surface-2)]">
       <NavIcon
         name={archivo.kind === 'pdf' ? 'FilePdf' : 'FileXls'}
         size={18}
@@ -457,7 +457,7 @@ function ChipArchivo({ archivo, onQuitar, bloqueado }: { archivo: ArchivoCargado
         onClick={onQuitar}
         disabled={bloqueado}
         aria-label={`Quitar ${archivo.name}`}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)] disabled:opacity-40"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--color-muted)] hover:text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)] disabled:opacity-40"
       >
         <NavIcon name="X" size={16} />
       </button>
@@ -472,7 +472,7 @@ function HuecoVacio({ kind, onAnadir, bloqueado }: { kind: UploadKind; onAnadir:
     <div
       {...soltar}
       className={cn(
-        'flex flex-wrap items-center gap-2 min-h-11 px-3 py-1.5 rounded-[8px] border border-dashed transition-colors',
+        'flex flex-wrap items-center gap-2 min-h-11 px-3 py-1.5 rounded-md border border-dashed transition-colors',
         arrastrando
           ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
           : 'border-[var(--color-hairline-strong)]',
@@ -492,7 +492,7 @@ function HuecoVacio({ kind, onAnadir, bloqueado }: { kind: UploadKind; onAnadir:
         type="button"
         disabled={bloqueado}
         onClick={() => ref.current?.click()}
-        className="min-h-11 px-3 rounded-[8px] text-[14px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] disabled:opacity-40"
+        className="min-h-11 px-3 rounded-md text-[14px] font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] disabled:opacity-40"
       >
         Añadir
       </button>
@@ -586,7 +586,7 @@ function EnvioCard({
             disabled={bloqueado}
             onClick={() => setEditando(true)}
             aria-label={`Cambiar el nombre de ${envio.label}`}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)] disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)] disabled:opacity-40"
           >
             <NavIcon name="PencilSimple" size={17} />
           </button>
@@ -596,17 +596,17 @@ function EnvioCard({
           disabled={bloqueado}
           onClick={onEliminar}
           aria-label={`Eliminar el envío ${envio.label}`}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-red-soft)] hover:text-[var(--color-red-ink)] disabled:opacity-40"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-red-soft)] hover:text-[var(--color-red-ink)] disabled:opacity-40"
         >
           <NavIcon name="Trash" size={17} />
         </button>
       </div>
 
       {envio.juntadoPorNosotros && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 rounded-[8px] bg-[var(--color-yellow-soft)] px-3 py-2 text-[13.5px] text-[var(--color-yellow-ink)]">
+        <div className="mt-2 flex flex-wrap items-center gap-2 rounded-md bg-[var(--color-yellow-soft)] px-3 py-2 text-[13.5px] text-[var(--color-yellow-ink)]">
           <NavIcon name="Warning" size={16} />
           <span className="flex-1 min-w-0">Los hemos juntado nosotros: comprueba que los PDFs son del mismo envío.</span>
-          <button type="button" onClick={onConfirmarJuntado} className="min-h-11 px-2.5 rounded-[6px] font-semibold underline underline-offset-2">
+          <button type="button" onClick={onConfirmarJuntado} className="min-h-11 px-2.5 rounded-sm font-semibold underline underline-offset-2">
             Sí, son del mismo
           </button>
         </div>
@@ -713,7 +713,7 @@ function ResultCard({
             {chips.length > 0 && (
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {chips.map((c) => (
-                  <li key={c.texto} className={cn('rounded-[6px] px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[c.tono])}>
+                  <li key={c.texto} className={cn('rounded-sm px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[c.tono])}>
                     {c.texto}
                   </li>
                 ))}
@@ -744,7 +744,7 @@ function ResultCard({
         </div>
 
         {r.error && (
-          <p role="alert" className="m-0 mt-3 rounded-[8px] bg-[var(--color-red-soft)] px-3 py-2.5 text-[14px] text-[var(--color-red-ink)]">
+          <p role="alert" className="m-0 mt-3 rounded-md bg-[var(--color-red-soft)] px-3 py-2.5 text-[14px] text-[var(--color-red-ink)]">
             {r.error}
           </p>
         )}

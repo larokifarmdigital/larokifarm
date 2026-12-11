@@ -61,7 +61,7 @@ export function PublishBlockedDialog({
                   <button
                     type="button"
                     onClick={() => onReview(issue)}
-                    className="group flex w-full items-start gap-2 py-2 text-left rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    className="group flex w-full items-start gap-2 py-2 text-left rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   >
                     <span className="flex-1 min-w-0">
                       <span className="block text-[13.5px] font-medium text-[var(--color-ink)]">{issue.label}</span>

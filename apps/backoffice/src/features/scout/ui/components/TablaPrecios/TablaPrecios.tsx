@@ -149,7 +149,7 @@ export function TablaPrecios({ filas, terminado }: { filas: FilaPrecio[]; termin
             <li
               key={f.clave}
               className={cn(
-                'rounded-[10px] border px-3.5 pt-3 pb-1',
+                'rounded-lg border px-3.5 pt-3 pb-1',
                 barata ? 'border-[var(--color-green-ink)] bg-[var(--color-green-soft)]/50' : 'border-[var(--color-hairline-strong)]',
               )}
             >

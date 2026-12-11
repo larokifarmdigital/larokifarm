@@ -131,7 +131,7 @@ export function VistaPreviaPanel({ onCerrar, vistaInicial = 'ordenador' }: { onC
   return (
     <section
       aria-labelledby="vista-previa-titulo"
-      className="flex h-full min-h-0 flex-col overflow-hidden rounded-[12px] border border-[var(--color-hairline)] bg-[var(--color-surface)]"
+      className="flex h-full min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)]"
     >
       <header className="flex items-center gap-1 border-b border-[var(--color-hairline)] px-3 py-2">
         <div className="mr-auto min-w-0">
@@ -144,7 +144,7 @@ export function VistaPreviaPanel({ onCerrar, vistaInicial = 'ordenador' }: { onC
           </p>
         </div>
 
-        <div role="group" aria-label="Tamaño de pantalla" className="flex rounded-[8px] bg-[var(--color-surface-sunken)] p-0.5">
+        <div role="group" aria-label="Tamaño de pantalla" className="flex rounded-md bg-[var(--color-surface-sunken)] p-0.5">
           <BotonVista activo={vista === 'ordenador'} onClick={() => setVista('ordenador')} icono="Monitor" texto="Ordenador" />
           <BotonVista activo={vista === 'movil'} onClick={() => setVista('movil')} icono="DeviceMobile" texto="Móvil" />
         </div>
@@ -206,7 +206,7 @@ export function VistaPreviaPanel({ onCerrar, vistaInicial = 'ordenador' }: { onC
 }
 
 const CLASE_ICONO =
-  'flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:h-8 lg:w-8';
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:h-8 lg:w-8';
 
 function BotonIcono({ icono, texto, onClick }: { icono: 'ArrowsClockwise' | 'X'; texto: string; onClick: () => void }) {
   return (
@@ -235,7 +235,7 @@ function BotonVista({
       title={texto}
       aria-label={texto}
       className={cn(
-        'flex h-11 w-11 items-center justify-center rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:h-7 lg:w-8',
+        'flex h-11 w-11 items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:h-7 lg:w-8',
         activo ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-sm' : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
       )}
     >

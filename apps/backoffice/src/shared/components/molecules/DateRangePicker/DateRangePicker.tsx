@@ -94,7 +94,7 @@ export function DateRangePicker({
             e.preventDefault();
             document.getElementById(idFocoAlCerrar)?.focus();
           }}
-          className="z-50 rounded-[12px] border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[var(--shadow-elevated)] outline-none"
+          className="z-50 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[var(--shadow-elevated)] outline-none"
         >
           <div className="px-3 pt-3 pb-1">
             <Calendario from={from} to={to} onChange={onChange} />
@@ -107,11 +107,11 @@ export function DateRangePicker({
             <button
               type="button"
               onClick={() => onChange({ from: '', to: '' })}
-              className="min-h-11 sm:min-h-9 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
+              className="min-h-11 sm:min-h-9 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
             >
               Borrar fechas
             </button>
-            <Popover.Close className="min-h-11 sm:min-h-9 rounded-[8px] bg-[var(--color-accent)] px-4 text-[14px] font-semibold text-white hover:bg-[var(--color-accent-hover)]">
+            <Popover.Close className="min-h-11 sm:min-h-9 rounded-md bg-[var(--color-accent)] px-4 text-[14px] font-semibold text-white hover:bg-[var(--color-accent-hover)]">
               Listo
             </Popover.Close>
           </div>

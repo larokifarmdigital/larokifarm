@@ -48,7 +48,7 @@ export function LimiteIaDialog({ farmacia, onClose }: { farmacia: UsoIaFarmacia;
     >
       <form id={`${id}-form`} onSubmit={enviar} noValidate className="flex flex-col gap-4">
         {errorGeneral && (
-          <p role="alert" className="m-0 rounded-[8px] bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
+          <p role="alert" className="m-0 rounded-md bg-[var(--color-red-soft)] px-3 py-2 text-[13.5px] text-[var(--color-red-ink)]">
             {errorGeneral}
           </p>
         )}

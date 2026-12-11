@@ -77,7 +77,7 @@ export async function HistorialPreciosView({ params }: { params: HistorialPrecio
           {total > 0 ? `${total} ${total === 1 ? 'consulta' : 'consultas'}${hayFiltros ? ' con estos filtros' : ''}` : ''}
         </p>
         {hayFiltros && total > 0 && (
-          <QuitarFiltrosPrecios className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-[8px] px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]" />
+          <QuitarFiltrosPrecios className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)] hover:text-[var(--color-ink)]" />
         )}
       </div>
 
@@ -90,7 +90,7 @@ export async function HistorialPreciosView({ params }: { params: HistorialPrecio
             {hayFiltros ? 'Ninguna consulta coincide con los filtros' : 'Aún no hay consultas de precios'}
           </h2>
           {hayFiltros ? (
-            <QuitarFiltrosPrecios className="inline-flex min-h-11 items-center gap-1.5 rounded-[8px] border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] px-4 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]" />
+            <QuitarFiltrosPrecios className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] px-4 text-[14px] font-medium text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]" />
           ) : (
             <Button asChild variant="accent">
               <Link href="/scout">Comparar precio</Link>

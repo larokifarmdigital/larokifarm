@@ -23,7 +23,7 @@ export function EditorMobileActionBar() {
             data-abrir-vista-previa=""
             aria-label="Vista previa"
             title="Vista previa"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[var(--color-ink-2)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] text-[var(--color-ink-2)]"
           >
             <NavIcon name="Eye" size={18} />
           </button>

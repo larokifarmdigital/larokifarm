@@ -9,7 +9,7 @@ import { cn } from '@/shared/lib/cn';
 import { useFarmaciaEditor } from '@/features/farmacias/ui/context/EditorContext';
 
 const ITEM =
-  'flex w-full min-h-11 items-center gap-2.5 px-3 rounded-[6px] text-[14px] text-[var(--color-ink)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-sunken)] data-[disabled]:opacity-40 data-[disabled]:cursor-default';
+  'flex w-full min-h-11 items-center gap-2.5 px-3 rounded-sm text-[14px] text-[var(--color-ink)] outline-none cursor-pointer data-[highlighted]:bg-[var(--color-surface-sunken)] data-[disabled]:opacity-40 data-[disabled]:cursor-default';
 
 /**
  * Fila de una lista ordenable del editor (servicios, preguntas, puntos
@@ -73,7 +73,7 @@ export function FilaLista({
               onEdit();
             }
           }}
-          className="flex flex-1 min-w-0 min-h-11 items-center gap-3 px-3 py-2.5 text-left rounded-[6px] cursor-pointer"
+          className="flex flex-1 min-w-0 min-h-11 items-center gap-3 px-3 py-2.5 text-left rounded-sm cursor-pointer"
         >
           {icono && <span className="shrink-0">{icono}</span>}
           <span className="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export function FilaLista({
         {...attributes}
         {...listeners}
         aria-label={`Mover «${nombre}» (arrastra o usa las flechas)`}
-        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-[4px] text-[var(--color-muted)] hover:text-[var(--color-ink-2)] cursor-pointer active:cursor-grabbing"
+        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-xs text-[var(--color-muted)] hover:text-[var(--color-ink-2)] cursor-pointer active:cursor-grabbing"
       >
         <NavIcon name="DotsSixVertical" size={14} weight="bold" />
       </button>
@@ -121,7 +121,7 @@ export function FilaLista({
         type="button"
         onClick={onEdit}
         data-foco-tras-modal={destacar ? '' : undefined}
-        className="flex-1 min-w-0 min-h-11 flex items-center gap-3 px-2 sm:px-0 py-1 text-left rounded-[6px]"
+        className="flex-1 min-w-0 min-h-11 flex items-center gap-3 px-2 sm:px-0 py-1 text-left rounded-sm"
       >
         {icono && <span className="shrink-0">{icono}</span>}
         <span className="min-w-0 flex-1">
@@ -147,7 +147,7 @@ export function FilaLista({
         type="button"
         onClick={onEdit}
         aria-label={`Editar «${nombre}»`}
-        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-[4px] text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
+        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-xs text-[var(--color-muted)] hover:text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
       >
         <NavIcon name="PencilSimple" size={14} />
       </button>
@@ -155,7 +155,7 @@ export function FilaLista({
         type="button"
         onClick={onRemove}
         aria-label={`Eliminar «${nombre}»`}
-        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-[4px] text-[var(--color-muted)] hover:text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)]"
+        className="hidden sm:flex shrink-0 h-8 w-8 items-center justify-center rounded-xs text-[var(--color-muted)] hover:text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)]"
       >
         <NavIcon name="Trash" size={14} />
       </button>
@@ -163,7 +163,7 @@ export function FilaLista({
       <DropdownMenu.Root>
         <DropdownMenu.Trigger
           aria-label={`Opciones de «${nombre}»`}
-          className="sm:hidden shrink-0 h-11 w-11 flex items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)]"
+          className="sm:hidden shrink-0 h-11 w-11 flex items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-surface-sunken)]"
         >
           <NavIcon name="DotsThree" size={20} weight="bold" />
         </DropdownMenu.Trigger>
@@ -171,7 +171,7 @@ export function FilaLista({
           <DropdownMenu.Content
             align="end"
             sideOffset={4}
-            className="z-50 min-w-[200px] rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)]"
+            className="z-50 min-w-[200px] rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] p-1.5 shadow-[var(--shadow-elevated)]"
           >
             <DropdownMenu.Item className={ITEM} onSelect={onEdit}>
               <NavIcon name="PencilSimple" size={16} className="text-[var(--color-muted)]" />

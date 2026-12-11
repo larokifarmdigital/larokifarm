@@ -125,7 +125,7 @@ export function MultiImageField({
           {value.map((img, i) => (
             <figure
               key={img.id}
-              className="group relative overflow-hidden rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)] aspect-square"
+              className="group relative overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface-sunken)] aspect-square"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.url} alt="" className="h-full w-full object-cover" />
@@ -161,7 +161,7 @@ export function MultiImageField({
             <label
               {...dropHandlers}
               className={cn(
-                'relative aspect-square flex flex-col items-center justify-center gap-1.5 rounded-[10px] border-2 border-dashed cursor-pointer text-[13px] transition-colors',
+                'relative aspect-square flex flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed cursor-pointer text-[13px] transition-colors',
                 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--color-accent)] has-[:focus-visible]:outline-offset-2',
                 dropZoneClass(dragging, isPending),
               )}

@@ -78,7 +78,7 @@ export function TimePicker({
           align="start"
           sideOffset={6}
           collisionPadding={8}
-          className="z-50 rounded-[10px] bg-[var(--color-surface)] border border-[var(--color-hairline)] shadow-[var(--shadow-elevated)] p-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+          className="z-50 rounded-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] shadow-[var(--shadow-elevated)] p-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
         >
           <div className="flex items-stretch gap-2">
             <ScrollColumn
@@ -165,7 +165,7 @@ function ScrollColumn({
               tabIndex={active ? 0 : -1}
               onClick={() => onSelect(n)}
               className={cn(
-                'w-full h-11 sm:h-8 flex items-center justify-center rounded-[6px] text-[13px] font-mono-tabular tabular-nums transition-colors',
+                'w-full h-11 sm:h-8 flex items-center justify-center rounded-sm text-[13px] font-mono-tabular tabular-nums transition-colors',
                 active
                   ? 'bg-[var(--color-accent)] text-white font-medium'
                   : 'text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]',

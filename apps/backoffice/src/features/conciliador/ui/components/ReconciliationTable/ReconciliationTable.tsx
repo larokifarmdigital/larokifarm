@@ -43,7 +43,7 @@ export function ReconciliationTable({ lines }: { lines: ReconciledLine[] }) {
             onClick={() => setVerTodas((v) => !v)}
             aria-pressed={verTodas}
             className={cn(
-              'min-h-11 px-3 rounded-[8px] text-[14px] font-medium hover:bg-[var(--color-accent-soft)]',
+              'min-h-11 px-3 rounded-md text-[14px] font-medium hover:bg-[var(--color-accent-soft)]',
               verTodas ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-ink)]' : 'text-[var(--color-accent)]',
             )}
           >
@@ -58,7 +58,7 @@ export function ReconciliationTable({ lines }: { lines: ReconciledLine[] }) {
           <li key={`${l.nationalCode}-${i}`} className="px-4 py-3.5">
             <p className="m-0 text-[14.5px] font-medium text-[var(--color-ink)]">{l.description}</p>
             <p className="m-0 mt-0.5 text-[12.5px] text-[var(--color-muted)] font-mono-tabular">CN {l.nationalCode || '—'}</p>
-            <span className={cn('mt-2 inline-block rounded-[6px] px-2 py-1 text-[13px] font-medium', CLASE_TONO[tonoLinea(l)])}>
+            <span className={cn('mt-2 inline-block rounded-sm px-2 py-1 text-[13px] font-medium', CLASE_TONO[tonoLinea(l)])}>
               {etiquetaLinea(l)}
             </span>
             <dl className="mt-2 grid grid-cols-3 gap-2 text-[13px]">
@@ -104,7 +104,7 @@ export function ReconciliationTable({ lines }: { lines: ReconciledLine[] }) {
                 <td className="px-4 py-2.5 whitespace-nowrap tabular-nums text-[var(--color-ink-2)]">{l.nationalCode || '—'}</td>
                 <td className="px-3 py-2.5 text-[var(--color-ink)]">{l.description}</td>
                 <td className="px-3 py-2.5">
-                  <span className={cn('inline-block rounded-[6px] px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[tonoLinea(l)])}>
+                  <span className={cn('inline-block rounded-sm px-2 py-0.5 text-[13px] font-medium', CLASE_TONO[tonoLinea(l)])}>
                     {etiquetaLinea(l)}
                   </span>
                 </td>

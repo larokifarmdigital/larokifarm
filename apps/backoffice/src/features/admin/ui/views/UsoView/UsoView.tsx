@@ -20,7 +20,7 @@ function Cifra({ titulo, valor, nota }: { titulo: string; valor: string; nota: s
 
 function Aviso({ children }: { children: React.ReactNode }) {
   return (
-    <div role="status" className="mb-4 flex items-start gap-3 rounded-[10px] bg-[var(--color-yellow-soft)] px-4 py-3 text-[14px] leading-[1.5] text-[var(--color-yellow-ink)]">
+    <div role="status" className="mb-4 flex items-start gap-3 rounded-lg bg-[var(--color-yellow-soft)] px-4 py-3 text-[14px] leading-[1.5] text-[var(--color-yellow-ink)]">
       <NavIcon name="Warning" size={18} weight="fill" className="mt-0.5 shrink-0" />
       <div>{children}</div>
     </div>

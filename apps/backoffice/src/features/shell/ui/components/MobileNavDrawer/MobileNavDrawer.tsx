@@ -53,7 +53,7 @@ export function MobileNavDrawer({
             <BrandMark />
             <Dialog.Close
               aria-label="Cerrar menú"
-              className="flex h-11 w-11 items-center justify-center rounded-[8px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-[var(--color-ink-2)] hover:bg-[var(--color-surface-sunken)]"
             >
               <NavIcon name="X" size={18} />
             </Dialog.Close>
@@ -70,7 +70,7 @@ export function MobileNavDrawer({
                   // Tras cerrar el menú (devuelve el foco a su botón), se abre el formulario.
                   requestAnimationFrame(ayuda.abrir);
                 }}
-                className="mt-2 flex w-full items-center gap-3 min-h-11 px-3 rounded-[8px] text-[15px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface)]"
+                className="mt-2 flex w-full items-center gap-3 min-h-11 px-3 rounded-md text-[15px] text-[var(--color-ink-2)] hover:bg-[var(--color-surface)]"
               >
                 <NavIcon name="Question" size={18} className="text-[var(--color-muted)]" />
                 Ayuda y soporte
@@ -87,7 +87,7 @@ export function MobileNavDrawer({
             <button
               type="button"
               onClick={() => void signOut({ callbackUrl: '/login' })}
-              className="mt-3 w-full min-h-11 flex items-center justify-center gap-2 rounded-[8px] border border-[var(--color-hairline-strong)] text-[14px] font-medium text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)] transition-colors"
+              className="mt-3 w-full min-h-11 flex items-center justify-center gap-2 rounded-md border border-[var(--color-hairline-strong)] text-[14px] font-medium text-[var(--color-red-ink)] hover:bg-[var(--color-red-soft)] transition-colors"
             >
               <NavIcon name="SignOut" size={16} />
               Cerrar sesión

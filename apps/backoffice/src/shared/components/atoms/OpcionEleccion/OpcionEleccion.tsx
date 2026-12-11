@@ -33,7 +33,7 @@ export function OpcionEleccion({
   return (
     <label
       className={cn(
-        '-mx-2 flex gap-3 rounded-[8px] px-2 min-h-11 sm:min-h-9 hover:bg-[var(--color-surface-2)]',
+        '-mx-2 flex gap-3 rounded-md px-2 min-h-11 sm:min-h-9 hover:bg-[var(--color-surface-2)]',
         'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--color-accent)] has-[:focus-visible]:outline-offset-0',
         descripcion ? 'items-start py-1.5' : 'items-center',
         desactivado ? 'cursor-not-allowed opacity-60 hover:bg-transparent' : 'cursor-pointer',

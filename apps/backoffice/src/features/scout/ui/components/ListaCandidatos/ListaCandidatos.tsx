@@ -35,7 +35,7 @@ export function ListaCandidatos({
               type="button"
               onClick={() => onElegir(c)}
               aria-disabled={deshabilitado || undefined}
-              className="w-full min-h-11 flex items-center gap-3 rounded-[10px] border border-[var(--color-control-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-left hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+              className="w-full min-h-11 flex items-center gap-3 rounded-lg border border-[var(--color-control-border)] bg-[var(--color-surface)] px-3.5 py-2.5 text-left hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-[14.5px] font-semibold text-[var(--color-ink)]">{c.nombre}</span>

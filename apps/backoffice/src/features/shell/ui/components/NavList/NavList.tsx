@@ -51,7 +51,7 @@ export function NavList({
                       // Con el menú cerrado, indica que la página actual está en este apartado
                       aria-current={padreActivo ? 'page' : undefined}
                       className={cn(
-                        'flex h-10 w-10 mx-auto items-center justify-center rounded-[8px] transition-colors duration-100',
+                        'flex h-10 w-10 mx-auto items-center justify-center rounded-md transition-colors duration-200',
                         padreActivo
                           ? 'bg-[var(--color-surface)] shadow-[var(--shadow-hairline)]'
                           : 'hover:bg-[var(--color-surface)]',
@@ -69,7 +69,7 @@ export function NavList({
                     <Tooltip.Content
                       side="right"
                       sideOffset={8}
-                      className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-[4px] shadow-[var(--shadow-elevated)]"
+                      className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-xs shadow-[var(--shadow-elevated)]"
                     >
                       {item.label}
                       <Tooltip.Arrow className="fill-[var(--color-ink)]" />
@@ -81,7 +81,7 @@ export function NavList({
                     side="right"
                     align="start"
                     sideOffset={8}
-                    className="min-w-[200px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-[10px] shadow-[var(--shadow-elevated)] p-1.5 z-50 outline-none"
+                    className="min-w-[200px] bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-lg shadow-[var(--shadow-elevated)] p-1.5 z-50 outline-none"
                   >
                     <DropdownMenu.Label className="px-2.5 py-1.5 text-[12px] font-semibold text-[var(--color-muted)]">
                       {item.label}
@@ -94,7 +94,7 @@ export function NavList({
                             href={hijo.href}
                             aria-current={activo ? 'page' : undefined}
                             className={cn(
-                              'flex items-center min-h-10 px-2.5 rounded-[6px] text-[14px] outline-none cursor-pointer',
+                              'flex items-center min-h-10 px-2.5 rounded-sm text-[14px] outline-none cursor-pointer',
                               activo
                                 ? 'text-[var(--color-accent-ink)] font-medium bg-[var(--color-accent-soft)]'
                                 : 'text-[var(--color-ink-2)] data-[highlighted]:bg-[var(--color-surface-2)]',
@@ -118,7 +118,7 @@ export function NavList({
             aria-current={padreEsPagina ? 'page' : undefined}
             aria-label={collapsed ? item.label : undefined}
             className={cn(
-              'group flex items-center rounded-[8px] transition-colors duration-100',
+              'group flex items-center rounded-md transition-colors duration-200',
               collapsed
                 ? 'h-10 w-10 justify-center mx-auto'
                 : drawer
@@ -148,7 +148,7 @@ export function NavList({
                   <Tooltip.Content
                     side="right"
                     sideOffset={8}
-                    className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-[4px] shadow-[var(--shadow-elevated)]"
+                    className="bg-[var(--color-ink)] text-white text-[12px] px-2 py-1 rounded-xs shadow-[var(--shadow-elevated)]"
                   >
                     {item.label}
                     <Tooltip.Arrow className="fill-[var(--color-ink)]" />
@@ -174,7 +174,7 @@ export function NavList({
                         href={hijo.href}
                         aria-current={activo ? 'page' : undefined}
                         className={cn(
-                          'flex items-center rounded-[6px] transition-colors duration-100',
+                          'flex items-center rounded-sm transition-colors duration-200',
                           drawer ? 'min-h-11 px-3 text-[14.5px]' : 'min-h-8 px-2.5 text-[13.5px]',
                           activo
                             ? 'text-[var(--color-accent-ink)] font-medium bg-[var(--color-accent-soft)]'

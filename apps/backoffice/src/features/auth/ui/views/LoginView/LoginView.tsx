@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import {
   CheckCircleIcon,
   ClockCounterClockwiseIcon,
@@ -42,11 +42,14 @@ export function LoginView({ from }: { from?: string }) {
 
         <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
           <div className="w-full max-w-[420px]">
-            <div className="mb-8 flex justify-center lg:hidden">
+            <div className="entrada-suave mb-8 flex justify-center lg:hidden">
               <BrandMark size="lg" />
             </div>
 
-            <div className="card p-6 shadow-[0_12px_40px_-16px_rgba(11,24,41,0.18)] sm:p-9">
+            <div
+              className="card entrada-suave rounded-2xl p-6 shadow-[0_1px_2px_rgba(11,24,41,0.04),0_24px_60px_-24px_rgba(11,24,41,0.22)] sm:p-9"
+              style={{ '--retraso': '80ms' } as CSSProperties}
+            >
               <h1 className="m-0 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)]">
                 Entra en tu farmacia
               </h1>
@@ -80,19 +83,23 @@ function PanelMarca() {
         <div className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-[#36a0da]/20 blur-3xl" />
       </div>
 
-      <span className="inline-flex self-start rounded-[14px] bg-white px-4 py-3 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)]">
+      <span className="entrada-suave inline-flex self-start rounded-xl bg-white px-4 py-3 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.45)]">
         <BrandMark alto={40} />
       </span>
 
       <div className="my-10">
-        <p className="m-0 max-w-[22ch] text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-balance">
+        <p className="entrada-suave m-0 max-w-[22ch] text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-balance">
           Todo lo de tu farmacia, en un solo sitio.
         </p>
 
         <ul className="m-0 mt-9 flex list-none flex-col gap-5 p-0">
-          {QUE_PUEDES_HACER.map((q) => (
-            <li key={q.titulo} className="flex gap-3.5">
-              <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-white/12 text-white ring-1 ring-white/15">
+          {QUE_PUEDES_HACER.map((q, i) => (
+            <li
+              key={q.titulo}
+              className="entrada-suave flex gap-3.5"
+              style={{ '--retraso': `${160 + i * 80}ms` } as CSSProperties}
+            >
+              <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-white/12 text-white ring-1 ring-white/15">
                 {q.icono}
               </span>
               <span className="min-w-0">
@@ -104,7 +111,11 @@ function PanelMarca() {
         </ul>
       </div>
 
-      <div aria-hidden className="w-full max-w-[360px] rounded-[12px] bg-white p-4 text-[var(--color-ink)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]">
+      <div
+        aria-hidden
+        className="entrada-suave w-full max-w-[360px] rounded-xl bg-white p-4 text-[var(--color-ink)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]"
+        style={{ '--retraso': '420ms' } as CSSProperties}
+      >
         <div className="flex items-center justify-between gap-3">
           <span className="text-[13.5px] font-semibold">Conciliación terminada</span>
           <span className="chip chip-green">

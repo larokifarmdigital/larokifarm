@@ -340,7 +340,7 @@ function SoloAdministrador({ feMapaUrl }: { feMapaUrl: ReturnType<ReturnType<typ
   const limpio = nuevo.replace(/^-+|-+$/g, '');
 
   return (
-    <section aria-labelledby="sec-admin" className="rounded-[12px] border border-dashed border-[var(--color-control-border)] p-4 sm:p-5">
+    <section aria-labelledby="sec-admin" className="rounded-lg border border-dashed border-[var(--color-control-border)] p-4 sm:p-5">
       <SectionHeader
         id="sec-admin"
         title="Solo administrador"
@@ -350,7 +350,7 @@ function SoloAdministrador({ feMapaUrl }: { feMapaUrl: ReturnType<ReturnType<typ
         <div>
           <p className="label m-0" id="slug-label">Identificador</p>
           <div className="mt-1 flex flex-wrap items-center gap-3">
-            <code id="slug" className="rounded-[6px] bg-[var(--color-surface-sunken)] px-2.5 py-1.5 text-[13.5px] text-[var(--color-ink)]">
+            <code id="slug" className="rounded-sm bg-[var(--color-surface-sunken)] px-2.5 py-1.5 text-[13.5px] text-[var(--color-ink)]">
               {farmacia.slug}
             </code>
             <Button type="button" variant="secondary" size="sm" onClick={() => { setNuevo(farmacia.slug); setCambiando(true); }}>
@@ -410,7 +410,7 @@ function SoloAdministrador({ feMapaUrl }: { feMapaUrl: ReturnType<ReturnType<typ
         }
       >
         <div className="space-y-3">
-          <p className={publicada ? 'm-0 rounded-[8px] bg-[var(--color-yellow-soft)] px-3 py-2.5 text-[13.5px] text-[var(--color-yellow-ink)]' : 'm-0 text-[13.5px] text-[var(--color-ink-2)]'}>
+          <p className={publicada ? 'm-0 rounded-md bg-[var(--color-yellow-soft)] px-3 py-2.5 text-[13.5px] text-[var(--color-yellow-ink)]' : 'm-0 text-[13.5px] text-[var(--color-ink-2)]'}>
             {publicada
               ? 'La web está publicada: si cambias el identificador, deja de actualizarse hasta que se configure el nuevo en su alojamiento.'
               : 'La web todavía no está publicada, así que puedes cambiarlo sin problema.'}

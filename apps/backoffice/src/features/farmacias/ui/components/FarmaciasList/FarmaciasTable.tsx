@@ -58,7 +58,7 @@ export function FarmaciasTable({
               <td className="pl-4 pr-2 py-3">
                 <Link
                   href={`/farmacias/${f.id}`}
-                  className="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-[4px]"
+                  className="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-xs"
                 >
                   <FarmaciaAvatar farmacia={f} size={36} />
                   <span className="min-w-0">

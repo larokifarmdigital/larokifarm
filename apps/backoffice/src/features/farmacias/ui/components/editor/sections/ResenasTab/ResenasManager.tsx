@@ -311,7 +311,7 @@ export function ResenasManager() {
                 <button
                   type="button"
                   onClick={() => setVisibles((n) => n + PAGE)}
-                  className="min-h-11 sm:min-h-9 rounded-[6px] px-4 text-[13.5px] text-[var(--color-ink-2)] border border-[var(--color-control-border)] hover:bg-[var(--color-surface-2)]"
+                  className="min-h-11 sm:min-h-9 rounded-sm px-4 text-[13.5px] text-[var(--color-ink-2)] border border-[var(--color-control-border)] hover:bg-[var(--color-surface-2)]"
                 >
                   Ver {Math.min(PAGE, filtradas.length - visibles)} más
                 </button>

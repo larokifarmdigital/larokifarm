@@ -38,7 +38,7 @@ export function ModalLocaleScope({
   return (
     <ScopedLocaleContext.Provider value={locale}>
       {activos.length > 1 && (
-        <div role="group" aria-label="Idioma en el que escribes" className="flex gap-1 p-1 overflow-x-auto rounded-[10px] bg-[var(--color-surface-sunken)]">
+        <div role="group" aria-label="Idioma en el que escribes" className="flex gap-1 p-1 overflow-x-auto rounded-lg bg-[var(--color-surface-sunken)]">
           {activos.map((l) => {
             const active = l === locale;
             const completo = values.every((v) => !activos.some((o) => filled(v, o)) || filled(v, l));
@@ -50,7 +50,7 @@ export function ModalLocaleScope({
                 onPulsar={() => setLocale(l)}
                 enFieldsetDesactivado={readOnly}
                 className={cn(
-                  'relative flex-1 shrink-0 flex items-center justify-center gap-1.5 h-11 sm:h-8 px-3 rounded-[7px] text-[13px] whitespace-nowrap transition-colors',
+                  'relative flex-1 shrink-0 flex items-center justify-center gap-1.5 h-11 sm:h-8 px-3 rounded-sm text-[13px] whitespace-nowrap transition-colors',
                   active
                     ? 'bg-[var(--color-surface)] text-[var(--color-ink)] font-medium shadow-[0_1px_2px_rgba(26,15,10,0.08)]'
                     : 'text-[var(--color-muted)] hover:text-[var(--color-ink-2)]',

@@ -37,7 +37,7 @@ export function LabelHelpIcon({
           side={side}
           sideOffset={6}
           collisionPadding={8}
-          className="z-50 max-w-[280px] bg-[var(--color-ink)] text-[var(--color-surface)] text-[12.5px] leading-[1.5] px-2.5 py-1.5 rounded-[6px] shadow-[var(--shadow-elevated)] data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"
+          className="z-50 max-w-[280px] bg-[var(--color-ink)] text-[var(--color-surface)] text-[12.5px] leading-[1.5] px-2.5 py-1.5 rounded-sm shadow-[var(--shadow-elevated)] data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0"
         >
           {children}
           <Tooltip.Arrow className="fill-[var(--color-ink)]" />

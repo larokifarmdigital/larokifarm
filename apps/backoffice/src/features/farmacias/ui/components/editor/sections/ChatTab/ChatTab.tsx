@@ -63,7 +63,7 @@ export function ChatTab() {
                   <label
                     key={p.valor}
                     className={cn(
-                      'flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border px-3.5 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-accent)]',
+                      'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-accent)]',
                       chat.posicion === p.valor
                         ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
                         : 'border-[var(--color-control-border)] bg-[var(--color-surface)]',
@@ -186,7 +186,7 @@ function CampoColor({ valor, onCambio }: { valor?: string; onCambio: (c: string 
           aria-label="Elegir color en la paleta"
           value={valor ?? '#1265b5'}
           onChange={(e) => escribir(e.target.value)}
-          className="h-11 w-14 shrink-0 cursor-pointer rounded-[8px] border border-[var(--color-control-border)] bg-[var(--color-surface)] p-1"
+          className="h-11 w-14 shrink-0 cursor-pointer rounded-md border border-[var(--color-control-border)] bg-[var(--color-surface)] p-1"
         />
         <Input
           id={`${id}-texto`}
@@ -229,23 +229,23 @@ function VistaPrevia({ chat, nombre, logoUrl }: { chat: ChatConfig; nombre: stri
   return (
     <figure className="m-0 self-start xl:sticky xl:top-[calc(3.5rem+72px)]">
       <figcaption className="label mb-2">Vista previa</figcaption>
-      <div aria-hidden className="relative h-[300px] overflow-hidden rounded-[12px] border border-[var(--color-hairline)] bg-[var(--color-surface-2)]">
+      <div aria-hidden className="relative h-[300px] overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface-2)]">
         <div
           className={cn(
-            'absolute bottom-[68px] w-[210px] overflow-hidden rounded-[12px] border border-[var(--color-hairline)] bg-white shadow-[0_10px_30px_-12px_rgba(11,24,41,0.35)]',
+            'absolute bottom-[68px] w-[210px] overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-white shadow-[0_10px_30px_-12px_rgba(11,24,41,0.35)]',
             chat.posicion === 'izquierda' ? 'left-3' : 'right-3',
           )}
         >
           <div className="flex items-center gap-2 border-b border-[var(--color-hairline)] bg-[var(--color-surface-2)] px-3 py-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element -- miniatura de una URL del propio backoffice */}
-            {logoUrl && <img src={logoUrl} alt="" className="h-5 w-5 rounded-[4px] object-contain" />}
+            {logoUrl && <img src={logoUrl} alt="" className="h-5 w-5 rounded-xs object-contain" />}
             <span className="truncate text-[12px] font-bold text-[var(--color-ink)]">{nombre}</span>
           </div>
           <div className="space-y-1.5 p-3">
             <div className="h-2 w-3/4 rounded bg-[var(--color-surface-sunken)]" />
             <div className="h-2 w-1/2 rounded bg-[var(--color-surface-sunken)]" />
             <div className="mt-2 flex items-center gap-1.5">
-              <span className="rounded-[6px] px-2 py-1 text-[10.5px] font-bold text-white" style={{ background: color }}>
+              <span className="rounded-sm px-2 py-1 text-[10.5px] font-bold text-white" style={{ background: color }}>
                 Buscar medicamento
               </span>
               {chat.mostrarDisponible && (

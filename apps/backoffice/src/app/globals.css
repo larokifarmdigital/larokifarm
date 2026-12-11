@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 /* Design tokens */
 
@@ -47,11 +48,12 @@
   --font-mono: var(--font-mono-family, 'Geist Mono'), 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
 
   /* Radios */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 16px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
 
   /* Sombras — base slate con tinte azul Torrents, más suaves y layered */
   --shadow-hairline: 0 0 0 1px var(--color-hairline);
@@ -65,7 +67,7 @@
     0 2px 4px rgba(11, 24, 41, 0.05),
     0 20px 40px -12px rgba(11, 24, 41, 0.14);
   --shadow-accent: 0 8px 24px -10px var(--color-accent-glow);
-  --shadow-focus: 0 0 0 3px var(--color-accent-tint);
+  --shadow-focus: 0 0 0 4px var(--color-accent-tint);
 
   /* Movimiento */
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
@@ -74,6 +76,10 @@
   --dur-fast: 140ms;
   --dur-base: 200ms;
   --dur-slow: 400ms;
+
+  /* Lo que usan transition-colors/transition-all sin duración explícita */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -244,7 +250,11 @@ h1, h2, h3, h4, h5, h6 {
 .card-interactive:hover {
   border-color: var(--color-hairline-strong);
   box-shadow: var(--shadow-elevated);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+.card-interactive:active {
+  transform: translateY(0) scale(0.995);
 }
 
 .hairline {
@@ -358,8 +368,9 @@ kbd {
   background: var(--color-surface);
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-sm);
-  transition: border-color var(--dur-fast) var(--ease-spring),
-    box-shadow var(--dur-fast) var(--ease-spring);
+  transition: border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
 }
 
 /* Móvil: zona táctil de 44px y 16px de letra (iOS no hace zoom al enfocar). */
@@ -589,7 +600,7 @@ dialog.editor-section-sheet::backdrop {
   --rdp-day-width: 2rem;
   --rdp-day_button-height: 2rem;
   --rdp-day_button-width: 2rem;
-  --rdp-day_button-border-radius: 6px;
+  --rdp-day_button-border-radius: 10px;
   --rdp-selected-border: 0;
   --rdp-today-color: var(--brand-primary);
   --rdp-outside-opacity: 0.35;
@@ -628,7 +639,7 @@ dialog.editor-section-sheet::backdrop {
 .rdp-brand .rdp-button_next {
   height: 1.75rem;
   width: 1.75rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-muted);
   transition: background 120ms ease;
 }
@@ -657,7 +668,7 @@ dialog.editor-section-sheet::backdrop {
   height: 2rem;
   width: 2rem;
   padding: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-weight: 400;
   font-size: 0.8125rem;
   line-height: 1;
@@ -728,4 +739,48 @@ dialog.editor-section-sheet::backdrop {
   padding-left: 9px;
   border-left: 3px solid var(--color-yellow-ink);
   border-radius: 2px;
+}
+
+/* Movimiento global -------------------------------------------------------- */
+
+/* Menús, desplegables, popovers y tooltips de Radix: aparecen desde su origen y
+   se van suaves. En @layer base para que las utilidades de un componente manden. */
+@layer base {
+  [data-radix-popper-content-wrapper] > * {
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  [data-radix-popper-content-wrapper] > [data-state='open'],
+  [data-radix-popper-content-wrapper] > [data-state='delayed-open'],
+  [data-radix-popper-content-wrapper] > [data-state='instant-open'] {
+    animation: capa-entra 180ms var(--ease-out);
+  }
+  [data-radix-popper-content-wrapper] > [data-state='closed'] {
+    animation: capa-sale 120ms ease-in forwards;
+  }
+}
+
+@keyframes capa-entra {
+  from { opacity: 0; transform: scale(0.96) translateY(-2px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes capa-sale {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: scale(0.97); }
+}
+
+/* Entrada de cada pantalla del panel. Solo `backwards`: al terminar no deja un
+   transform puesto, que rompería las barras position: fixed del editor. */
+.entrada-pagina {
+  animation: entrada-suave 360ms var(--ease-out) backwards;
+}
+
+/* Entrada escalonada (login): --retraso en el style de cada pieza. */
+.entrada-suave {
+  animation: entrada-suave 560ms var(--ease-out) backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes entrada-suave {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
 }

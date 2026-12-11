@@ -161,7 +161,7 @@ function ReportItem({
   const pendiente = report.status === 'OPEN';
 
   return (
-    <li className="rounded-[10px] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-3.5 sm:p-4">
+    <li className="rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] p-3.5 sm:p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className={cn('chip', pendiente ? 'chip-yellow' : 'chip-green')}>
           {pendiente ? 'Pendiente de revisar' : 'Solucionado'}
@@ -175,7 +175,7 @@ function ReportItem({
       </p>
 
       {!pendiente && report.resolvedNote && (
-        <div className="mt-3 rounded-[8px] bg-[var(--color-green-soft)] px-3 py-2.5">
+        <div className="mt-3 rounded-md bg-[var(--color-green-soft)] px-3 py-2.5">
           <p className="m-0 text-[13px] font-semibold text-[var(--color-green-ink)]">
             Respuesta{report.resolvedBy ? ` de ${report.resolvedBy.name}` : ''}
             {report.resolvedAt ? ` · ${formatDate(report.resolvedAt)}` : ''}
@@ -270,12 +270,12 @@ function FormularioNota({
           e.preventDefault();
           document.getElementById(campoId)?.focus();
         }}
-        className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[14px] bg-[var(--color-surface)] p-5 sm:p-6 shadow-2xl outline-none">
+        className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl bg-[var(--color-surface)] p-5 sm:p-6 shadow-2xl outline-none">
         <div className="flex items-start justify-between gap-3">
           <Dialog.Title className="m-0 text-[18px] font-bold tracking-[-0.01em] text-[var(--color-ink)]">{titulo}</Dialog.Title>
           <Dialog.Close
             aria-label="Cerrar"
-            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
+            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[var(--color-muted)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
           >
             <NavIcon name="X" size={18} />
           </Dialog.Close>
