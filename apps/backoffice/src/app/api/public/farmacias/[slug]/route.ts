@@ -6,6 +6,7 @@
  * build. Contrato en core/farmacias/application/publicContent.ts.
  */
 import { NextResponse } from 'next/server';
+import { eventosParaWeb } from '@/core/eventos';
 import { GetPublishedFarmaciaUseCase, getFarmaciaRepository, toLandingFarmacia } from '@/core/farmacias';
 import { publicBaseUrl } from '@/shared/lib/publicBaseUrl';
 
@@ -15,7 +16,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const farmacia = await new GetPublishedFarmaciaUseCase(getFarmaciaRepository()).execute(slug);
   if (!farmacia) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-  return NextResponse.json(toLandingFarmacia(farmacia, publicBaseUrl(req)), {
+  const base = publicBaseUrl(req);
+  // Los eventos van en vivo (no en la copia publicada) y un fallo no tumba la web.
+  const eventos = await eventosParaWeb(farmacia.id, base).catch((e) => {
+    console.error('[api/public] eventos', e instanceof Error ? e.message : e);
+    return [];
+  });
+  return NextResponse.json({ ...toLandingFarmacia(farmacia, base), eventos }, {
     headers: { 'Cache-Control': 'no-store' },
   });
 }

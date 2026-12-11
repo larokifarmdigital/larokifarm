@@ -1,7 +1,7 @@
 // Keys para content images en el storage.
 // Layout: <businessSlug>/content/<role>/<yyyy>/<cuid>-<safeName>.<ext>
 
-export const CONTENT_IMAGE_ROLES = ['logo', 'hero', 'sobre', 'servicio', 'gallery', 'og'] as const;
+export const CONTENT_IMAGE_ROLES = ['logo', 'hero', 'sobre', 'servicio', 'gallery', 'og', 'evento'] as const;
 export type ContentImageRole = (typeof CONTENT_IMAGE_ROLES)[number];
 
 export function buildContentImageKey(params: {

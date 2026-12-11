@@ -197,5 +197,18 @@
     "irA": "Zu Bild {n}",
     "pausar": "Diashow pausieren",
     "reanudar": "Diashow fortsetzen"
+  },
+  "eventos": {
+    "chip": "Nächste Veranstaltungen",
+    "titulo": "Demnächst in der Apotheke",
+    "subtitulo": "Workshops, Aktionen und besondere Tage. Besuchen Sie uns.",
+    "todoElDia": "Ganztägig",
+    "boton": {
+      "LEARN_MORE": "Mehr erfahren",
+      "BOOK": "Buchen",
+      "SIGN_UP": "Anmelden",
+      "CALL": "Anrufen"
+    },
+    "pestanaNueva": "Öffnet in einem neuen Tab"
   }
 }

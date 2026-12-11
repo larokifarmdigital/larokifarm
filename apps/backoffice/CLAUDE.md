@@ -55,6 +55,8 @@ src/
 │   ├── farmacias/  modelos (Farmacia, Servicio…), ports FarmaciaRepository +
 │   │               ContentImageRepository, adapters Prisma/mock, use cases
 │   │               (CreateFarmacia, Upload/Delete/Reorder/GetContentImage…)
+│   ├── eventos/    Eventos en Google Maps (ver sección «Eventos»)
+│   ├── google/     OAuth con refresh token, googleFetch, listarFichas
 │   └── storage/    StorageRepository + StorageR2/StorageLocal + getStorage()
 ├── features/       FRONTEND por pantalla: ui/{views,components,context,lib} + actions/
 │   ├── farmacias/  lista, wizard y editor (ver abajo) · actions finas → core
@@ -222,7 +224,7 @@ ciudad`) y `ciudad` (lista y buscador del backoffice).
   (`aria-readonly`, sin barra) + sin "Empezar con un horario típico".
 
 ### Módulos por usuario (24-11-2026)
-- Columna `users.modules` (`AppModule[]`: CONCILIADOR, COMPARADOR; migración
+- Columna `users.modules` (`AppModule[]`: CONCILIADOR, COMPARADOR, EVENTOS; migración
   `20261124100000_user_modules`, ya ejecutada en Neon). Los usuarios que había
   recibieron CONCILIADOR; los nuevos empiezan sin ninguno.
 - SUPER_ADMIN los tiene TODOS sin casillas. Decisión única:
@@ -400,6 +402,48 @@ ciudad`) y `ciudad` (lista y buscador del backoffice).
   desplegar; "Primer/Segundo horario"; "Copiar de…". `HorarioTab`: "Empezar con
   un horario típico" solo si está vacío; si no, "Copiar el lunes a
   martes–viernes" (con confirmación). Festivos/cierres: fase aparte.
+
+## Eventos en Google Maps (11-12-2026)
+
+Módulo `EVENTOS` (`requireModulo('eventos')`), pantalla `/eventos`. Plan y
+casos en `docs/plan-eventos-google.md` (raíz). Cada farmacia publica eventos
+como `localPosts` tipo EVENT en la Business Profile API v4 y la web los muestra.
+- Código: `core/eventos` (domain/application/infrastructure; `publicacionesGoogle.ts`
+  habla con Google) y `core/google` (cliente OAuth, `googleFetch`, `listarFichas`).
+  UI en `features/eventos`. Tablas `google_eventos`, `google_eventos_fijos`,
+  `google_eventos_historial`, `google_eventos_procesos` + `businesses.mostrarEventos`
+  (migración `20261211100000_eventos_google`, ya ejecutada en Neon).
+- UI: pestañas Próximos / Borradores / Fijos cada año / Pasados, acciones en ⋯.
+  Formulario en Modal `xl` con vista previa «En Google» (aproximación propia) y
+  «En la web» (calca `apps/torrents/src/components/Eventos.astro`; si cambias
+  uno, cambia el otro). Interruptor «Mostrar los eventos en la web» y
+  «Enlazar ficha de Google» (solo admin).
+- Fijos cada año: DIA_FIJO o DIA_SEMANA (ordinal 1-4, -1 = último); antelación
+  por defecto 14 días. Programar admite hora (por defecto 08:00).
+- Fechas en hora de Madrid como cadenas, no `Date`.
+- Cron: Cloudflare Worker `workers/eventos-cron` cada 15 min →
+  `POST /api/cron/eventos` con Bearer `CRON_SECRET` (Vercel Hobby solo permite
+  cron diario). Las tareas diarias corren desde las 08:00.
+- Anti-duplicados (no los rompas): `reservarEnvio` (updateMany condicional a
+  ENVIANDO, incrementa `intentos`); `buscarIgual` paginado excluyendo posts ya
+  enlazados; envíos atascados >5 min en ENVIANDO pasan a ERROR temporal; un post
+  borrado a mano en Google se recrea. «Quitar de Google y pasar a borrador»
+  (`pasarABorrador`) borra el post (y el huérfano si hubo intentos), resetea
+  `googlePostName`/`intentos` y relanza la web; pide confirmación en la UI.
+- Formulario: «¿Qué tipo de evento es?» = Una sola vez (calendario) / Se repite
+  cada año (regla); antes era una casilla y el cliente no encontraba la fecha.
+- Env (solo nombres): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
+  `GOOGLE_REFRESH_TOKEN`, `CRON_SECRET`. La foto solo se manda a Google si
+  `BACKOFFICE_PUBLIC_URL` es https.
+- API pública `GET /api/public/farmacias/:slug` y la de vista previa añaden
+  `eventos` EN VIVO (no de la copia publicada): EN_REVISION/PUBLICADO sin
+  terminar, máx. 12; un fallo devuelve `[]`.
+- `Modal` admite `data-autofocus` para elegir el campo con foco inicial;
+  `DatePicker` de un día en `shared/components/molecules/DatePicker`.
+- Pendiente: poner `CRON_SECRET`, `GOOGLE_*` y `BACKOFFICE_PUBLIC_URL` en
+  Vercel; desplegar el worker con su secret (cuenta Cloudflare de empresa);
+  primera prueba real (Fase 1) con un evento que elija el usuario; Chamarro sin
+  ficha enlazada aún.
 
 ## Modelo de contenido (fuente de verdad)
 

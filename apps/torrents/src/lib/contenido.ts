@@ -129,6 +129,21 @@ export type FeatureItem = {
   descripcion?: LocalizedString;
 };
 
+/** Evento de Google Maps (backoffice → `eventos`). Texto solo en castellano. */
+export type EventoWeb = {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  imagenUrl?: string;
+  /** 'YYYY-MM-DD', hora de Madrid. */
+  fechaInicio: string;
+  fechaFin: string;
+  horaInicio?: string;
+  horaFin?: string;
+  todoElDia: boolean;
+  boton?: { tipo: 'LEARN_MORE' | 'BOOK' | 'SIGN_UP' | 'CALL'; texto: string; url?: string };
+};
+
 export type Farmacia = {
   _id: string;
   nombre: string;
@@ -172,6 +187,8 @@ export type Farmacia = {
   chat?: Partial<import('./ajustes').ChatWeb>;
   avisoLegal?: LegalTexto;
   politicaPrivacidad?: LegalTexto;
+  /** Próximos eventos (ya filtrados por el backoffice: en Google y sin terminar). */
+  eventos?: EventoWeb[];
 };
 
 

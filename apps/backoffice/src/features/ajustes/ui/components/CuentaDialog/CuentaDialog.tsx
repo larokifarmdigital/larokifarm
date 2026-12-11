@@ -13,6 +13,7 @@ export type DatosCuenta = { nombre: string; email: string; rol: RolCuenta; farma
 const DESCRIPCION_MODULO: Record<Modulo, string> = {
   conciliador: 'Subir albaranes y pedidos, conciliarlos y ver el historial.',
   comparador: 'Buscar precios de otras farmacias online.',
+  eventos: 'Crear, programar y publicar eventos en la ficha de Google Maps de su farmacia.',
 };
 
 type Resultado = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };

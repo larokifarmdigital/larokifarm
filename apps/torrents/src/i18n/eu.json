@@ -197,5 +197,18 @@
     "irA": "Joan {n}. irudira",
     "pausar": "Pausatu irudien aurkezpena",
     "reanudar": "Berrekin irudien aurkezpenari"
+  },
+  "eventos": {
+    "chip": "Hurrengo ekitaldiak",
+    "titulo": "Farmaziako hurrengo hitzorduak",
+    "subtitulo": "Tailerrak, kanpainak eta jardunaldi bereziak. Etorri gu ikustera.",
+    "todoElDia": "Egun osoa",
+    "boton": {
+      "LEARN_MORE": "Informazio gehiago",
+      "BOOK": "Erreserbatu",
+      "SIGN_UP": "Izena eman",
+      "CALL": "Deitu"
+    },
+    "pestanaNueva": "Fitxa berri batean irekitzen da"
   }
 }

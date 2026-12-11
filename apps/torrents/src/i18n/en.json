@@ -197,5 +197,18 @@
     "irA": "Go to image {n}",
     "pausar": "Pause slideshow",
     "reanudar": "Resume slideshow"
+  },
+  "eventos": {
+    "chip": "Upcoming events",
+    "titulo": "What's coming up at the pharmacy",
+    "subtitulo": "Workshops, campaigns and special days. Come and see us.",
+    "todoElDia": "All day",
+    "boton": {
+      "LEARN_MORE": "Learn more",
+      "BOOK": "Book",
+      "SIGN_UP": "Sign up",
+      "CALL": "Call"
+    },
+    "pestanaNueva": "Opens in a new tab"
   }
 }

@@ -197,5 +197,18 @@
     "irA": "Vai all'immagine {n}",
     "pausar": "Metti in pausa la presentazione",
     "reanudar": "Riprendi la presentazione"
+  },
+  "eventos": {
+    "chip": "Prossimi eventi",
+    "titulo": "I prossimi appuntamenti in farmacia",
+    "subtitulo": "Laboratori, campagne e giornate speciali. Vieni a trovarci.",
+    "todoElDia": "Tutto il giorno",
+    "boton": {
+      "LEARN_MORE": "Scopri di più",
+      "BOOK": "Prenota",
+      "SIGN_UP": "Iscriviti",
+      "CALL": "Chiama"
+    },
+    "pestanaNueva": "Si apre in una nuova scheda"
   }
 }

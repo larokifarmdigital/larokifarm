@@ -197,5 +197,18 @@
     "irA": "Ir a la imagen {n}",
     "pausar": "Pausar el pase de imágenes",
     "reanudar": "Reanudar el pase de imágenes"
+  },
+  "eventos": {
+    "chip": "Próximos eventos",
+    "titulo": "Próximas citas en la farmacia",
+    "subtitulo": "Talleres, campañas y jornadas especiales. Ven a vernos.",
+    "todoElDia": "Todo el día",
+    "boton": {
+      "LEARN_MORE": "Más información",
+      "BOOK": "Reservar",
+      "SIGN_UP": "Apuntarme",
+      "CALL": "Llamar"
+    },
+    "pestanaNueva": "Se abre en una pestaña nueva"
   }
 }

@@ -1,0 +1,17 @@
+# Dispara cada 15 min el proceso automático de los eventos de Google del backoffice
+# (publicar programados, crear los fijos de cada año, terminar los pasados).
+# Cuenta de Cloudflare de empresa. Secreto: CRON_SECRET (wrangler secret put CRON_SECRET),
+# el mismo valor que CRON_SECRET en Vercel. Toda la lógica vive en el backoffice.
+name = "larokifarm-eventos-cron"
+main = "src/index.ts"
+compatibility_date = "2026-01-15"
+workers_dev = false
+
+[vars]
+BACKOFFICE_URL = "https://larokifarm.vercel.app"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true

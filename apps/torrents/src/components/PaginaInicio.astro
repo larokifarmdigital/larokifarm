@@ -6,6 +6,7 @@ import Features from '@/components/Features.astro';
 import Servicios from '@/components/Servicios.astro';
 import About from '@/components/About.astro';
 import Faqs from '@/components/Faqs.astro';
+import Eventos from '@/components/Eventos.astro';
 import ResenasGoogle from '@/components/ResenasGoogle.astro';
 import CtaCard from '@/components/CtaCard.astro';
 import CtaFlotante from '@/components/CtaFlotante.astro';
@@ -95,6 +96,8 @@ const claim = localizar(farmacia.descripcionCorta, lang);
       lang={lang}
       lista={farmacia.featuresLista}
     />
+
+    <Eventos eventos={farmacia.eventos} telefono={farmacia.contacto?.telefono} lang={lang} />
 
     <Servicios
       servicios={farmacia.servicios}

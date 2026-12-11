@@ -13,7 +13,7 @@ export type ModalProps = {
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
-  maxWidth?: 'sm' | 'md' | 'lg';
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
   /**
    * Solo consulta: los campos se muestran desactivados (se pueden leer) y el
    * pie es solo "Cerrar". El portal queda fuera del fieldset del editor.
@@ -25,6 +25,7 @@ const MAX_WIDTHS = {
   sm: 'max-w-[440px]',
   md: 'max-w-[560px]',
   lg: 'max-w-[720px]',
+  xl: 'max-w-[1080px]',
 };
 
 export function Modal({
@@ -53,12 +54,16 @@ export function Modal({
             const disparador = menu?.getAttribute('aria-labelledby');
             if (disparador) el = document.getElementById(disparador) ?? el;
             previo.current = el;
-            // En formularios, el foco empieza en el primer campo (no en "Cerrar").
-            const campo = Array.from(
-              (e.currentTarget as HTMLElement | null)?.querySelectorAll<HTMLElement>(
-                'input:not([type=hidden]):not([type=file]), textarea, select, button[role="combobox"]',
-              ) ?? [],
-            ).find((el) => el.matches(':enabled'));
+            // En formularios, el foco empieza en el primer campo (no en "Cerrar"),
+            // o en el marcado con `data-autofocus`.
+            const raiz = e.currentTarget as HTMLElement | null;
+            const campo =
+              raiz?.querySelector<HTMLElement>('[data-autofocus]:enabled') ??
+              Array.from(
+                raiz?.querySelectorAll<HTMLElement>(
+                  'input:not([type=hidden]):not([type=file]), textarea, select, button[role="combobox"]',
+                ) ?? [],
+              ).find((el) => el.matches(':enabled'));
             if (campo) {
               e.preventDefault();
               campo.focus();

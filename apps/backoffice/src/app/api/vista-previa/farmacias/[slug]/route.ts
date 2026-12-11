@@ -6,6 +6,7 @@
  * (`firmarVistaPrevia`). Lo pide la página /vista-previa de cada landing.
  */
 import { NextResponse } from 'next/server';
+import { eventosParaWeb } from '@/core/eventos';
 import { GetFarmaciaVistaPreviaUseCase, getFarmaciaRepository, toLandingFarmacia } from '@/core/farmacias';
 import { publicBaseUrl } from '@/shared/lib/publicBaseUrl';
 
@@ -21,5 +22,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
     const status = r.reason === 'enlace-no-valido' ? 401 : 404;
     return NextResponse.json({ error: r.reason }, { status, headers: CABECERAS });
   }
-  return NextResponse.json(toLandingFarmacia(r.farmacia, publicBaseUrl(req)), { headers: CABECERAS });
+  const base = publicBaseUrl(req);
+  const eventos = await eventosParaWeb(r.farmacia.id, base).catch(() => []);
+  return NextResponse.json({ ...toLandingFarmacia(r.farmacia, base), eventos }, { headers: CABECERAS });
 }

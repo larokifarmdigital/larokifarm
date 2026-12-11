@@ -87,3 +87,11 @@ Contenido en build desde la API pública del backoffice (`BACKOFFICE_URL`;
 - `?pagina=aviso-legal|politica-privacidad` pinta `LegalPage` (props
   `mostrarResenas` y `vistaPrevia`) en vez del inicio; la sección `legal`
   resalta `main.legal`.
+
+## Próximos eventos (11-12-2026)
+- `src/components/Eventos.astro` («Próximos eventos», tras Puntos fuertes, solo
+  si la API trae `eventos`). Los eventos llegan en vivo del backoffice
+  (`eventos` en `/api/public/farmacias/:slug`, máx. 12); su vista previa «En la
+  web» del backoffice calca este componente.
+- Textos `eventos.*` en los 9 idiomas. Iconos en `src/assets/icons/` como
+  componentes SVG de Astro.

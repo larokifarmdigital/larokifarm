@@ -197,5 +197,18 @@
     "irA": "Ves a la imatge {n}",
     "pausar": "Atura el pas d'imatges",
     "reanudar": "Reprèn el pas d'imatges"
+  },
+  "eventos": {
+    "chip": "Propers esdeveniments",
+    "titulo": "Properes cites a la farmàcia",
+    "subtitulo": "Tallers, campanyes i jornades especials. Vine a veure'ns.",
+    "todoElDia": "Tot el dia",
+    "boton": {
+      "LEARN_MORE": "Més informació",
+      "BOOK": "Reservar",
+      "SIGN_UP": "Apuntar-me",
+      "CALL": "Trucar"
+    },
+    "pestanaNueva": "S'obre en una pestanya nova"
   }
 }

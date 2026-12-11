@@ -51,6 +51,12 @@ farmacia sale del backoffice.
 Script (GitHub Actions cada 6 h) que lee el inventario de SharePoint y lo deja
 en Cloudflare KV para el «Disponible» del chat.
 
+### Eventos en Google Maps (dentro del backoffice)
+Módulo `EVENTOS`: publica eventos de cada farmacia en su ficha de Google
+(Business Profile API) y en la web (Torrents). Cron en `workers/eventos-cron`
+(Cloudflare, cada 15 min → `/api/cron/eventos`). Detalle en
+`apps/backoffice/CLAUDE.md` y `docs/plan-eventos-google.md`.
+
 ### Conciliador de albaranes (dentro del backoffice)
 Soporta **N PDFs del proveedor + M Excels del pedido** por envío (multi-PDF
 con `mergeDeliveryNotes`, multi-Excel concatenando líneas). Motor en
@@ -93,6 +99,7 @@ Qué recurso vive en qué cuenta y cómo se redeployan los sitios públicos.
 | `apps/chamarro/` | Vercel | `larokifarm-chamarro` | farmaciachamarro.es |
 | `widgets/cima-chat/` | Cloudflare Pages | **Cuenta empresa** (`larokifarmdigital@gmail.com`, account ID `b541c31a1626d80fb24641caa2ce9d15`) | `larokifarm-cima-chat` |
 | `workers/google-resenas/` | Cloudflare Workers | — | Pendiente: rehacer para escribir en Neon (ver Reseñas Google) |
+| `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Pendiente de desplegar; secret `CRON_SECRET` = el del backoffice |
 | `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez y Senante (403 desde Vercel). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice |
 
 ### Flujo de deploy al publicar
@@ -145,11 +152,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-11T08:19:30Z).
+Actualizado automáticamente al hacer commit (2026-12-11T08:59:56Z).
 
+- `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
 - `3bcabb7` 2026-12-11 — Feat(conciliador): allow several Excel files per shipment
 - `162ed55` 2026-12-11 — Feat(backoffice): rounder UI, smooth transitions and new favicon
 - `712bc7a` 2026-12-10 — Feat(backoffice): apply brand logo to login, sidebar and favicon
 - `04398f8` 2026-12-10 — Fix(conciliador): apply cascade discounts for Beiersdorf invoices
-- `b75b818` 2026-12-02 — Fix(conciliador): require product codes in the AI extraction schema
 <!-- auto:recent-commits:end -->

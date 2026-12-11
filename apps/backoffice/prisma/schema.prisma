@@ -25,6 +25,7 @@ enum Role {
 enum AppModule {
   CONCILIADOR
   COMPARADOR
+  EVENTOS
 }
 
 model Business {
@@ -71,7 +72,8 @@ model Business {
   textosServicios       Json? // TextosCabecera {chip, titulo, subtitulo}
   textosFaqs            Json? // TextosCabecera
   textosResenas         Json? // TextosCabecera
-  mostrarResenas        Boolean @default(true) // switch del editor: sección Reseñas visible en la landing
+  mostrarResenas        Boolean   @default(true) // switch del editor: sección Reseñas visible en la landing
+  mostrarEventos        Boolean   @default(true) // bloque «Próximos eventos» en la landing
   resenasReglas         Json? // { minRating: number|null, soloConComentario: boolean } — reglas de publicación de reseñas
   chatConfig            Json? // { activo, posicion, color?, nombre?, mostrarLogo, mostrarDisponible } — chat de medicamentos de la web (solo admin); null = valores por defecto
   googleLocationName    String? // ficha GBP para el worker de sync de reseñas
@@ -102,21 +104,24 @@ model Business {
   batchJobs ScoutBatchJob[]
   usage     UsageEntry[]
 
+  eventos      GoogleEvento[]
+  eventosFijos GoogleEventoFijo[]
+
   @@map("businesses")
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String      @id @default(cuid())
+  email        String      @unique
   passwordHash String
   name         String
   role         Role
   businessId   String?
-  active       Boolean  @default(true)
+  active       Boolean     @default(true)
   // Los usuarios nuevos empiezan sin módulos; los que ya existían recibieron CONCILIADOR.
   modules      AppModule[] @default([])
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 
   business        Business?          @relation(fields: [businessId], references: [id])
   comparisons     Comparison[]
@@ -135,6 +140,10 @@ model User {
   // Farmacias que lleva (puede ser más de una). `businessId` se mantiene como
   // farmacia principal para el conciliador antiguo, que solo entiende una.
   farmacias UserBusiness[]
+
+  eventosCreados      GoogleEvento[]          @relation("eventosCreados")
+  eventosFijosCreados GoogleEventoFijo[]      @relation("eventosFijosCreados")
+  eventosHistorial    GoogleEventoHistorial[]
 
   @@index([businessId])
   @@map("users")
@@ -400,6 +409,9 @@ model ContentImage {
 
   business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 
+  eventos      GoogleEvento[]
+  eventosFijos GoogleEventoFijo[]
+
   @@index([businessId, role, orden])
   @@map("content_images")
 }
@@ -551,13 +563,13 @@ model PriceListRun {
 }
 
 model PriceListRunItem {
-  id       String                 @id @default(cuid())
-  runId    String
-  itemId   String
-  status   PriceListRunItemStatus @default(PENDING)
-  checkId  String?
-  reused   Boolean                @default(false)
-  error    String?
+  id      String                 @id @default(cuid())
+  runId   String
+  itemId  String
+  status  PriceListRunItemStatus @default(PENDING)
+  checkId String?
+  reused  Boolean                @default(false)
+  error   String?
 
   run   PriceListRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
   item  PriceListItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
@@ -567,4 +579,128 @@ model PriceListRunItem {
   @@index([runId, status])
   @@index([checkId])
   @@map("price_list_run_items")
+}
+
+// ── Eventos en Google Maps (migración 20261211100000_eventos_google) ──────────
+
+enum EventoEstado {
+  BORRADOR
+  PROGRAMADO
+  ENVIANDO
+  EN_REVISION
+  PUBLICADO
+  RECHAZADO
+  ERROR
+  TERMINADO
+  ELIMINADO
+  NO_PUBLICADO
+}
+
+enum EventoFijoTipoFecha {
+  DIA_FIJO
+  DIA_SEMANA
+}
+
+model GoogleEvento {
+  id             String       @id @default(cuid())
+  businessId     String
+  titulo         String       @default("")
+  descripcion    String       @default("")
+  imagenId       String?
+  botonTipo      String?
+  botonUrl       String?
+  // Fechas y horas «de pared» en hora de Madrid (AAAA-MM-DD / HH:MM).
+  fechaInicio    String?
+  horaInicio     String?
+  fechaFin       String?
+  horaFin        String?
+  todoElDia      Boolean      @default(false)
+  publicarFecha  String?
+  publicarHora   String?
+  estado         EventoEstado @default(BORRADOR)
+  googlePostName String?
+  googleUrl      String?
+  error          String?
+  intentos       Int          @default(0)
+  publicadoAt    DateTime?
+  eventoFijoId   String?
+  anio           Int?
+  creadoPorId    String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @default(now()) @updatedAt
+
+  business  Business                @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  imagen    ContentImage?           @relation(fields: [imagenId], references: [id], onDelete: SetNull)
+  fijo      GoogleEventoFijo?       @relation(fields: [eventoFijoId], references: [id], onDelete: SetNull)
+  creadoPor User?                   @relation("eventosCreados", fields: [creadoPorId], references: [id], onDelete: SetNull)
+  historial GoogleEventoHistorial[]
+
+  @@unique([eventoFijoId, anio])
+  @@index([businessId, estado])
+  @@index([estado])
+  @@map("google_eventos")
+}
+
+model GoogleEventoFijo {
+  id               String              @id @default(cuid())
+  businessId       String
+  titulo           String              @default("")
+  descripcion      String              @default("")
+  imagenId         String?
+  botonTipo        String?
+  botonUrl         String?
+  tipoFecha        EventoFijoTipoFecha @default(DIA_FIJO)
+  mes              Int
+  dia              Int?
+  ordinal          Int? // 1-4, o -1 = último
+  diaSemana        Int? // 1 = lunes … 7 = domingo
+  todoElDia        Boolean             @default(false)
+  horaInicio       String?
+  horaFin          String?
+  duracionDias     Int                 @default(1)
+  antelacionDias   Int                 @default(14)
+  horaPublicacion  String?
+  activo           Boolean             @default(false)
+  ultimoAnioCreado Int?
+  creadoPorId      String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @default(now()) @updatedAt
+
+  business  Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  imagen    ContentImage?  @relation(fields: [imagenId], references: [id], onDelete: SetNull)
+  creadoPor User?          @relation("eventosFijosCreados", fields: [creadoPorId], references: [id], onDelete: SetNull)
+  eventos   GoogleEvento[]
+
+  @@index([businessId])
+  @@index([activo])
+  @@map("google_eventos_fijos")
+}
+
+model GoogleEventoHistorial {
+  id        String   @id @default(cuid())
+  eventoId  String
+  accion    String
+  detalle   String?
+  userId    String?
+  createdAt DateTime @default(now())
+
+  evento GoogleEvento @relation(fields: [eventoId], references: [id], onDelete: Cascade)
+  user   User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([eventoId, createdAt])
+  @@map("google_eventos_historial")
+}
+
+model GoogleEventoProceso {
+  id             String    @id @default(cuid())
+  inicio         DateTime  @default(now())
+  fin            DateTime?
+  publicados     Int       @default(0)
+  creadosDeFijos Int       @default(0)
+  terminados     Int       @default(0)
+  errores        Int       @default(0)
+  detalle        String?
+
+  @@index([inicio])
+  @@map("google_eventos_procesos")
 }

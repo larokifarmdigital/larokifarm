@@ -1,0 +1,125 @@
+---
+import Calendario from '@/assets/icons/calendario.svg';
+import FlechaExterna from '@/assets/icons/flecha-externa.svg';
+import type { EventoWeb } from '@/lib/contenido';
+import { t, resaltarTitulo, type Locale } from '@/lib/i18n';
+
+export interface Props {
+  eventos?: EventoWeb[];
+  telefono?: string;
+  lang: Locale;
+}
+
+const { eventos = [], telefono, lang } = Astro.props;
+
+// Las fechas son de Madrid ('YYYY-MM-DD'): se formatean en UTC para que no se muevan de día.
+const aFecha = (f: string) => new Date(`${f}T12:00:00Z`);
+const diaMes = (f: string) => {
+  const d = aFecha(f);
+  return {
+    dia: new Intl.DateTimeFormat(lang, { day: 'numeric', timeZone: 'UTC' }).format(d),
+    mes: new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' }).format(d).replace('.', ''),
+  };
+};
+const larga = (f: string) =>
+  new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(aFecha(f));
+
+function cuando(e: EventoWeb): string {
+  const horas = e.todoElDia || !e.horaInicio ? t('eventos.todoElDia', lang) : `${e.horaInicio}–${e.horaFin ?? ''}`;
+  if (e.fechaFin === e.fechaInicio) return `${larga(e.fechaInicio)} · ${horas}`;
+  if (e.todoElDia) return `${larga(e.fechaInicio)} – ${larga(e.fechaFin)}`;
+  return `${larga(e.fechaInicio)} ${e.horaInicio ?? ''} – ${larga(e.fechaFin)} ${e.horaFin ?? ''}`.trim();
+}
+
+const esHttps = (u?: string) => !!u && /^https:\/\//i.test(u);
+const lista = eventos.map((e) => {
+  const tel = telefono?.replace(/[^\d+]/g, '');
+  const enlace =
+    e.boton?.tipo === 'CALL' ? (tel ? `tel:${tel}` : undefined) : esHttps(e.boton?.url) ? e.boton!.url : undefined;
+  return { ...e, fecha: diaMes(e.fechaInicio), cuando: cuando(e), enlace, externo: e.boton?.tipo !== 'CALL' };
+});
+
+const { inicio: tituloParte1, resaltado: tituloParte2 } = resaltarTitulo(t('eventos.titulo', lang));
+---
+
+{
+  lista.length > 0 && (
+    <section id='eventos' class='relative overflow-hidden py-24'>
+      <div class='container-app relative'>
+        <div class='mb-12 text-start md:mb-16 md:text-center'>
+          <div class='chip mb-6'>
+            <Calendario width={14} height={14} aria-hidden='true' focusable='false' class='text-[var(--primary)]' />
+            <span>{t('eventos.chip', lang)}</span>
+          </div>
+          <h2 class='text-4xl font-extrabold tracking-tight md:text-balance md:text-5xl'>
+            {tituloParte1 && <>{tituloParte1}{' '}</>}
+            <span class='text-[var(--primary)]'>{tituloParte2}</span>
+          </h2>
+          <p class='mt-4 max-w-2xl text-lg text-[var(--muted-foreground)] md:mx-auto'>{t('eventos.subtitulo', lang)}</p>
+        </div>
+
+        <ul class='mx-auto grid max-w-5xl list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3' role='list'>
+          {lista.map((e) => (
+            <li class='flex'>
+              <article
+                class='flex w-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-soft)]'
+                lang={lang === 'es' ? undefined : 'es'}
+              >
+                <div class='relative'>
+                  {e.imagenUrl ? (
+                    <img
+                      src={e.imagenUrl}
+                      alt=''
+                      width='1200'
+                      height='675'
+                      loading='lazy'
+                      decoding='async'
+                      class='aspect-[16/9] w-full object-cover'
+                    />
+                  ) : (
+                    <div aria-hidden='true' class='aspect-[16/9] w-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)]' />
+                  )}
+                  <span
+                    class='absolute top-3 left-3 flex min-w-14 flex-col items-center rounded-xl bg-white px-2 py-1.5 text-[var(--primary)] shadow-sm'
+                    aria-hidden='true'
+                  >
+                    <span class='text-[22px] leading-none font-bold'>{e.fecha.dia}</span>
+                    <span class='text-[11px] font-semibold tracking-wide uppercase'>{e.fecha.mes}</span>
+                  </span>
+                </div>
+                <div class='flex flex-1 flex-col p-5'>
+                  <h3 class='text-lg leading-snug font-bold text-[var(--foreground)]'>{e.titulo}</h3>
+                  <p class='mt-1 text-sm font-medium text-[var(--primary)]' lang={lang}>
+                    <time datetime={e.fechaInicio}>{e.cuando}</time>
+                  </p>
+                  {e.descripcion && (
+                    <p class='mt-2 line-clamp-4 text-[15px] leading-relaxed whitespace-pre-line text-[var(--muted-foreground)]'>
+                      {e.descripcion}
+                    </p>
+                  )}
+                  {e.boton && e.enlace && (
+                    <a
+                      href={e.enlace}
+                      {...(e.externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      class='mt-4 inline-flex min-h-11 items-center gap-1.5 self-start rounded-full bg-[var(--primary)] px-5 text-sm font-semibold text-[var(--primary-foreground)] transition-colors hover:bg-[color-mix(in_oklch,var(--primary),black_12%)]'
+                      lang={lang}
+                    >
+                      {t(`eventos.boton.${e.boton.tipo}`, lang)}
+                      <span class='sr-only'>: {e.titulo}</span>
+                      {e.externo && (
+                        <>
+                          <FlechaExterna width={14} height={14} aria-hidden='true' focusable='false' />
+                          <span class='sr-only'>({t('eventos.pestanaNueva', lang)})</span>
+                        </>
+                      )}
+                    </a>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

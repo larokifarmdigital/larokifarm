@@ -197,5 +197,18 @@
     "irA": "Aller à l'image {n}",
     "pausar": "Mettre le diaporama en pause",
     "reanudar": "Reprendre le diaporama"
+  },
+  "eventos": {
+    "chip": "Événements à venir",
+    "titulo": "Nos prochains rendez-vous",
+    "subtitulo": "Ateliers, campagnes et journées spéciales. Venez nous voir.",
+    "todoElDia": "Toute la journée",
+    "boton": {
+      "LEARN_MORE": "En savoir plus",
+      "BOOK": "Réserver",
+      "SIGN_UP": "S'inscrire",
+      "CALL": "Appeler"
+    },
+    "pestanaNueva": "S'ouvre dans un nouvel onglet"
   }
 }

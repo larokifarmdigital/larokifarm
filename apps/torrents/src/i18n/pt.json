@@ -197,5 +197,18 @@
     "irA": "Ir para a imagem {n}",
     "pausar": "Pausar a apresentação",
     "reanudar": "Retomar a apresentação"
+  },
+  "eventos": {
+    "chip": "Próximos eventos",
+    "titulo": "Próximas datas na farmácia",
+    "subtitulo": "Workshops, campanhas e dias especiais. Venha visitar-nos.",
+    "todoElDia": "Todo o dia",
+    "boton": {
+      "LEARN_MORE": "Saber mais",
+      "BOOK": "Reservar",
+      "SIGN_UP": "Inscrever-me",
+      "CALL": "Ligar"
+    },
+    "pestanaNueva": "Abre num novo separador"
   }
 }

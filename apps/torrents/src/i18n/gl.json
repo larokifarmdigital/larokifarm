@@ -197,5 +197,18 @@
     "irA": "Ir á imaxe {n}",
     "pausar": "Pausar o pase de imaxes",
     "reanudar": "Retomar o pase de imaxes"
+  },
+  "eventos": {
+    "chip": "Próximos eventos",
+    "titulo": "Próximas citas na farmacia",
+    "subtitulo": "Obradoiros, campañas e xornadas especiais. Ven vernos.",
+    "todoElDia": "Todo o día",
+    "boton": {
+      "LEARN_MORE": "Máis información",
+      "BOOK": "Reservar",
+      "SIGN_UP": "Apuntarme",
+      "CALL": "Chamar"
+    },
+    "pestanaNueva": "Ábrese nunha lapela nova"
   }
 }
