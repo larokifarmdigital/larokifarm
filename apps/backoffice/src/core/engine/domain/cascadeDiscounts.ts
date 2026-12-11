@@ -4,16 +4,22 @@ import type { DeliveryNoteLine } from './types';
 // Regla "descuentos en cascada": proveedores cuyas facturas traen VARIAS columnas de
 // descuento por línea que se aplican una detrás de otra sobre el precio, no sumadas.
 //   100 € con 29 % y 30 % → 100 × 0,71 × 0,70 = 49,70 € → descuento global 50,30 %
-// Para otro proveedor con el mismo caso, añade su nombre (como sale en la factura o en
-// el Excel del pedido; da igual mayúsculas, acentos o "S.A.").
+// Para otro proveedor con el mismo caso, añade el inicio de su nombre (da igual
+// mayúsculas, acentos o "S.A."): 'ANGELINI' cubre "Angelini Pharma España, S.L.U.".
 const CASCADE_DISCOUNT_SUPPLIERS = [
   'BEIERSDORF', // Eucerin / Hansaplast: columnas "DTO1-%" repetidas (factura 9744978109)
+  'ANGELINI', // Juanola / Leotron / Soñodina: "Dto./Bonif." + "Dto.2" (albarán 0230538380)
 ];
 
-const cascadeSuppliers = new Set(CASCADE_DISCOUNT_SUPPLIERS.map(normalizeSupplier));
+const cascadeSuppliers = CASCADE_DISCOUNT_SUPPLIERS.map(normalizeSupplier);
+
+function isCascadeSupplier(name: string | undefined): boolean {
+  const n = normalizeSupplier(name);
+  return n !== '' && cascadeSuppliers.some((s) => n === s || n.startsWith(`${s} `));
+}
 
 export function usesCascadeDiscounts(...supplierNames: Array<string | undefined>): boolean {
-  return supplierNames.some((name) => cascadeSuppliers.has(normalizeSupplier(name)));
+  return supplierNames.some(isCascadeSupplier);
 }
 
 // Descuento global equivalente: 1 − (1 − d1) × (1 − d2) × …

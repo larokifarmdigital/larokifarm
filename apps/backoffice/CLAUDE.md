@@ -641,11 +641,14 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
 - **Descuentos en cascada (conciliador)**: Gemini devuelve `discountSteps` (cada
   % de la línea por separado, p. ej. columnas «DTO1-%» repetidas). Si el
   proveedor está en `CASCADE_DISCOUNT_SUPPLIERS`
-  (`core/engine/domain/cascadeDiscounts.ts`; hoy solo BEIERSDORF, Eucerin/
-  Hansaplast; se compara con `normalizeSupplier` sobre el proveedor del PDF o
-  el `supplierName` del Excel), `reconcile` sustituye el descuento por
-  1−Π(1−dᵢ) (29 % + 30 % → 50,30 %). El resto de proveedores no cambia (Nestlé
-  sigue sumando). Proveedor nuevo con el mismo caso: añadir su nombre a la lista.
+  (`core/engine/domain/cascadeDiscounts.ts`; hoy BEIERSDORF —Eucerin/
+  Hansaplast— y ANGELINI —Juanola/Leotron/Soñodina, columnas «Dto./Bonif.» +
+  «Dto.2»—; se compara con `normalizeSupplier` sobre el proveedor del PDF o el
+  `supplierName` del Excel, por nombre exacto o que EMPIECE por la entrada:
+  'ANGELINI' cubre «Angelini Pharma España, S.L.U.»), `reconcile` sustituye el
+  descuento por 1−Π(1−dᵢ) (29 % + 30 % → 50,30 %). El resto de proveedores no
+  cambia (Nestlé sigue sumando). Proveedor nuevo con el mismo caso: añadir el
+  inicio de su nombre a la lista.
 - **Rediseño 20-11-2026**: fase 1 login + Inicio + navegación; fase 2 nueva
   conciliación por envíos; fase 3 historial (ver decisión 15-17); fase 4
   gestión de contenidos: secciones por tareas en lenguaje llano, estado de
