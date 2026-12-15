@@ -22,7 +22,15 @@ export type FijoVista = Omit<EventoFijo, 'createdAt' | 'updatedAt'> & {
   edicionActual: { id: string; estado: Evento['estado'] } | null;
 };
 
-export type FarmaciaVista = { id: string; nombre: string; conFicha: boolean; webPublicada: boolean; mostrarEventos: boolean };
+export type FarmaciaVista = {
+  id: string;
+  nombre: string;
+  conFicha: boolean;
+  /** Solo se rellena para administración. */
+  ficha: string | null;
+  webPublicada: boolean;
+  mostrarEventos: boolean;
+};
 
 export type ResultadoAccion<T = unknown> =
   | { ok: true; data?: T; avisos?: string[]; mensaje?: string }

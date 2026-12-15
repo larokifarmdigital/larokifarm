@@ -12,7 +12,7 @@ export function FijosTabla({ fijos, onAccion }: { fijos: FijoVista[]; onAccion: 
   if (fijos.length === 0) {
     return (
       <p className="m-0 rounded-[var(--radius-lg)] bg-[var(--color-surface)] px-5 py-8 text-center text-[14.5px] text-[var(--color-muted)]">
-        Aún no hay eventos fijos. Crea uno con «Nuevo evento» y marca «Se repite cada año».
+        Aún no hay eventos fijos. Crea uno con «Nuevo evento» y marca «Repetir cada año».
       </p>
     );
   }

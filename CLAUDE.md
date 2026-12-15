@@ -152,11 +152,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-11T08:59:56Z).
+Actualizado automáticamente al hacer commit (2026-12-11T12:18:55Z).
 
+- `27a293e` 2026-12-11 — Feat(eventos): create and schedule Google Maps events per pharmacy
 - `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
 - `3bcabb7` 2026-12-11 — Feat(conciliador): allow several Excel files per shipment
 - `162ed55` 2026-12-11 — Feat(backoffice): rounder UI, smooth transitions and new favicon
 - `712bc7a` 2026-12-10 — Feat(backoffice): apply brand logo to login, sidebar and favicon
-- `04398f8` 2026-12-10 — Fix(conciliador): apply cascade discounts for Beiersdorf invoices
 <!-- auto:recent-commits:end -->

@@ -19,6 +19,7 @@ export async function getPantallaEventos(u: Usuario, pedida: string | undefined)
     id: f.id,
     nombre: f.nombre,
     conFicha: !!f.googleLocationName,
+    ficha: u.rol === 'admin' ? f.googleLocationName : null,
     webPublicada: f.publishedStatus === 'published',
     mostrarEventos: f.mostrarEventos,
   }));

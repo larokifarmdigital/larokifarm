@@ -1,6 +1,6 @@
 # Backoffice larokifarm — contexto para Claude Code
 
-Última actualización: 2026-12-11
+Última actualización: 2026-12-12
 
 Este archivo se carga automáticamente cuando el CWD está dentro de
 `apps/backoffice`. Léelo primero en cualquier sesión nueva antes de tocar
@@ -374,7 +374,8 @@ ciudad`) y `ciudad` (lista y buscador del backoffice).
 - **Filas de elección** (24-11-2026, sustituyen a las "tarjetas de
   elección" con borde, que hacían ruidosos los modales): en formularios,
   `shared/components/atoms/OpcionEleccion` — fila plana sin borde ni relleno,
-  solo el indicador (`IndicadorEleccion`) se pone azul; 44 px en móvil, anillo
+  solo el indicador (`IndicadorEleccion`) se pone azul (la casilla usa
+  `rounded-xs`: con `rounded-sm` parecía redonda); 44 px en móvil, anillo
   de foco en la fila, segunda línea en gris opcional. Bloques del formulario
   separados por `border-t border-[var(--color-hairline)] pt-5`. Usuario: rol
   con 3 radios de una línea y SOLO la descripción del elegido debajo; con rol
@@ -403,7 +404,7 @@ ciudad`) y `ciudad` (lista y buscador del backoffice).
   un horario típico" solo si está vacío; si no, "Copiar el lunes a
   martes–viernes" (con confirmación). Festivos/cierres: fase aparte.
 
-## Eventos en Google Maps (11-12-2026)
+## Eventos en Google Maps (11-12-2026, formulario rehecho 12-12)
 
 Módulo `EVENTOS` (`requireModulo('eventos')`), pantalla `/eventos`. Plan y
 casos en `docs/plan-eventos-google.md` (raíz). Cada farmacia publica eventos
@@ -414,10 +415,15 @@ como `localPosts` tipo EVENT en la Business Profile API v4 y la web los muestra.
   `google_eventos_historial`, `google_eventos_procesos` + `businesses.mostrarEventos`
   (migración `20261211100000_eventos_google`, ya ejecutada en Neon).
 - UI: pestañas Próximos / Borradores / Fijos cada año / Pasados, acciones en ⋯.
-  Formulario en Modal `xl` con vista previa «En Google» (aproximación propia) y
-  «En la web» (calca `apps/torrents/src/components/Eventos.astro`; si cambias
-  uno, cambia el otro). Interruptor «Mostrar los eventos en la web» y
-  «Enlazar ficha de Google» (solo admin).
+  `EventosView` lleva un «¿Cómo funciona?» (`<details>`, 5 pasos) bajo los
+  ajustes. Vista previa «En Google» (aproximación propia) y «En la web» (calca
+  `apps/torrents/src/components/Eventos.astro`; si cambias uno, cambia el otro).
+- `AjustesFarmacia`: sin ficha enlazada, aviso ámbar con «Enlazar ficha de
+  Google» (admin) o «Avisa al administrador». Con ficha, el admin ve «Ficha de
+  Google: <nombre> · Cambiar» (nombre de `fichasGoogleAction`;
+  `FarmaciaVista.ficha` solo se rellena para admin). El modal preselecciona la
+  actual; los eventos ya publicados se quedan en la ficha antigua. Interruptor
+  «Mostrar los eventos también en la web».
 - Fijos cada año: DIA_FIJO o DIA_SEMANA (ordinal 1-4, -1 = último); antelación
   por defecto 14 días. Programar admite hora (por defecto 08:00).
 - Fechas en hora de Madrid como cadenas, no `Date`.
@@ -430,8 +436,23 @@ como `localPosts` tipo EVENT en la Business Profile API v4 y la web los muestra.
   borrado a mano en Google se recrea. «Quitar de Google y pasar a borrador»
   (`pasarABorrador`) borra el post (y el huérfano si hubo intentos), resetea
   `googlePostName`/`intentos` y relanza la web; pide confirmación en la UI.
-- Formulario: «¿Qué tipo de evento es?» = Una sola vez (calendario) / Se repite
-  cada año (regla); antes era una casilla y el cliente no encontraba la fecha.
+- Formulario (`EventoDialog`): UN solo formulario corto en Modal `xl`, vista
+  previa `VistaPreviaEvento` en columna sticky a la derecha en lg. NO wizard: se
+  probó uno de 3 pasos y confundía más (el cliente decía que «le marea»; acorde
+  con «crear en modal, nunca en wizard»). Secciones: «El evento» (título,
+  descripción, foto, «Añadir un botón» plegado) · «Cuándo es» (día en
+  calendario, «Dura varios días», «De … a …», «Todo el día», «Repetir cada año»)
+  · «Cuándo sale en Google» (Ahora / Otro día con día+hora; en fijo, N días
+  antes a las HH:MM) · frase resumen. Pie: «Guardar como borrador» + principal
+  («Publicar ahora» / «Programar» / «Guardar» / «Guardar cambios»).
+- «Repetir cada año» es una casilla bajo la fecha: la regla se deriva del día
+  elegido (`reglaDe`: DIA_FIJO «Cada 20 de diciembre» o DIA_SEMANA «Cada tercer
+  domingo de diciembre», ordinal = ceil(día/7), 5 → -1 «último»). Duración del
+  fijo = días entre primer y último día. Al editar un fijo se carga la fecha de
+  su próxima edición (`proximaEdicion`). Ya no hay selects de mes/ordinal/día.
+- Validación en cliente al pulsar el principal (`problemasParaPublicar` /
+  `problemasDeFijo` del dominio) antes de llamar al servidor; errores de regla
+  del fijo sobre el campo de día; el foco va al primer campo inválido.
 - Env (solo nombres): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
   `GOOGLE_REFRESH_TOKEN`, `CRON_SECRET`. La foto solo se manda a Google si
   `BACKOFFICE_PUBLIC_URL` es https.

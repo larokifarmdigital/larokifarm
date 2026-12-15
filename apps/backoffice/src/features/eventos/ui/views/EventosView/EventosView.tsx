@@ -139,7 +139,7 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
     <div className={cn(ANCHO_PAGINA, 'py-6')}>
       <PageHeader
         titulo="Eventos"
-        descripcion="Eventos en la ficha de Google Maps de la farmacia y en su web."
+        descripcion="Anuncia talleres, jornadas o campañas en Google Maps y en la web de la farmacia."
         accion={
           farmacia && (
             <Button variant="accent" onClick={() => abrir({ tipo: 'evento' })}>
@@ -170,12 +170,6 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
             Falta la llave de Google en el servidor (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN): no se puede publicar.
           </p>
         )}
-        {farmacia && !farmacia.conFicha && (
-          <p className="m-0 rounded-[var(--radius-sm)] bg-[var(--color-yellow-soft)] px-3 py-2 text-[13.5px] text-[var(--color-yellow-ink)]">
-            {farmacia.nombre} no tiene su ficha de Google enlazada. Puedes preparar borradores, pero no publicar.
-            {!esAdmin && ' Avisa al administrador.'}
-          </p>
-        )}
         {esAdmin && datos.ultimoProceso && (
           <p className="m-0 text-[12.5px] text-[var(--color-muted)]">
             Proceso automático: última pasada {fechaHora(datos.ultimoProceso.inicio)} · {datos.ultimoProceso.publicados} publicados ·{' '}
@@ -190,6 +184,7 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
       ) : (
         <>
         <AjustesFarmacia key={farmacia.id} farmacia={farmacia} esAdmin={esAdmin} />
+        <ComoFunciona />
         <Tabs.Root value={pestana} onValueChange={(v) => setPestana(v as Pestana)}>
           <Tabs.List aria-label="Eventos" className="mb-4 flex gap-1 overflow-x-auto border-b border-[var(--color-hairline)]">
             {pestanas.map((p) => (
@@ -214,7 +209,7 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
             <Tabs.Content value="proximos">
               <EventosTabla
                 eventos={grupos.proximos}
-                vacio="No hay eventos próximos. Crea uno con «Nuevo evento»."
+                vacio="No hay eventos próximos. Pulsa «Nuevo evento» para crear el primero."
                 onAccion={onAccion}
                 fechasPasadas={() => false}
               />
@@ -222,7 +217,7 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
             <Tabs.Content value="borradores">
               <EventosTabla
                 eventos={grupos.borradores}
-                vacio="No hay borradores. Al crear un evento, «Guardar borrador» lo deja aquí sin publicarlo."
+                vacio="No hay borradores. Si guardas un evento «como borrador», queda aquí sin publicarse hasta que lo publiques."
                 onAccion={onAccion}
                 fechasPasadas={(e) => !!e.fechaInicio && pestanaDe({ ...e, estado: 'PUBLICADO' }) === 'pasados'}
               />
@@ -360,5 +355,31 @@ export function EventosView({ datos, esAdmin }: { datos: PantallaEventos; esAdmi
         </ol>
       </Modal>
     </div>
+  );
+}
+
+function ComoFunciona() {
+  return (
+    <details className="group/det mb-4 text-[13.5px] text-[var(--color-ink-2)]">
+      <summary className="-mx-2 inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-md px-2 font-medium text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] sm:min-h-8 [&::-webkit-details-marker]:hidden">
+        <NavIcon name="CaretRight" size={14} className="shrink-0 transition-transform group-open/det:rotate-90 motion-reduce:transition-none" />
+        ¿Cómo funciona?
+      </summary>
+      <ol className="m-0 mt-2 flex max-w-2xl list-decimal flex-col gap-1.5 rounded-lg bg-[var(--color-surface-2)] py-3 pl-8 pr-4">
+        <li>
+          Pulsa <strong className="font-semibold">Nuevo evento</strong>, escribe el título y elige el día.
+        </li>
+        <li>
+          Decide cuándo sale: <strong className="font-semibold">ahora</strong> o <strong className="font-semibold">un día concreto</strong>{' '}
+          (por ejemplo, dos semanas antes). Hasta entonces queda en «Próximos» como programado.
+        </li>
+        <li>Google lo revisa en unos minutos y aparece en la ficha de Google Maps y en la web.</li>
+        <li>Cuando el evento termina, desaparece solo y pasa a «Pasados». No tienes que hacer nada.</li>
+        <li>
+          ¿Se repite todos los años (por ejemplo, el Día de la Madre)? Marca <strong className="font-semibold">Repetir cada año</strong>{' '}
+          y se creará solo cada año, en «Fijos cada año».
+        </li>
+      </ol>
+    </details>
   );
 }
