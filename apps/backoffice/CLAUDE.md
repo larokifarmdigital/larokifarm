@@ -461,9 +461,8 @@ como `localPosts` tipo EVENT en la Business Profile API v4 y la web los muestra.
   terminar, máx. 12; un fallo devuelve `[]`.
 - `Modal` admite `data-autofocus` para elegir el campo con foco inicial;
   `DatePicker` de un día en `shared/components/molecules/DatePicker`.
-- Pendiente: poner `CRON_SECRET`, `GOOGLE_*` y `BACKOFFICE_PUBLIC_URL` en
-  Vercel; desplegar el worker con su secret (cuenta Cloudflare de empresa);
-  primera prueba real (Fase 1) con un evento que elija el usuario; Chamarro sin
+- Hecho (16-12-2026, según el usuario): variables en Vercel y worker
+  `eventos-cron` desplegado con su secret. Pendiente: primera prueba real (Fase 1) con un evento que elija el usuario; Chamarro sin
   ficha enlazada aún.
 
 ## Legalidad de proveedores · Apéndice 12-2 (16-12-2026)

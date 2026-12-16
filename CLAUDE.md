@@ -4,6 +4,20 @@ Este archivo se carga en cualquier sesión con CWD dentro del repo. Da la vista
 global. Si trabajas en un subproyecto, además existe un `CLAUDE.md` más
 específico en su carpeta (ej. `apps/backoffice/CLAUDE.md`).
 
+Última actualización: 2026-12-16
+
+## Documentación del repo (público en GitHub)
+
+- **`README.md`** (raíz) va dirigido al **cliente**: español, no técnico,
+  diagramas Mermaid, iconos en `docs/assets/icons/` (SVG en gris `#57606A` para
+  que se vean en modo oscuro de GitHub; Simple Icons CC0 y Phosphor MIT).
+- **Docs para desarrolladores**: `docs/DESARROLLO.md` (el antiguo README técnico).
+- **Regla**: al cambiar servicios, variables de entorno o tareas automáticas,
+  actualizar el README, sobre todo «Servicios externos», «Si un servicio pide
+  pago…» y «Claves y ajustes».
+- **Regla**: nunca poner emails, IDs de cuenta ni secretos en el README (repo
+  público).
+
 ## Estructura (convención acordada: NO monorepo estricto)
 
 Carpetas planas independientes según su naturaleza:
@@ -106,7 +120,7 @@ Qué recurso vive en qué cuenta y cómo se redeployan los sitios públicos.
 | `apps/chamarro/` | Vercel | `larokifarm-chamarro` | farmaciachamarro.es |
 | `widgets/cima-chat/` | Cloudflare Pages | **Cuenta empresa** (`larokifarmdigital@gmail.com`, account ID `b541c31a1626d80fb24641caa2ce9d15`) | `larokifarm-cima-chat` |
 | `workers/google-resenas/` | Cloudflare Workers | — | Pendiente: rehacer para escribir en Neon (ver Reseñas Google) |
-| `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Pendiente de desplegar; secret `CRON_SECRET` = el del backoffice |
+| `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Desplegado (cada 15 min); secret `CRON_SECRET` = el del backoffice |
 | `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez y Senante (403 desde Vercel). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice |
 
 ### Flujo de deploy al publicar
@@ -159,11 +173,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-15T09:47:46Z).
+Actualizado automáticamente al hacer commit (2026-12-16T10:54:58Z).
 
+- `39527e2` 2026-12-16 — Feat(legalidad): supplier legality check for Appendix 12-2
 - `f86645a` 2026-12-15 — Feat(eventos): simpler event form and clearer Google listing settings
 - `27a293e` 2026-12-11 — Feat(eventos): create and schedule Google Maps events per pharmacy
 - `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
 - `3bcabb7` 2026-12-11 — Feat(conciliador): allow several Excel files per shipment
-- `162ed55` 2026-12-11 — Feat(backoffice): rounder UI, smooth transitions and new favicon
 <!-- auto:recent-commits:end -->

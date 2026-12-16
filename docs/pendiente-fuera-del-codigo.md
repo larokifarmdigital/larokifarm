@@ -38,13 +38,13 @@ Después de que estén desplegadas las landings sin Sanity (ya subidas a `main`)
 
 ## 3. Vercel
 
-- [ ] **Urgente — `larokifarm`** (backoffice): copiar `GEMINI_API_KEY` y
+- [x] **Urgente — `larokifarm`** (backoffice): copiar `GEMINI_API_KEY` y
   `ENCRYPTION_KEY` desde el proyecto `larokifarm-conciliador-albaranes`
   (mismos valores; la `ENCRYPTION_KEY` tiene que ser la misma) → Production →
   Redeploy. Sin ellas no funcionan en producción la conciliación, «Sugerir
   traducción» ni las claves propias de «Uso de IA».
 
-- [ ] **Web3Forms** (avisos de "Ayuda y soporte" y de errores reportados):
+- [x] **Web3Forms** (avisos de "Ayuda y soporte" y de errores reportados):
   crear la clave en web3forms.com con el correo donde quieres recibirlos y
   añadir `NEXT_PUBLIC_WEB3FORMS_KEY` en **`larokifarm`** (Production) +
   Redeploy. En local, en `apps/backoffice/.env.local` y reiniciar `pnpm dev`.
