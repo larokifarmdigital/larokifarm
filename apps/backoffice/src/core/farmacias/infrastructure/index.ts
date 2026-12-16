@@ -9,6 +9,10 @@ import { farmaciaRepositoryMock } from './FarmaciaRepositoryMock';
 import { farmaciaRepositoryPrisma } from './FarmaciaRepositoryPrisma';
 import { landingDeployerHttp } from './LandingDeployerHttp';
 import { resenaRepositoryPrisma } from './ResenaRepositoryPrisma';
+import { resenasGoogleApi } from './ResenasGoogleApi';
+import { resenasSyncPrisma } from './ResenasSyncPrisma';
+import { SincronizarResenasUseCase } from '../application/sincronizarResenas';
+import { getStorage } from '@/core/storage';
 
 // USE_NEON_CONTENT=true activa el repo Prisma; sin él, mock en memoria.
 export function getFarmaciaRepository(): FarmaciaRepository {
@@ -27,4 +31,8 @@ export function getResenaRepository(): ResenaRepository {
 
 export function getLandingDeployer(): LandingDeployer {
   return landingDeployerHttp;
+}
+
+export function getSincronizarResenas(): SincronizarResenasUseCase {
+  return new SincronizarResenasUseCase(resenasSyncPrisma, resenasGoogleApi, getStorage(), landingDeployerHttp);
 }

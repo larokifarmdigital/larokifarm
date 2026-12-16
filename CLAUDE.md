@@ -119,7 +119,6 @@ Qué recurso vive en qué cuenta y cómo se redeployan los sitios públicos.
 | `apps/backoffice/` | Vercel | `larokifarm` (larokifarm.vercel.app) | Next 16 |
 | `apps/chamarro/` | Vercel | `larokifarm-chamarro` | farmaciachamarro.es |
 | `widgets/cima-chat/` | Cloudflare Pages | **Cuenta empresa** (`larokifarmdigital@gmail.com`, account ID `b541c31a1626d80fb24641caa2ce9d15`) | `larokifarm-cima-chat` |
-| `workers/google-resenas/` | Cloudflare Workers | — | Pendiente: rehacer para escribir en Neon (ver Reseñas Google) |
 | `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Desplegado (cada 15 min); secret `CRON_SECRET` = el del backoffice |
 | `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez y Senante (403 desde Vercel). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice |
 
@@ -140,16 +139,20 @@ personal), wrangler la respeta por encima del `whoami` y puede dar
 
 Mira `~/.zshrc` para ver si está exportada permanentemente.
 
-## Reseñas Google (Fase pendiente)
+## Reseñas Google (sincronización hecha)
 
-- Solicitud a Google Business Profile API rechazada 2026-06-15 por usar
-  rol admin + Gmail personal. Al reintentar: cuenta Propietario + email
-  de dominio.
-- Las reseñas viven en Neon (`content_resenas`, copiadas una vez de Sanity) y
-  las fotos de autores ya están re-alojadas en R2 ("cero cookies").
-- Pendiente: sincronización periódica desde la Google Business Profile API →
-  Neon (Torrents ahora, Chamarro cuando se active). Plan en
-  `docs/plan-resenas-google.md`.
+- Solicitud a Google Business Profile API: rechazada 2026-06-15 (rol admin +
+  Gmail personal) y **aprobada 2026-06-25** para el proyecto
+  `larokifarm-resenas`.
+- Las reseñas viven en Neon (`content_resenas`) y las fotos de autores en R2
+  ("cero cookies"). Se sincronizan a diario desde la GBP API dentro del
+  backoffice (`SincronizarResenasUseCase`), disparado desde `/api/cron/eventos`
+  a las 06:xx de Madrid. Sin worker propio (el antiguo `workers/google-resenas`
+  se borró) ni cron de Vercel.
+- Torrents y Chamarro (272 reseñas importadas) ya están enlazadas. Chamarro
+  falta activar «Mostrar reseñas» y publicar desde el editor.
+- Alta de una farmacia nueva: `docs/resenas-google-nuevas-farmacias.md`.
+  Detalle técnico en `apps/backoffice/CLAUDE.md`.
 
 ## Al empezar una sesión nueva
 
@@ -173,11 +176,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-16T10:54:58Z).
+Actualizado automáticamente al hacer commit (2026-12-16T11:51:11Z).
 
+- `3217f05` 2026-12-16 — Docs: client-facing README with services, billing and settings guide
 - `39527e2` 2026-12-16 — Feat(legalidad): supplier legality check for Appendix 12-2
 - `f86645a` 2026-12-15 — Feat(eventos): simpler event form and clearer Google listing settings
 - `27a293e` 2026-12-11 — Feat(eventos): create and schedule Google Maps events per pharmacy
 - `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
-- `3bcabb7` 2026-12-11 — Feat(conciliador): allow several Excel files per shipment
 <!-- auto:recent-commits:end -->

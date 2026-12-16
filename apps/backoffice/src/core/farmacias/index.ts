@@ -7,4 +7,5 @@ export {
   getContentImageRepository,
   getResenaRepository,
   getLandingDeployer,
+  getSincronizarResenas,
 } from './infrastructure';

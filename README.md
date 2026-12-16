@@ -110,9 +110,9 @@ No hay que hacer nada; esta tabla es para saber que existe y dónde mirar si fal
 | <img src="docs/assets/icons/githubactions.svg" width="16" alt=""> Copiar el inventario de SharePoint para el chat | Cada 6 horas | GitHub → *Actions* → «inventory-sync» | El chat deja de mostrar «Disponible» actualizado. Ver [apartado 8](#8-problemas-frecuentes). |
 | <img src="docs/assets/icons/cloudflareworkers.svg" width="16" alt=""> Publicar en Google los eventos programados | Cada 15 minutos | Panel → *Eventos* (estado de cada evento) | El evento se queda «Programado» sin salir en Google. |
 | <img src="docs/assets/icons/vercel.svg" width="16" alt=""> Actualizar las webs al publicar | Al pulsar «Publicar cambios» | Vercel → proyecto de la web → *Deployments* | La web sigue mostrando la versión anterior (no se rompe). |
+| <img src="docs/assets/icons/googlemaps.svg" width="16" alt=""> Copiar las reseñas nuevas de Google a las webs | Cada mañana (06:00) | Panel → *Mi web → Reseñas* | Las webs siguen con las reseñas de la víspera. La administración puede pulsar «Traer reseñas de Google ahora». |
 | <img src="docs/assets/icons/githubactions.svg" width="16" alt=""> Comparar listas grandes de precios | Al subir una lista grande | GitHub → *Actions* → «precios-lista» | La lista sale «con error» en el panel, con el motivo. |
 
-> **Reseñas de Google: todavía no se actualizan solas.** Las webs muestran las reseñas que se copiaron de Google en su día (en el panel: *Mi web → Reseñas*, donde se puede elegir cuáles mostrar). Las reseñas nuevas que entren en Google **no aparecen en la web** hasta que se programe la sincronización automática; el plan está en [`docs/plan-resenas-google.md`](docs/plan-resenas-google.md).
 
 ---
 
@@ -127,7 +127,7 @@ Todos tienen **plan gratuito** y hoy funcionan dentro de él. Las cuentas son de
 | <img src="docs/assets/icons/cloudflare.svg" width="28" alt="Cloudflare"> | **Cloudflare** | **R2**: fotos de las webs y archivos subidos (PDF, Excel). **Workers**: aviso de eventos, puente de precios e inventario del chat. **Pages**: el chat de medicamentos | Sin fotos en las webs, sin chat, sin eventos automáticos | [dash.cloudflare.com](https://dash.cloudflare.com) (cuenta de empresa) |
 | <img src="docs/assets/icons/github.svg" width="28" alt="GitHub"> | **GitHub** | Guarda el código y ejecuta las tareas automáticas (*Actions*) | No se actualiza el inventario del chat ni las listas grandes de precios | [github.com/larokifarmdigital/larokifarm](https://github.com/larokifarmdigital/larokifarm) |
 | <img src="docs/assets/icons/googlegemini.svg" width="28" alt="Gemini"> | **Google Gemini** (IA) | Lee los PDF de los albaranes | Las conciliaciones fallan | [aistudio.google.com](https://aistudio.google.com) |
-| <img src="docs/assets/icons/googlemaps.svg" width="28" alt="Google Business Profile"> | **Google Business Profile** | Publicar eventos en la ficha de Google Maps | Los eventos no salen en Google | [console.cloud.google.com](https://console.cloud.google.com) (proyecto `larokifarm-resenas`) |
+| <img src="docs/assets/icons/googlemaps.svg" width="28" alt="Google Business Profile"> | **Google Business Profile** | Publicar eventos en la ficha de Google Maps y copiar sus reseñas a las webs | Los eventos no salen en Google y las reseñas nuevas no llegan a las webs | [console.cloud.google.com](https://console.cloud.google.com) (proyecto `larokifarm-resenas`) |
 | <img src="docs/assets/icons/microsoft-excel-logo.svg" width="28" alt="SharePoint"> | **Microsoft SharePoint** | Excel del inventario de la farmacia | El chat no actualiza las existencias | Cuenta Microsoft de la farmacia |
 | <img src="docs/assets/icons/envelope-simple.svg" width="28" alt="Web3Forms"> | **Web3Forms** | Envía por correo los mensajes de «Ayuda y soporte» y los errores reportados | Los avisos no llegan al correo (lo demás funciona) | [web3forms.com](https://web3forms.com) |
 | <img src="docs/assets/icons/pill.svg" width="28" alt="BOT PLUS"> | **BOT PLUS** (Consejo General de Farmacéuticos) | Columna D del Apéndice 12-2, con la cuenta de la farmacia | La columna BOT PLUS sale en rojo; se puede marcar a mano | [botplusweb.farmaceuticos.com](https://botplusweb.farmaceuticos.com) |
@@ -232,7 +232,7 @@ La lista completa de nombres, sin valores, está en [`apps/backoffice/.env.examp
 | Se cambia la **base de datos** (otra cuenta o proyecto de Neon) | `DATABASE_URL` y `DIRECT_DATABASE_URL` | Vercel → `larokifarm` **y** GitHub → secreto `DATABASE_URL` |
 | Se cambia la **clave de Gemini** | `GEMINI_API_KEY` | Vercel → `larokifarm` → Redeploy |
 | Caduca el **secreto de Microsoft** (inventario del chat) | Crear uno nuevo en Microsoft Entra → `AZURE_CLIENT_SECRET` | GitHub → secretos de *Actions* |
-| Google deja de aceptar el **permiso de la ficha** (eventos) | `GOOGLE_REFRESH_TOKEN` (pasos en [`docs/plan-eventos-google.md`](docs/plan-eventos-google.md)) | Vercel → `larokifarm` → Redeploy |
+| Google deja de aceptar el **permiso de la ficha** (eventos y reseñas) | `GOOGLE_REFRESH_TOKEN` (pasos en [`docs/plan-eventos-google.md`](docs/plan-eventos-google.md)) | Vercel → `larokifarm` → Redeploy |
 | Se cambia el **secreto del aviso de eventos** | `CRON_SECRET`, **el mismo valor en los dos sitios** | Vercel → `larokifarm` **y** Cloudflare → `larokifarm-eventos-cron` |
 | Se cambia la **dirección del panel** (otro dominio) | `AUTH_URL` y `BACKOFFICE_PUBLIC_URL`; en las webs, `BACKOFFICE_URL` | Vercel → los tres proyectos |
 | Se añade una **farmacia nueva con web** | Se crea en el panel (*Farmacias → Nueva*). Su web la monta un programador: ver [`docs/DESARROLLO.md`](docs/DESARROLLO.md) | — |
@@ -253,7 +253,7 @@ La lista completa de nombres, sin valores, está en [`apps/backoffice/.env.examp
 | Legalidad: muchas celdas en rojo | Una web oficial (AESAN, AEMPS) estaba caída | Esperar y pulsar «Reintentar los errores». |
 | Legalidad: BOT PLUS en rojo | Contraseña de BOT PLUS cambiada | Actualizar `BOTPLUS_CLAVE` ([apartado 7](#7-claves-y-ajustes-qué-cambiar-cuando-cambia-algo)). Mientras, se marca a mano en ⋯. |
 | Albaranes: error al conciliar | Cuota de Gemini o límite mensual de la farmacia | Panel → *Uso de IA*; si es la cuota de Google, ver Gemini en el [apartado 6](#6-si-un-servicio-pide-pago-o-se-acaba-el-plan-gratuito). |
-| La web no muestra las reseñas nuevas de Google | La sincronización de reseñas aún no es automática | Es lo esperado por ahora: ver el aviso del [apartado 4](#4-lo-que-funciona-solo). |
+| La web no muestra una reseña nueva de Google | Se copian una vez al día, por la mañana | Esperar a mañana, o *Mi web → Reseñas* → «Traer reseñas de Google ahora» (administración). Revisar también que esa reseña no esté ocultada y cumpla las reglas de la sección. |
 | Los correos de «Ayuda» no llegan | Web3Forms | Revisar la carpeta de spam y la cuenta de Web3Forms. |
 
 ---

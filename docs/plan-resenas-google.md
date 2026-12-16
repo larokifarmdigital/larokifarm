@@ -1,5 +1,15 @@
 # Plan: reseñas de Google → base de datos (Torrents y Chamarro)
 
+> **Hecho (16-12-2026).** `SincronizarResenasUseCase`
+> (`apps/backoffice/src/core/farmacias/application/sincronizarResenas.ts`) con
+> las reglas de abajo. Corre cada mañana desde `/api/cron/eventos` (las pasadas
+> de 06:00 a 06:59, hora de Madrid; el worker `eventos-cron` ya existente) en
+> lugar de un Vercel Cron, y la administración tiene «Traer reseñas de Google
+> ahora» en el editor (Reseñas). Sin migración: no se guardan `resenasSyncAt`
+> ni `resenasSyncError` (el resultado va al log y al aviso del botón).
+> Chamarro enlazada y con sus 272 reseñas copiadas. Lo de abajo queda como
+> histórico del diseño.
+
 Estado al 24-11-2026: las reseñas se muestran desde Neon (`content_resenas`):
 171 de Torrents, copiadas una vez de Sanity, con las fotos de los autores ya en
 R2 ("cero cookies"). La más reciente es del 24-06-2026: **no se actualizan**.
@@ -97,9 +107,9 @@ Botón «Sincronizar ahora»       ─┼─► sincronizarResenas(farmacia)
 Lo mismo para cualquier farmacia nueva del grupo.
 
 ### Fase E — Limpieza
-- Borrar `workers/google-resenas` (y su worker en Cloudflare, si llegó a
-  desplegarse).
-- Actualizar `docs/resenas-google-nuevas-farmacias.md` (todavía habla de Sanity).
+- ✅ Borrado `workers/google-resenas` del repo (16-12-2026). Si llegó a
+  desplegarse en Cloudflare, borrar también `larokifarm-google-resenas` allí.
+- ✅ `docs/resenas-google-nuevas-farmacias.md` reescrito con el flujo nuevo.
 
 ## Coste y límites
 - La API de Google Business Profile es gratuita. Uso previsto: unas pocas

@@ -6,6 +6,7 @@ import { useFieldErrors } from '@/features/farmacias/ui/hooks/useFieldError';
 import { rules } from '@/core/farmacias/domain';
 import { Switch } from '@/shared/components/atoms/Switch';
 import { ResenasManager } from './ResenasManager';
+import { TraerResenas } from './TraerResenas';
 import { FieldError } from '@/features/farmacias/ui/components/editor/fields/FieldError';
 import { CabeceraColapsable } from '@/features/farmacias/ui/components/editor/fields/FilaLista';
 import { MultilangInput } from '@/features/farmacias/ui/components/editor/fields/MultilangInput';
@@ -47,7 +48,7 @@ export function ResenasTab() {
         <SectionHeader
           id="sec-resenas-google"
           title="Enlace con Google"
-          hint="Las reseñas llegan solas desde Google: aquí no se escriben ni se añaden a mano."
+          hint="Las reseñas se copian solas de Google cada mañana: aquí no se escriben ni se añaden a mano."
         />
 
         <div className="space-y-4">
@@ -80,8 +81,9 @@ export function ResenasTab() {
             <FieldError {...locationError} />
             <p className="help">
               Formato <code className="font-mono text-[12px] text-[var(--color-ink)] bg-[var(--color-surface-sunken)] px-1 py-0.5 rounded">accounts/&lt;accountId&gt;/locations/&lt;locationId&gt;</code>.
-              Lo obtienes cuando Google apruebe el acceso a la Business Profile API. Solo lo ve el administrador.
+              Es la ficha de la que se copian las reseñas cada mañana. Solo lo ve el administrador.
             </p>
+            {locationOk && <div className="mt-3"><TraerResenas /></div>}
           </div>
           )}
 

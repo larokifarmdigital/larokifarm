@@ -980,8 +980,28 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     texto a mano en «Google y redes sociales»
   - Imágenes servidas en runtime desde el backoffice: valorar optimizarlas en
     build (astro:assets) para no depender del backoffice en producción
-  - Sincronización de reseñas Google → Neon: plan en
-    `docs/plan-resenas-google.md` (raíz del repo)
+  - Reseñas Google: activar «Mostrar reseñas» en Chamarro y publicar
+
+### Sincronización de reseñas Google → Neon
+
+- Caso de uso `SincronizarResenasUseCase` (`core/farmacias/application/
+  sincronizarResenas.ts`), puertos en `domain/repositories/ResenasSync.ts`,
+  adaptadores `ResenasGoogleApi` (GBP v4, paginado; conserva el texto original
+  si Google lo traduce; solo descarga avatares de googleusercontent) y
+  `ResenasSyncPrisma`. Fábrica `getSincronizarResenas()`.
+- Reglas: las nuevas se crean; las cambiadas se actualizan conservando
+  oculta/destacada/orden; las que faltan en Google se marcan
+  `eliminadaEnGoogle` (solo tras un listado completo sin error); las manuales
+  no se tocan. Avatares que faltan van a R2 en `<slug>/resenas/avatars/...`.
+- Si cambia algo y la farmacia está publicada con `mostrarResenas`, lanza sus
+  deploy hooks.
+- Programación: `/api/cron/eventos` la ejecuta con `after()` cuando son las
+  06:xx en Madrid (4 pasadas al día, idempotente). Sin worker ni cron de Vercel.
+  No se añadieron `resenasSyncAt`/`resenasSyncError` (sin migración).
+- Botón solo admin «Traer reseñas de Google ahora» (`ResenasTab/TraerResenas.tsx`
+  → `sincronizarResenasAction`). Refresca la lista con la acción de
+  EditorContext `ponerResenas` (reducer `RESENAS`), que fija farmacia y
+  baseline a la vez para que no se autoguarde.
 
 ## Cómo trabajar en este proyecto
 

@@ -7,3 +7,4 @@ export * from './resenas';
 export * from './deleteFarmacia';
 export * from './idiomas';
 export * from './vistaPrevia';
+export * from './sincronizarResenas';

@@ -56,7 +56,8 @@ type Action =
   | { type: 'CLEAN'; rev: number }
   | { type: 'ERROR'; kind: 'network' | 'invalid' }
   | { type: 'CONFLICT' }
-  | { type: 'SYNC'; farmacia: Farmacia };
+  | { type: 'SYNC'; farmacia: Farmacia }
+  | { type: 'RESENAS'; resenas: Farmacia['resenas'] };
 
 /** Campos que NO viajan en el autoguardado: el servidor los ignora o tienen su propia action. */
 const NOT_PATCHABLE = new Set<keyof Farmacia>([
@@ -169,6 +170,13 @@ function reducer(state: State, action: Action): State {
         lastSavedAt: f.updatedAt,
       };
     }
+    case 'RESENAS':
+      // Recién traídas de Google: no son una edición, no van al autoguardado.
+      return {
+        ...state,
+        farmacia: { ...state.farmacia, resenas: action.resenas },
+        baseline: { ...state.baseline, resenas: action.resenas },
+      };
   }
 }
 
@@ -200,6 +208,7 @@ type EditorContextValue = State & {
   saveNow: () => Promise<void>;
   /** Aplica status/updatedAt devueltos por publicar (evita un falso conflicto). */
   syncFromServer: (f: Farmacia) => void;
+  ponerResenas: (resenas: Farmacia['resenas']) => void;
   /** Problemas que impiden publicar (core/farmacias/domain/validation). */
   issues: FieldIssue[];
   /** El error de un campo solo se enseña tras salir de él (o tras intentar publicar). */
@@ -279,6 +288,10 @@ export function FarmaciaEditorProvider({
 
   const syncFromServer = useCallback((f: Farmacia) => {
     dispatch({ type: 'SYNC', farmacia: f });
+  }, []);
+
+  const ponerResenas = useCallback((resenas: Farmacia['resenas']) => {
+    dispatch({ type: 'RESENAS', resenas });
   }, []);
 
   const activarIdioma = useCallback(async (l: Locale) => {
@@ -453,12 +466,13 @@ export function FarmaciaEditorProvider({
       goToSection,
       saveNow,
       syncFromServer,
+      ponerResenas,
       issues,
       isErrorVisible,
       touch,
       revealErrors,
     }),
-    [state, readOnly, esAdmin, pendientePublicar, cambios, deshacerCambio, activarIdioma, desactivarIdioma, eliminarTraducciones, patch, setLocale, goToSection, saveNow, syncFromServer, issues, isErrorVisible, touch, revealErrors],
+    [state, readOnly, esAdmin, pendientePublicar, cambios, deshacerCambio, activarIdioma, desactivarIdioma, eliminarTraducciones, patch, setLocale, goToSection, saveNow, syncFromServer, ponerResenas, issues, isErrorVisible, touch, revealErrors],
   );
 
   return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;
