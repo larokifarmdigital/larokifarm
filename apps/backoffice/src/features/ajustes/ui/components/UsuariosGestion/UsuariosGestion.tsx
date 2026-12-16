@@ -38,7 +38,7 @@ const FILTRO_PUEDE: { value: RolCuenta; label: string }[] = [
 /** "Editar web · Albaranes · Precios" (lo que puede hacer, en corto). */
 function quePuede(c: UserAccount): string {
   if (c.rol === 'admin') return 'Todo';
-  const partes = [...(c.rol === 'manager' ? ['Editar web'] : []), ...(c.modulos.includes('conciliador') ? ['Albaranes'] : []), ...(c.modulos.includes('comparador') ? ['Precios'] : [])];
+  const partes = [...(c.rol === 'manager' ? ['Editar web'] : []), ...(c.modulos.includes('conciliador') ? ['Albaranes'] : []), ...(c.modulos.includes('comparador') ? ['Precios'] : []), ...(c.modulos.includes('eventos') ? ['Eventos'] : []), ...(c.modulos.includes('legalidad') ? ['Legalidad'] : [])];
   return partes.length ? partes.join(' · ') : 'Nada todavía';
 }
 

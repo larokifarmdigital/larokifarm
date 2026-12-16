@@ -69,6 +69,7 @@ export function buildNav({ role, miFarmaciaId, variasFarmacias, modulos }: NavCo
       ],
     },
     { href: '/eventos', label: 'Eventos', icon: 'CalendarBlank', requiresModulo: 'eventos' },
+    { href: '/legalidad', label: 'Legalidad proveedores', icon: 'Scales', requiresModulo: 'legalidad' },
     { href: '/inventario', label: 'Inventario', icon: 'Package', badge: 'wip', hidden: true },
     { href: '/admin/uso', label: 'Uso de IA', icon: 'Sparkle', requiresRole: 'admin' },
     { href: '/ajustes/usuarios', label: 'Usuarios', icon: 'UsersThree', requiresRole: 'admin' },

@@ -1,14 +1,15 @@
 import type { AppModule } from '@prisma/client';
 
 /** Módulos del backoffice que se activan por usuario en Ajustes → Usuarios. */
-export type Modulo = 'conciliador' | 'comparador' | 'eventos';
+export type Modulo = 'conciliador' | 'comparador' | 'eventos' | 'legalidad';
 
-export const MODULOS: readonly Modulo[] = ['conciliador', 'comparador', 'eventos'];
+export const MODULOS: readonly Modulo[] = ['conciliador', 'comparador', 'eventos', 'legalidad'];
 
 export const MODULO_LABEL: Record<Modulo, string> = {
   conciliador: 'Conciliador de albaranes',
   comparador: 'Comparador de precios',
   eventos: 'Eventos en Google Maps',
+  legalidad: 'Legalidad de proveedores',
 };
 
 export function esModulo(v: unknown): v is Modulo {

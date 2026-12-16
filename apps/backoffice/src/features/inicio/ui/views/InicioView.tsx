@@ -151,6 +151,7 @@ export async function InicioView() {
   const esAdmin = user.rol === 'admin';
   const conConciliador = usuarioTieneModulo(user, 'conciliador');
   const conComparador = usuarioTieneModulo(user, 'comparador');
+  const conLegalidad = usuarioTieneModulo(user, 'legalidad');
   const scope = scopeFromSession(session);
   const [farmacias, conciliaciones, informes] = await Promise.all([
     getFarmaciaRepository().listFarmacias(),
@@ -180,6 +181,7 @@ export async function InicioView() {
           conciliaciones={conciliaciones.items}
           conConciliador={conConciliador}
           conComparador={conComparador}
+          conLegalidad={conLegalidad}
           puedeEditar={canEditContent(user)}
         />
       )}
@@ -212,11 +214,12 @@ function ListaFarmacias({ farmacias }: { farmacias: FarmaciaSummary[] }) {
   );
 }
 
-function InicioFarmacia({ farmacias, conciliaciones, conConciliador, conComparador, puedeEditar }: {
+function InicioFarmacia({ farmacias, conciliaciones, conConciliador, conComparador, conLegalidad, puedeEditar }: {
   farmacias: FarmaciaSummary[];
   conciliaciones: ComparisonRow[];
   conConciliador: boolean;
   conComparador: boolean;
+  conLegalidad: boolean;
   /** Sin "Editar la web" la web no aparece en el backoffice (tampoco aquí). */
   puedeEditar: boolean;
 }) {
@@ -224,12 +227,13 @@ function InicioFarmacia({ farmacias, conciliaciones, conConciliador, conComparad
   const varias = farmacias.length > 1;
   const farmacia = varias ? undefined : farmacias[0];
   const web = farmacia ? landingUrl(farmacia.web) : undefined;
+  const modulos = [conConciliador, conComparador, conLegalidad].filter(Boolean).length;
   return (
     <div
       className={cn(
         'grid grid-cols-1 gap-4 sm:gap-5 items-start',
-        puedeEditar && (conConciliador || conComparador) && 'lg:grid-cols-[1.15fr_1fr]',
-        !puedeEditar && conConciliador && conComparador && 'lg:grid-cols-2',
+        puedeEditar && modulos > 0 && 'lg:grid-cols-[1.15fr_1fr]',
+        !puedeEditar && modulos > 1 && 'lg:grid-cols-2',
       )}
     >
       {!puedeEditar ? null : varias ? (
@@ -323,7 +327,19 @@ function InicioFarmacia({ farmacias, conciliaciones, conConciliador, conComparad
         </Tarjeta>
       )}
 
-      {!puedeEditar && !conConciliador && !conComparador && (
+      {conLegalidad && (
+        <Tarjeta titulo="Legalidad de proveedores">
+          <p className="m-0 mb-3 text-[14px] leading-[1.5] text-[var(--color-ink-2)]">
+            Sube el Apéndice 12-2 y comprueba cada proveedor en la AESAN y la AEMPS.
+          </p>
+          <Link href="/legalidad" className={cn(BTN_PRIMARIO, 'w-full')}>
+            <NavIcon name="Scales" size={16} />
+            Ir a legalidad de proveedores
+          </Link>
+        </Tarjeta>
+      )}
+
+      {!puedeEditar && !conConciliador && !conComparador && !conLegalidad && (
         <Tarjeta titulo="Todavía no tienes nada activado">
           <p className="m-0 text-[14px] leading-[1.5] text-[var(--color-ink-2)]">
             Pide a la administración que te dé acceso a lo que necesites (albaranes, precios o la web de tu farmacia).

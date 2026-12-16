@@ -57,6 +57,13 @@ Módulo `EVENTOS`: publica eventos de cada farmacia en su ficha de Google
 (Cloudflare, cada 15 min → `/api/cron/eventos`). Detalle en
 `apps/backoffice/CLAUDE.md` y `docs/plan-eventos-google.md`.
 
+### Legalidad de proveedores (dentro del backoffice)
+Módulo `LEGALIDAD` (`/legalidad`): sube el Excel del Apéndice 12-2, consulta
+cada proveedor en la AESAN (RGSEAA), BOT PLUS (automático) y la AEMPS (LABOFAR
+laboratorios y mayoristas) y devuelve la plantilla con C/D/E/F rellenas. General
+(no por farmacia), provincia Barcelona. Detalle en `apps/backoffice/CLAUDE.md`.
+Migración `20261216100000_legalidad_proveedores` ya ejecutada en Neon.
+
 ### Conciliador de albaranes (dentro del backoffice)
 Soporta **N PDFs del proveedor + M Excels del pedido** por envío (multi-PDF
 con `mergeDeliveryNotes`, multi-Excel concatenando líneas). Motor en
@@ -152,11 +159,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-11T12:18:55Z).
+Actualizado automáticamente al hacer commit (2026-12-15T09:47:46Z).
 
+- `f86645a` 2026-12-15 — Feat(eventos): simpler event form and clearer Google listing settings
 - `27a293e` 2026-12-11 — Feat(eventos): create and schedule Google Maps events per pharmacy
 - `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
 - `3bcabb7` 2026-12-11 — Feat(conciliador): allow several Excel files per shipment
 - `162ed55` 2026-12-11 — Feat(backoffice): rounder UI, smooth transitions and new favicon
-- `712bc7a` 2026-12-10 — Feat(backoffice): apply brand logo to login, sidebar and favicon
 <!-- auto:recent-commits:end -->

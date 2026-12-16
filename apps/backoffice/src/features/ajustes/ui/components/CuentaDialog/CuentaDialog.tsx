@@ -14,6 +14,7 @@ const DESCRIPCION_MODULO: Record<Modulo, string> = {
   conciliador: 'Subir albaranes y pedidos, conciliarlos y ver el historial.',
   comparador: 'Buscar precios de otras farmacias online.',
   eventos: 'Crear, programar y publicar eventos en la ficha de Google Maps de su farmacia.',
+  legalidad: 'Comprobar en la AESAN y la AEMPS los proveedores del Apéndice 12-2 y descargarlo relleno.',
 };
 
 type Resultado = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };

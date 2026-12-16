@@ -1,6 +1,6 @@
 # Backoffice larokifarm — contexto para Claude Code
 
-Última actualización: 2026-12-12
+Última actualización: 2026-12-16
 
 Este archivo se carga automáticamente cuando el CWD está dentro de
 `apps/backoffice`. Léelo primero en cualquier sesión nueva antes de tocar
@@ -465,6 +465,84 @@ como `localPosts` tipo EVENT en la Business Profile API v4 y la web los muestra.
   Vercel; desplegar el worker con su secret (cuenta Cloudflare de empresa);
   primera prueba real (Fase 1) con un evento que elija el usuario; Chamarro sin
   ficha enlazada aún.
+
+## Legalidad de proveedores · Apéndice 12-2 (16-12-2026)
+
+Módulo `LEGALIDAD` (`requireModulo('legalidad')`, menú «Legalidad proveedores»,
+tarjeta en Inicio, casilla en Ajustes → Usuarios). **General, no por farmacia**
+(decisión del usuario). Rellena las columnas C (AESAN, Nº RGSEAA en Barcelona),
+D (BOT PLUS, automática si hay cuenta; si no, a mano), E (AEMPS, Nº autorización
+del laboratorio) y F (mayorista, Nº autorización del almacén en Barcelona) del Excel del cliente.
+- Código: `core/legalidad` (domain/application/infrastructure) + UI en
+  `features/legalidad` (`/legalidad` lista, `/legalidad/[id]` revisión).
+  Tablas `legalidad_revisiones`, `legalidad_proveedores`, `legalidad_consultas`
+  + `AppModule.LEGALIDAD` (migración `20261216100000_legalidad_proveedores`,
+  ya ejecutada en Neon por el usuario). Excel original en el storage (R2),
+  `legalidad/<cuid>/<archivo>`.
+- Partió de un módulo hecho fuera (GPT). Se conservó lo validado contra las
+  webs reales: `infrastructure/registros/*` (lectores HTML y formularios),
+  `domain/matching.ts` (comparación de nombres, nombres en inglés tal cual) y
+  `infrastructure/excel/appendix122.ts` (exceljs: conserva el formato de la
+  plantilla; el `xlsx` del repo no). Estados internos FOUND/REVIEW/NOT_FOUND
+  igual que esas reglas.
+- `clienteLatin1` (`http/latin1Client.ts`): ISO-8859-1 de ida y vuelta y
+  **redirecciones a mano** guardando cookies. La AESAN responde 302 →
+  `resultado_principal.jsp` con la búsqueda en la sesión; con
+  `redirect:'follow'` fetch perdía la cookie y la web daba 500.
+- Arranque: tras subir el Excel se redirige a `/legalidad/[id]?comprobar=1` y la
+  comprobación empieza sola. Si se recarga (F5) se reanuda (flag en
+  `sessionStorage`) y un banner fijo (sticky) avisa de no cerrar la pestaña.
+- Tandas: la pantalla llama a `POST /api/legalidad/revisiones/[id]/tanda`
+  (ruta de API, no server action: las actions van en cola y bloquearían las
+  correcciones) en bucle; cada tanda ~20 s (`maxDuration 60`), 1 s entre
+  consultas, reserva con `FOR UPDATE SKIP LOCKED` (dos pestañas no se pisan),
+  RUNNING > 3 min vuelve a la cola, 3 intentos → ERROR («Reintentar los
+  errores»). `latidoAt` → `enMarcha` (calculado en el servidor, < 45 s):
+  «Comprobando en otra pestaña» / «En pausa → Continuar». ~16 s para 3
+  proveedores; ~10–15 min para 124.
+- Mayorista con varios almacenes en Barcelona → REVIEW (el catálogo no dice
+  cuál sirve a la farmacia; Alliance: P08001923 Marie Curie y P08000258 Can
+  Vinyals). **Se recuerda**: si la persona elige a mano y el año siguiente el
+  registro vuelve a dudar con ese valor entre las alternativas →
+  FOUND «Elegido a mano en la revisión anterior» (`aplicarEleccionAnterior`).
+  La palabra de búsqueda cambiada a mano también se hereda (por `clave` =
+  código del proveedor o nombre normalizado).
+- Descarga `GET /api/legalidad/revisiones/[id]/excel`: solo celdas FOUND. Si quedan
+  a revisar, con error o sin comprobar (`sinResolver`; «No figura» no cuenta),
+  aviso amarillo en la tarjeta y confirmación al descargar («N celdas quedarán
+  vacías» · Revisar antes / Descargar igual), en la tarjeta y en el ⋯
+  (`useDescargaExcel`).
+- Filtros = **resumen clicable** (`TablaProveedores/ResumenFiltros.tsx`; se
+  probaron 5 Selects y el usuario los rechazó: «son muchos»). Cuadrícula sobre la
+  tabla: una fila por columna (AESAN, BOT PLUS, AEMPS, Mayorista) con recuentos
+  Rellenas (verde) · Vacías (no verde) · Revisar · No figura · Error + leyenda
+  visible debajo (no tooltip: en táctil no se ve), y una fila
+  «Cualquiera» (algo a revisar / algún error). Cada número es un botón
+  `aria-pressed`: una opción por columna, se combinan entre columnas; los puestos
+  salen como chips con ✕ («AESAN: vacía»). Los 0 no son botón. Recuentos
+  sobre todas las filas (no cambian al filtrar).
+- UI: tarjeta «Comprobación» (acciones dentro), avisos de importación en
+  `<details>`, tabla en xl y tarjetas debajo; cada celda abre el modal de
+  revisión (Select de alternativas + valor + Vaciar); BOT = botón OK
+  (`aria-pressed`) en la celda; ⋯ de fila: «Buscar con otra palabra» y BOT.
+- **BOT PLUS automático (16-12-2026, permiso confirmado por el cliente)**:
+  `registros/BotPlusSource.ts` entra con `BOTPLUS_USUARIO` + `BOTPLUS_CLAVE`
+  (cuenta de la farmacia; admite varias sesiones a la vez, sin captcha ni 2FA)
+  en la API interna de botplusweb.farmaceuticos.com: `login/BotplusAuthenticate`
+  → Token + TSTok; cada petición lleva Bearer + `BP_lapso` (s desde el login) +
+  `BP_verify` = md5(TSTok + lapso), sin ellas 401. OK = el laboratorio sale en
+  `GetListaLaboratorios?tipo=H|P|V` (Medicamentos, Parafarmacia, Veterinaria:
+  muchos proveedores solo están en Parafarmacia). Las 3 listas (~2.300) se
+  guardan 30 min en memoria → BOT no hace peticiones por proveedor y no lleva
+  la pausa de 1 s. Regla: laboratorios que contienen la palabra de búsqueda +
+  `decide`; «contenido» (0,8) pasa a FOUND si el nombre del laboratorio EMPIEZA
+  por el del proveedor y no hay otra empresa parecida. Con el Excel del cliente:
+  88 FOUND, 12 REVIEW, 24 NOT_FOUND (4 s). Sin las variables (`registrosActivos`)
+  BOT queda «Manual» con el botón OK como antes; con ellas la celda es como las
+  demás (modal) y el OK sigue en el ⋯. El OK ya NO se hereda del año anterior
+  (se quitó al automatizarlo: cada año se consulta); sí se reutiliza, como en
+  las demás columnas, la elección a mano de un REVIEW. El progreso cuenta todo
+  salvo «Manual».
 
 ## Modelo de contenido (fuente de verdad)
 

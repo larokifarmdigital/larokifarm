@@ -26,6 +26,7 @@ enum AppModule {
   CONCILIADOR
   COMPARADOR
   EVENTOS
+  LEGALIDAD
 }
 
 model Business {
@@ -144,6 +145,8 @@ model User {
   eventosCreados      GoogleEvento[]          @relation("eventosCreados")
   eventosFijosCreados GoogleEventoFijo[]      @relation("eventosFijosCreados")
   eventosHistorial    GoogleEventoHistorial[]
+
+  legalidadRevisiones LegalidadRevision[]
 
   @@index([businessId])
   @@map("users")
@@ -703,4 +706,83 @@ model GoogleEventoProceso {
 
   @@index([inicio])
   @@map("google_eventos_procesos")
+}
+
+// ── Legalidad de proveedores · Apéndice 12-2 (migración 20261216100000_legalidad_proveedores) ──
+// Una revisión = el Excel del año. General (no es de una farmacia). Los estados
+// FOUND/REVIEW/NOT_FOUND salen tal cual de las reglas de comparación validadas.
+
+enum LegalidadRegistro {
+  AESAN // columna C · Nº RGSEAA (establecimiento en Barcelona)
+  BOT // columna D · Bot PLUS (se marca a mano)
+  AEMPS_LAB // columna E · Nº de autorización del laboratorio
+  AEMPS_MAYORISTA // columna F · Nº de autorización del almacén en Barcelona
+}
+
+enum LegalidadEstado {
+  PENDING // en cola
+  RUNNING // una tanda lo está consultando
+  FOUND // se escribe en el Excel
+  REVIEW // decide la persona
+  NOT_FOUND // no figura (normal: no todos son labs, mayoristas o alimentación)
+  ERROR // falló 3 veces
+  MANUAL // BOT, a mano
+}
+
+model LegalidadRevision {
+  id           String    @id @default(cuid())
+  anio         Int
+  archivo      String // nombre del Excel subido
+  plantillaKey String // Excel original en el storage (R2): se rellena sobre él al descargar
+  avisos       String[]  @default([])
+  userId       String
+  createdAt    DateTime  @default(now())
+  latidoAt     DateTime? // la última tanda lo actualiza: "comprobando en otra pestaña"
+
+  user        User                 @relation(fields: [userId], references: [id])
+  proveedores LegalidadProveedor[]
+
+  @@index([createdAt])
+  @@map("legalidad_revisiones")
+}
+
+model LegalidadProveedor {
+  id          String  @id @default(cuid())
+  revisionId  String
+  fila        Int // fila de la Hoja1 donde se escribe
+  codigo      String? // código interno (col. B)
+  clave       String // código, o nombre normalizado si no hay: une al proveedor entre años
+  nombre      String // col. A
+  razonSocial String? // Hoja2
+  busqueda    String // palabra que se busca en los registros (editable)
+
+  revision  LegalidadRevision   @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  consultas LegalidadConsulta[]
+
+  @@unique([revisionId, fila])
+  @@index([clave])
+  @@map("legalidad_proveedores")
+}
+
+model LegalidadConsulta {
+  id               String            @id @default(cuid())
+  proveedorId      String
+  registro         LegalidadRegistro
+  estado           LegalidadEstado   @default(PENDING)
+  valor            String? // lo que va a la celda
+  nombreEncontrado String? // nombre tal como figura en el registro
+  puntuacion       Float?
+  candidatos       Json? // alternativas para revisar
+  nota             String?
+  error            String?
+  intentos         Int               @default(0)
+  editadaAMano     Boolean           @default(false)
+  consultadaAt     DateTime?
+  updatedAt        DateTime          @updatedAt
+
+  proveedor LegalidadProveedor @relation(fields: [proveedorId], references: [id], onDelete: Cascade)
+
+  @@unique([proveedorId, registro])
+  @@index([estado])
+  @@map("legalidad_consultas")
 }
