@@ -184,7 +184,13 @@
     "metaDescripcion": "Alle Google-Bewertungen von {nombre}. Echte Erfahrungen von Kunden.",
     "rangoNota": "{media} · {total} Bewertungen",
     "filtroTodas": "Alle",
-    "filtroEstrellas": "{n} Sterne"
+    "filtroEstrellas": "{n} Sterne",
+    "opinionesEnGoogle": "{total} Google-Bewertungen",
+    "distribucion": "Bewertungen nach Sternen",
+    "mostrando": "{n} von {total} Bewertungen",
+    "verMas": "Mehr Bewertungen anzeigen",
+    "filtrar": "Nach Sternen filtern",
+    "posicion": "{n} von {total}"
   },
   "p404": {
     "tituloMeta": "Seite nicht gefunden · {nombre}",

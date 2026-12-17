@@ -49,7 +49,7 @@ const farmacia: Farmacia = farmaciaCargada ?? {
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const meta = construirMetaSeo(farmacia, siteUrl, lang, rutaConLocale('/', lang));
-const resenas = await obtenerResenasGoogle(SLUG_FARMACIA, 10, 4, true);
+const resenas = await obtenerResenasGoogle(SLUG_FARMACIA, 12, 4, true);
 const jsonLd = farmaciaAJsonLd(farmacia, siteUrl, lang, resenas, MOSTRAR_RESENAS);
 
 const DIAS_POR_LANG = DIAS_POR_IDIOMA as Record<Locale, DiasI18n>;

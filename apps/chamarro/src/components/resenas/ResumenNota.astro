@@ -1,0 +1,88 @@
+---
+import Estrellas from '@/components/resenas/Estrellas.astro';
+import { type ResumenResenas } from '@/lib/contenido';
+import { t, type Locale } from '@/lib/i18n';
+import { formatearNota } from '@/lib/resenas';
+
+interface Props {
+  resumen: ResumenResenas;
+  lang: Locale;
+  /** En /resenas la nota tiene nombre fijo; en la portada solo al ir hacia /resenas (si no, al volver «volaría» fuera de la pantalla). */
+  destinoTransicion?: boolean;
+}
+
+const { resumen, lang, destinoTransicion = false } = Astro.props;
+const nota = formatearNota(resumen.media, lang);
+const maximo = Math.max(1, ...resumen.distribucion);
+const filas = [5, 4, 3, 2, 1].map((n) => ({ n, cuenta: resumen.distribucion[n - 1] ?? 0 }));
+---
+
+<div class='nota'>
+  <div class:list={['nota__cifra', { 'nota__cifra--destino': destinoTransicion }]} data-vt-nota>
+    <p class='nota__numero'>{nota}<span class='nota__de'>/5</span></p>
+    <div class='flex flex-col gap-1.5'>
+      <Estrellas nota={resumen.media} lang={lang} size={18} sobreVerde />
+      <p class='nota__total'>{t('resenas.opinionesEnGoogle', lang, { total: resumen.total })}</p>
+    </div>
+  </div>
+
+  <ul class='nota__barras' aria-label={t('resenas.distribucion', lang)}>
+    {filas.map(({ n, cuenta }) => (
+      <li class='nota__fila'>
+        <span class='nota__estrellas-n' aria-hidden='true'>{n}</span>
+        <span class='nota__barra' aria-hidden='true'>
+          <span class='nota__relleno' style={`--ancho:${(cuenta / maximo) * 100}%`}></span>
+        </span>
+        <span class='nota__cuenta'>
+          <span class='sr-only'>{t('resenas.filtroEstrellas', lang, { n })}:</span>
+          {cuenta}
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .nota { display: flex; flex-direction: column; gap: 1.5rem; }
+  .nota__cifra { display: flex; align-items: center; gap: 1rem; }
+  .nota__cifra--destino { view-transition-name: resenas-nota; }
+  .nota__numero {
+    margin: 0;
+    font-size: clamp(3.25rem, 5vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .nota__de { font-size: 0.32em; font-weight: 700; letter-spacing: 0; color: var(--on-green-muted); margin-left: 0.2em; }
+  .nota__total { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--on-green-muted); }
+
+  .nota__barras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .nota__fila {
+    display: grid;
+    grid-template-columns: 0.9rem 1fr 2.5rem;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--on-green-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .nota__barra { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+  .nota__relleno {
+    display: block;
+    height: 100%;
+    width: var(--ancho);
+    border-radius: inherit;
+    background: var(--brand-lime);
+    transform-origin: left;
+    animation: barra-crece 900ms var(--ease-editorial) both;
+  }
+  .nota__fila:nth-child(2) .nota__relleno { animation-delay: 60ms; }
+  .nota__fila:nth-child(3) .nota__relleno { animation-delay: 120ms; }
+  .nota__fila:nth-child(4) .nota__relleno { animation-delay: 180ms; }
+  .nota__fila:nth-child(5) .nota__relleno { animation-delay: 240ms; }
+  @keyframes barra-crece { from { transform: scaleX(0); } }
+  .nota__cuenta { text-align: right; }
+</style>

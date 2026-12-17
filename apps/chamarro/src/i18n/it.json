@@ -184,7 +184,13 @@
     "metaDescripcion": "Tutte le recensioni Google di {nombre}. Testimonianze reali dei clienti.",
     "rangoNota": "{media} · {total} recensioni",
     "filtroTodas": "Tutte",
-    "filtroEstrellas": "{n} stelle"
+    "filtroEstrellas": "{n} stelle",
+    "opinionesEnGoogle": "{total} recensioni su Google",
+    "distribucion": "Recensioni per numero di stelle",
+    "mostrando": "{n} di {total} recensioni",
+    "verMas": "Mostra altre recensioni",
+    "filtrar": "Filtra per stelle",
+    "posicion": "{n} di {total}"
   },
   "p404": {
     "tituloMeta": "Pagina non trovata · {nombre}",

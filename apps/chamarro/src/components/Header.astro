@@ -33,13 +33,16 @@ const home = rutaConLocale('/', lang);
 const idiomasVisibles: Locale[] = localesActivos(idiomasActivos);
 const idiomaLabel = NOMBRE_IDIOMA;
 
-const enlaces = [
-  { href: `${home}#servicios`, label: t('header.nav.servicios', lang) },
-  { href: `${home}#sobre`, label: t('header.nav.sobreNosotros', lang) },
-  mostrarFaqs ? { href: `${home}#faqs`, label: t('header.nav.faqs', lang) } : null,
-  mostrarResenas ? { href: rutaConLocale('/resenas', lang), label: t('header.nav.resenas', lang) } : null,
-  { href: `${home}#contacto`, label: t('header.nav.contacto', lang) },
-].filter((e): e is { href: string; label: string } => e !== null);
+type Enlace = { href: string; label: string; seccion?: string; pagina?: string };
+const enlacesPosibles: (Enlace | null)[] = [
+  { href: `${home}#servicios`, label: t('header.nav.servicios', lang), seccion: 'servicios' },
+  { href: `${home}#sobre`, label: t('header.nav.sobreNosotros', lang), seccion: 'sobre' },
+  mostrarFaqs ? { href: `${home}#faqs`, label: t('header.nav.faqs', lang), seccion: 'faqs' } : null,
+  mostrarResenas ? { href: rutaConLocale('/resenas', lang), label: t('header.nav.resenas', lang), pagina: '/resenas', seccion: 'resenas' } : null,
+  { href: `${home}#contacto`, label: t('header.nav.contacto', lang), seccion: 'contacto' },
+];
+const enlaces = enlacesPosibles.filter((e): e is Enlace => e !== null);
+const esPaginaActual = (e: Enlace) => e.pagina !== undefined && e.pagina === rutaActual;
 ---
 
 <header class='corp-header sticky top-0 z-40 backdrop-blur-md backdrop-saturate-150 border-b border-[color:var(--border)] relative'>
@@ -58,7 +61,12 @@ const enlaces = [
 
     <nav class='hidden min-[960px]:inline-flex justify-self-center gap-7' aria-label={t('header.nav.aria', lang)}>
       {enlaces.map((e) => (
-        <a href={e.href} class='header-link py-2.5 text-[0.88rem] font-medium text-[color:var(--muted-foreground)] no-underline whitespace-nowrap transition-colors duration-200'>{e.label}</a>
+        <a
+          href={e.href}
+          class:list={['header-link relative py-2.5 text-[0.88rem] font-medium text-[color:var(--muted-foreground)] no-underline whitespace-nowrap transition-colors duration-200', { 'is-active': esPaginaActual(e) }]}
+          aria-current={esPaginaActual(e) ? 'page' : undefined}
+          data-seccion={rutaActual === '/' ? e.seccion : undefined}
+        >{e.label}</a>
       ))}
     </nav>
 
@@ -133,8 +141,13 @@ const enlaces = [
 
   <div class='mobile-menu absolute left-0 right-0 top-full z-50 border-t border-[color:var(--border)] bg-[color:var(--card)] shadow-lg max-h-[calc(100vh-100%)] overflow-y-auto' id='mobile-menu' hidden data-menu>
     <nav class='container-app flex flex-col py-3 pb-6 gap-0' aria-label={t('header.nav.aria', lang)}>
-      {enlaces.map((e) => (
-        <a href={e.href} class='block py-4 text-base font-medium text-[color:var(--foreground)] no-underline border-b border-[color:var(--border)]'>{e.label}</a>
+      {enlaces.map((e, i) => (
+        <a
+          href={e.href}
+          class:list={['mobile-link block py-4 text-base font-medium text-[color:var(--foreground)] no-underline border-b border-[color:var(--border)]', { 'is-active': esPaginaActual(e) }]}
+          style={`--i:${i}`}
+          aria-current={esPaginaActual(e) ? 'page' : undefined}
+        >{e.label}</a>
       ))}
 
       {telefono && (
@@ -158,6 +171,34 @@ const enlaces = [
   }
 
   .header-link:hover { color: var(--foreground); }
+  /* Raya verde bajo el enlace: crece al pasar por encima y se queda en la página o sección actual. */
+  .header-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .header-link:hover::after { transform: scaleX(1); }
+  }
+  .header-link.is-active { color: var(--foreground-strong); }
+  .header-link.is-active::after { transform: scaleX(1); }
+
+  .mobile-link.is-active { color: var(--primary); font-weight: 700; }
+  .mobile-menu:not([hidden]) .mobile-link {
+    animation: menuItemIn 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 35ms + 40ms);
+  }
+  @keyframes menuItemIn {
+    from { opacity: 0; transform: translateX(-8px); }
+  }
 
   .lang-trigger:hover { border-color: var(--border-strong); color: var(--foreground); }
   .lang-trigger::-webkit-details-marker,
@@ -222,6 +263,39 @@ const enlaces = [
       toggle.setAttribute('aria-expanded', 'false');
       menu.setAttribute('hidden', '');
       toggle.focus();
+    });
+  }
+
+  // Alto real de la cabecera (cambia entre móvil y escritorio): lo usan las anclas y las barras fijas.
+  const cabecera = document.querySelector<HTMLElement>('.corp-header');
+  if (cabecera && 'ResizeObserver' in window) {
+    new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--alto-cabecera', `${Math.round(cabecera.offsetHeight)}px`),
+    ).observe(cabecera);
+  }
+
+  // En la portada, marca en el menú la sección que se está viendo.
+  const enlacesSeccion = Array.from(document.querySelectorAll<HTMLAnchorElement>('.header-link[data-seccion]'));
+  if (enlacesSeccion.length && 'IntersectionObserver' in window) {
+    const visibles = new Map<string, number>();
+    const marcar = () => {
+      let mejor = '';
+      let max = 0;
+      visibles.forEach((ratio, id) => {
+        if (ratio > max) { max = ratio; mejor = id; }
+      });
+      enlacesSeccion.forEach((a) => a.classList.toggle('is-active', a.dataset.seccion === mejor));
+    };
+    const io = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((en) => visibles.set(en.target.id, en.isIntersecting ? en.intersectionRatio : 0));
+        marcar();
+      },
+      { rootMargin: `-${cabecera?.offsetHeight ?? 80}px 0px -40% 0px`, threshold: [0, 0.15, 0.3, 0.5, 0.75, 1] },
+    );
+    enlacesSeccion.forEach((a) => {
+      const sec = a.dataset.seccion ? document.getElementById(a.dataset.seccion) : null;
+      if (sec) io.observe(sec);
     });
   }
 

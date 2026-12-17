@@ -1,10 +1,13 @@
 ---
-import {
-  localizar,
-  type ResumenResenas,
-  type TextosCabecera,
-} from '@/lib/contenido';
+import Icon from '@/components/Icon.astro';
+import Estrellas from '@/components/resenas/Estrellas.astro';
+import ResenaTarjeta from '@/components/resenas/ResenaTarjeta.astro';
+import arrowLeft from '@/assets/icons/arrow-left.svg';
+import arrowRight from '@/assets/icons/arrow-right.svg';
+import arrowUpRight from '@/assets/icons/arrow-up-right.svg';
+import { localizar, type ResumenResenas, type TextosCabecera } from '@/lib/contenido';
 import { rutaConLocale, t, type Locale } from '@/lib/i18n';
+import { formatearNota } from '@/lib/resenas';
 
 interface Props {
   resumen: ResumenResenas;
@@ -17,134 +20,222 @@ const { resumen, urlGoogleMaps, textos, lang } = Astro.props;
 
 const chip = localizar(textos?.chip, lang) || t('resenas.chip', lang);
 const titulo = localizar(textos?.titulo, lang) || t('resenas.titulo', lang);
-const media = resumen.media > 0 ? resumen.media.toFixed(1) : '—';
-const subtitulo =
-  localizar(textos?.subtitulo, lang) ||
-  (resumen.total > 0
-    ? t('resenas.subtitulo', lang, { total: resumen.total, media })
-    : t('resenas.subtituloSinNumero', lang));
+// La nota y el total ya salen al lado: aquí, la frase sin cifras.
+const subtitulo = localizar(textos?.subtitulo, lang) || t('resenas.subtituloSinNumero', lang);
 
+// Destacadas primero; 12 en el carril (para ver más está /resenas).
 const items = [...(resumen.destacadas ?? []), ...(resumen.recientes ?? [])]
   .filter((r) => r?.comentario)
-  .slice(0, 6);
-
-function relativo(fechaIso: string): string {
-  const ahora = Date.now();
-  const fecha = new Date(fechaIso).getTime();
-  const diff = Math.max(0, ahora - fecha);
-  const dia = 1000 * 60 * 60 * 24;
-  const dias = Math.round(diff / dia);
-  if (dias < 1) return t('resenas.hace.ahora', lang);
-  if (dias < 14) return t(dias === 1 ? 'resenas.hace.diasUno' : 'resenas.hace.diasN', lang, { n: dias });
-  const semanas = Math.round(dias / 7);
-  if (dias < 60) return t(semanas === 1 ? 'resenas.hace.semanasUno' : 'resenas.hace.semanasN', lang, { n: semanas });
-  const meses = Math.round(dias / 30);
-  if (dias < 365) return t(meses === 1 ? 'resenas.hace.mesesUno' : 'resenas.hace.mesesN', lang, { n: meses });
-  const anyos = Math.round(dias / 365);
-  return t(anyos === 1 ? 'resenas.hace.anyosUno' : 'resenas.hace.anyosN', lang, { n: anyos });
-}
-
-function inicial(nombre?: string): string {
-  return nombre?.trim()[0]?.toUpperCase() ?? '?';
-}
+  .slice(0, 12);
 
 if (items.length === 0) return null;
 ---
 
-<section id='resenas' class='py-[clamp(4rem,7vw,6rem)]'>
-  <div class='container-app'>
-    <header class='max-w-[60ch] mx-auto mb-[clamp(2rem,3vw,3rem)] text-center flex flex-col gap-3 items-center'>
-      <span class='section-eyebrow'>{chip}</span>
-      <h2 class='h-section mt-1'>{titulo}</h2>
-      <p class='m-0 text-[color:var(--muted-foreground)]'>{subtitulo}</p>
+<section id='resenas' class='py-[clamp(4rem,7vw,6rem)]' aria-labelledby='resenas-titulo'>
+  <div class='container-app flex flex-col gap-[clamp(2rem,3.5vw,3rem)]'>
+    <header class='resenas-cabecera' data-reveal>
+      <div class='flex flex-col gap-3 max-w-[38rem]'>
+        <span class='section-eyebrow'>{chip}</span>
+        <h2 id='resenas-titulo' class='h-section'>{titulo}</h2>
+        <p class='m-0 text-[1.05rem] text-[color:var(--muted-foreground)]'>{subtitulo}</p>
+      </div>
+
+      {resumen.total > 0 && (
+        <div class='resenas-nota'>
+          <p class='resenas-nota__numero' data-vt-nota>{formatearNota(resumen.media, lang)}</p>
+          <div class='flex flex-col gap-1.5'>
+            <Estrellas nota={resumen.media} lang={lang} size={17} sobreVerde />
+            <p class='resenas-nota__total'>{t('resenas.opinionesEnGoogle', lang, { total: resumen.total })}</p>
+          </div>
+        </div>
+      )}
     </header>
 
-    {resumen.total > 0 && (
-      <div class='card grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-4 items-center max-w-[700px] mx-auto mb-[clamp(2rem,3vw,3rem)] text-center sm:text-left bg-[color:var(--surface)]'>
-        <div class='inline-flex items-baseline gap-1 justify-center'>
-          <span class='text-[2.75rem] font-bold -tracking-[0.03em] text-[color:var(--foreground)] leading-none'>{media}</span>
-          <span class='text-[color:var(--muted)] text-base font-medium'>/ 5,0</span>
-        </div>
-        <div class='flex flex-col gap-1 items-center sm:items-start'>
-          <div
-            class='text-[color:var(--warning)] inline-flex gap-[2px]'
-            aria-label={t('resenas.ariaEstrellas', lang, { rating: media })}
-          >
-            {Array.from({ length: 5 }).map((_, i) => (
-              <svg width='18' height='18' viewBox='0 0 24 24' fill={i < Math.round(resumen.media) ? 'currentColor' : 'none'} stroke='currentColor' stroke-width='1.5' stroke-linejoin='round' aria-hidden='true'>
-                <path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' />
-              </svg>
-            ))}
+    <div class='flex flex-col gap-5' data-reveal style='--reveal-delay:100ms' data-carril-bloque>
+      <ul class='carril' tabindex='0' aria-label={t('resenas.ariaSlider', lang)} data-carril>
+        {items.map((r, i) => (
+          <li class='carril__item' aria-label={t('resenas.posicion', lang, { n: i + 1, total: items.length })}>
+            <ResenaTarjeta resena={r} lang={lang} compacta />
+          </li>
+        ))}
+      </ul>
+
+      <div class='resenas-pie'>
+        {items.length > 1 && (
+          <div class='carril__controles' data-carril-controles hidden>
+            <p class='carril__posicion' aria-hidden='true'>
+              <span data-carril-actual>1</span> / {items.length}
+            </p>
+            <button type='button' class='carril__flecha' data-carril-anterior aria-label={t('resenas.anterior', lang)}>
+              <Icon svg={arrowLeft} size={18} />
+            </button>
+            <button type='button' class='carril__flecha' data-carril-siguiente aria-label={t('resenas.siguiente', lang)}>
+              <Icon svg={arrowRight} size={18} />
+            </button>
           </div>
-          <p class='resenas-total m-0 text-[color:var(--muted-foreground)] text-[0.85rem]'>
-            Basado en <strong>{resumen.total}</strong> reseñas de Google
-          </p>
-        </div>
-        {urlGoogleMaps && (
-          <a href={urlGoogleMaps} target='_blank' rel='noopener noreferrer' class='btn btn-secondary'>
-            Ver en Google
-            <svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-              <path d='M7 17L17 7M9 7h8v8' />
-            </svg>
-          </a>
         )}
+        <div class='flex flex-wrap gap-2.5'>
+          <a href={rutaConLocale('/resenas', lang)} class='btn btn-primary'>
+            {t('resenas.verTodas', lang)}
+            <Icon svg={arrowRight} size={16} class='resenas-flecha' />
+          </a>
+          {urlGoogleMaps && (
+            <a href={urlGoogleMaps} target='_blank' rel='noopener noreferrer' class='btn btn-secondary'>
+              {t('resenas.verEnGoogle', lang)}
+              <Icon svg={arrowUpRight} size={14} />
+              <span class='sr-only'>{t('footer.nuevaPestana', lang)}</span>
+            </a>
+          )}
+        </div>
+
       </div>
-    )}
-
-    <ul class='list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 min-[960px]:grid-cols-3 gap-4'>
-      {items.map((r) => (
-        <li class='card flex flex-col gap-[0.85rem]'>
-          <header class='grid grid-cols-[40px_1fr_auto] gap-[0.65rem] items-center'>
-            {r.autorFotoUrl ? (
-              <img
-                src={r.autorFotoUrl}
-                alt=''
-                loading='lazy'
-                referrerpolicy='no-referrer'
-                class='w-10 h-10 rounded-full object-cover bg-[color:var(--primary-soft)]'
-              />
-            ) : (
-              <span
-                class='w-10 h-10 rounded-full object-cover inline-flex items-center justify-center bg-[color:var(--accent)] text-white font-semibold text-base'
-                aria-hidden='true'
-              >
-                {inicial(r.autorNombre)}
-              </span>
-            )}
-            <div class='min-w-0 flex flex-col gap-[0.1rem]'>
-              <p class='m-0 text-[0.9rem] font-semibold text-[color:var(--foreground)] overflow-hidden text-ellipsis whitespace-nowrap'>
-                {r.autorNombre ?? t('resenas.anonimo', lang)}
-              </p>
-              <time datetime={r.fechaPublicacion} class='text-[0.75rem] text-[color:var(--muted)]'>{relativo(r.fechaPublicacion)}</time>
-            </div>
-            <div
-              class='text-[color:var(--warning)] inline-flex gap-[1px]'
-              aria-label={t('resenas.ariaEstrellas', lang, { rating: r.rating })}
-            >
-              {Array.from({ length: 5 }).map((_, j) => (
-                <svg width='12' height='12' viewBox='0 0 24 24' fill={j < r.rating ? 'currentColor' : 'none'} stroke='currentColor' stroke-width='1.5' stroke-linejoin='round' aria-hidden='true'>
-                  <path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' />
-                </svg>
-              ))}
-            </div>
-          </header>
-          <p class='m-0 text-[color:var(--muted-foreground)] text-[0.9rem] leading-[1.55]'>{r.comentario}</p>
-        </li>
-      ))}
-    </ul>
-
-    <div class='mt-[clamp(2rem,3vw,3rem)] flex justify-center'>
-      <a href={rutaConLocale('/resenas', lang)} class='btn btn-secondary'>
-        {t('resenas.verTodas', lang)}
-        <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
-          <path d='M5 12h14M13 6l6 6-6 6' />
-        </svg>
-      </a>
     </div>
   </div>
 </section>
 
 <style>
-  /* El <strong> viene dentro del texto traducido: no se puede darle clase inline. */
-  .resenas-total strong { color: var(--foreground); font-weight: 600; }
+  .resenas-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+
+  /* Nota compacta en verde: la cifra es lo primero que se lee. */
+  .resenas-nota {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem 1.1rem 1.35rem;
+    border-radius: var(--radius-xl);
+    color: #fff;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(200, 232, 69, 0.16), transparent 60%),
+      var(--green);
+  }
+  .resenas-nota__numero {
+    margin: 0;
+    font-size: 2.9rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .resenas-nota__total { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--on-green-muted); }
+
+  :global(.resenas-flecha) { transition: transform var(--dur) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover :global(.resenas-flecha) { transform: translateX(3px); }
+  }
+
+  /* Carril: desplazamiento nativo con encaje. Asoma la tarjeta siguiente (3 + un trozo en escritorio). */
+  .carril {
+    --hueco: 1rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: var(--hueco);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: var(--radius-xl);
+    /* La tarjeta que asoma se funde: se entiende que sigue, sin un corte seco. */
+    mask-image: linear-gradient(90deg, #000 calc(100% - 4rem), transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 4rem), transparent);
+  }
+  .carril::-webkit-scrollbar { display: none; }
+  .carril.al-final { mask-image: none; -webkit-mask-image: none; }
+  @media (min-width: 640px) { .carril { grid-auto-columns: calc((100% - 2 * var(--hueco)) / 2.2); } }
+  @media (min-width: 1024px) { .carril { grid-auto-columns: calc((100% - 3 * var(--hueco)) / 3.25); } }
+  .carril__item { display: flex; scroll-snap-align: start; min-width: 0; }
+  .carril__item > :global(.resena) { width: 100%; }
+
+  .resenas-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  /* En el HTML las flechas van primero (en móvil, justo bajo el carril); en escritorio, a la derecha de los botones. */
+  .carril__controles { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; width: 100%; }
+  @media (min-width: 640px) {
+    .resenas-pie { flex-direction: row-reverse; }
+    .carril__controles { width: auto; }
+  }
+  .carril__posicion {
+    margin: 0 0.5rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .carril__flecha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--foreground-strong);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .carril__flecha:not(:disabled):hover { background: var(--green); border-color: var(--green); color: #fff; }
+  }
+  .carril__flecha:disabled { opacity: 0.4; cursor: default; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carril { scroll-behavior: auto; }
+  }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carril-bloque]').forEach((bloque) => {
+    const carril = bloque.querySelector<HTMLElement>('[data-carril]');
+    const controles = bloque.querySelector<HTMLElement>('[data-carril-controles]');
+    const anterior = bloque.querySelector<HTMLButtonElement>('[data-carril-anterior]');
+    const siguiente = bloque.querySelector<HTMLButtonElement>('[data-carril-siguiente]');
+    const actual = bloque.querySelector<HTMLElement>('[data-carril-actual]');
+    if (!carril || !controles || !anterior || !siguiente) return;
+    const items = Array.from(carril.children) as HTMLElement[];
+
+    // Paso = ancho de una tarjeta + hueco (cambia con el ancho de pantalla).
+    const paso = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : carril.clientWidth);
+
+    const actualizar = () => {
+      const max = carril.scrollWidth - carril.clientWidth;
+      anterior.disabled = carril.scrollLeft <= 2;
+      siguiente.disabled = carril.scrollLeft >= max - 2;
+      carril.classList.toggle('al-final', siguiente.disabled);
+      // Con el final alcanzado, la última tarjeta es la que se está viendo.
+      const indice = siguiente.disabled ? items.length - 1 : Math.round(carril.scrollLeft / paso());
+      if (actual) actual.textContent = String(indice + 1);
+      // Sin nada que desplazar (todas caben), las flechas sobran.
+      controles.hidden = max <= 2;
+    };
+
+    let pendiente = false;
+    carril.addEventListener('scroll', () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        actualizar();
+      });
+    }, { passive: true });
+    anterior.addEventListener('click', () => carril.scrollBy({ left: -paso() }));
+    siguiente.addEventListener('click', () => carril.scrollBy({ left: paso() }));
+    new ResizeObserver(actualizar).observe(carril);
+    actualizar();
+  });
+</script>

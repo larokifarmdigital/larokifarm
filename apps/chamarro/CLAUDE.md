@@ -82,7 +82,41 @@ El `BaseLayout.astro` enlaza: `favicon.svg`, `favicon-32.png`,
 - `About.astro` — grid imagen + texto, badge años experiencia flotante.
 - `Servicios.astro`, `Features.astro`, `Contacto.astro`, `Faqs.astro`,
   `ResenasGoogle.astro` — bloques editoriales con reveal en scroll.
-- `IconoServicio.astro` — set de iconos SVG inline.
+- `IconoServicio.astro` — set de iconos SVG inline (legado).
+- **Iconos nuevos**: un `.svg` por icono en `src/assets/icons/` (Phosphor, MIT),
+  pintados con `Icon.astro` (componentes SVG de Astro; pone tamaño,
+  `aria-hidden`, `focusable=false`). Las clases pasadas a `Icon` desde un padre
+  necesitan `:global()` en estilos scoped.
+- **Reseñas** (`src/components/resenas/`, helpers en `src/lib/resenas.ts`:
+  `haceCuanto`, `formatearNota` con Intl, `inicial`):
+  - `Estrellas.astro` — `role=img` + aria-label; variante `sobreVerde`.
+  - `ResumenNota.astro` — resumen verde con barras de distribución 5→1
+    (`ResumenResenas.distribucion` en `lib/backoffice.ts`); se usa en `/resenas`.
+  - `ResenaTarjeta.astro` — tarjeta; `compacta` recorta a 6 líneas y oculta la
+    respuesta del propietario.
+- **Home `ResenasGoogle.astro`**: disposición vertical (el usuario rechazó la
+  cabecera junto al slider). Fila: título a la izquierda + insignia verde de
+  nota a la derecha; debajo slider a ancho completo con `scroll-snap` nativo,
+  12 reseñas (límite del fetch de home subido a 12), 3,25 tarjetas en
+  escritorio / 2,2 en tablet / 86% en móvil (la que asoma se difumina con
+  máscara). Flechas + contador «n / 12»; flechas deshabilitadas en los
+  extremos y ocultas si todo cabe. Sin autoplay; carrusel enfocable
+  (`tabindex=0`). En el DOM las flechas van antes de los enlaces (en móvil
+  quedan bajo el slider; desde 640px `row-reverse` las pone a la derecha).
+  `data-reveal` va en el contenedor, no en cada `li`: las que empiezan fuera
+  de pantalla nunca recibirían `in-view`.
+- **Página `/resenas`**: h1, eyebrow y subtítulo con `textosResenas` editable
+  (fallback i18n); `ResumenNota` en baldosa verde; filtros como botones
+  `aria-pressed` en `role=group`; barra de filtros sticky en
+  `top: var(--alto-cabecera)`; `role=status` «Mostrando n de total»;
+  paginación de 24 con «Ver más opiniones» (el foco pasa a la primera tarjeta
+  nueva); rejilla 1/2/3 columnas. Claves i18n nuevas en los 9 idiomas:
+  `resenas.opinionesEnGoogle`, `distribucion`, `mostrando`, `verMas`,
+  `filtrar`, `posicion`.
+- **Probar en local**: la sección solo sale si `mostrarResenas` está
+  publicado. Para verla, forzar temporalmente `MOSTRAR_RESENAS` en
+  `src/lib/feature-flags.ts`, construir con
+  `BACKOFFICE_URL=https://larokifarm.vercel.app` y restaurar el archivo.
 
 ## Reglas que ya se rompieron una vez
 
@@ -120,6 +154,10 @@ Toda la motion vive en `src/styles/global.css`:
 - `.spotlight` — border radial cursor-tracked en cards (verde deep).
 - `.motion-marquee` — loop infinito horizontal.
 - `.motion-magnetic` — lift sutil al hover.
+- Enlaces de cabecera: subrayado verde animado al hover; permanece en la
+  página actual (`aria-current=page`) y, en home, en la sección visible
+  (scroll-spy con IntersectionObserver, `data-seccion`). Los enlaces del menú
+  móvil entran escalonados.
 
 Todo respeta `prefers-reduced-motion: reduce`.
 
@@ -148,3 +186,11 @@ Todo respeta `prefers-reduced-motion: reduce`.
   barra inferior (©, titular · nº col., legales). SIN "Web sin cookies"
   (Chamarro usa Vercel Analytics y el chat). Sin URL de la propia web.
   Foco lima por `.footer :focus-visible` en `global.css`.
+- **`--alto-cabecera`**: `Header.astro` mide su altura con ResizeObserver. La
+  usan `html { scroll-padding-top }` (los anclajes no quedan tapados) y las
+  barras sticky.
+- **Transición home → `/resenas`**: la nota se transforma
+  (`view-transition-name: resenas-nota`). En `/resenas` se fija de forma
+  estática (`destinoTransicion`); en home solo en un handler `pageswap` de
+  BaseLayout cuando el destino es `/resenas`; si no, al volver "volaría" fuera
+  de pantalla.

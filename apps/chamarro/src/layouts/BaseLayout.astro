@@ -151,6 +151,14 @@ const hrefDefault =
         observed.forEach(el => el.classList.add('in-view'));
       }
 
+      /* Al ir de la portada a /resenas, la nota de opiniones «viaja» a su sitio en la página nueva. */
+      window.addEventListener('pageswap', (e: Event) => {
+        const destino = (e as Event & { activation?: { entry?: { url?: string } } }).activation?.entry?.url;
+        const nota = document.querySelector<HTMLElement>('[data-vt-nota]:not(.nota__cifra--destino)');
+        if (!destino || !nota) return;
+        if (/\/resenas\/?$/.test(new URL(destino).pathname)) nota.style.viewTransitionName = 'resenas-nota';
+      });
+
       /* Solo con puntero fino: en táctil no hay cursor que seguir. */
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (finePointer) {

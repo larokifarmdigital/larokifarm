@@ -190,6 +190,8 @@ export type ResenaGoogle = {
 export type ResumenResenas = {
   total: number;
   media: number;
+  /** Cuántas hay de 1 a 5 estrellas (índice 0 = 1 estrella), sobre el total. */
+  distribucion: number[];
   destacadas: ResenaGoogle[];
   recientes: ResenaGoogle[];
 };

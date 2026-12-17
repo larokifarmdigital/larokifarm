@@ -1,0 +1,31 @@
+---
+import Icon from '@/components/Icon.astro';
+import starFill from '@/assets/icons/star-fill.svg';
+import { t, type Locale } from '@/lib/i18n';
+
+interface Props {
+  nota: number;
+  lang: Locale;
+  size?: number;
+  /** Sobre el bloque verde: llenas en lima y vacías en blanco tenue. */
+  sobreVerde?: boolean;
+}
+
+const { nota, lang, size = 14, sobreVerde = false } = Astro.props;
+const llenas = Math.round(Math.max(0, Math.min(5, nota)));
+const etiqueta = t('resenas.ariaEstrellas', lang, { rating: nota });
+---
+
+<span class:list={['estrellas', { 'estrellas--verde': sobreVerde }]} role='img' aria-label={etiqueta}>
+  {Array.from({ length: 5 }).map((_, i) => (
+    <Icon svg={starFill} size={size} class={i < llenas ? 'llena' : 'vacia'} />
+  ))}
+</span>
+
+<style>
+  .estrellas { display: inline-flex; gap: 2px; line-height: 0; }
+  .estrellas :global(.llena) { color: #E8A317; }
+  .estrellas :global(.vacia) { color: var(--border-strong); }
+  .estrellas--verde :global(.llena) { color: var(--brand-lime); }
+  .estrellas--verde :global(.vacia) { color: rgba(255, 255, 255, 0.28); }
+</style>

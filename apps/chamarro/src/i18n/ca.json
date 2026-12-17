@@ -184,7 +184,13 @@
     "metaDescripcion": "Totes les opinions de Google de {nombre}. Testimonis reals de clients.",
     "rangoNota": "{media} · {total} opinions",
     "filtroTodas": "Totes",
-    "filtroEstrellas": "{n} estrelles"
+    "filtroEstrellas": "{n} estrelles",
+    "opinionesEnGoogle": "{total} opinions a Google",
+    "distribucion": "Opinions per nombre d'estrelles",
+    "mostrando": "Es mostren {n} de {total} opinions",
+    "verMas": "Veure més opinions",
+    "filtrar": "Filtrar per estrelles",
+    "posicion": "{n} de {total}"
   },
   "p404": {
     "tituloMeta": "Pàgina no trobada · {nombre}",

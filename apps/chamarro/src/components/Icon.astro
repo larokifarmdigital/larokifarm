@@ -1,0 +1,14 @@
+---
+/** Icono de `src/assets/icons/` (importado uno a uno). Decorativo: el texto accesible va en el botón o enlace. */
+import type { SvgComponent } from 'astro/types';
+
+interface Props {
+  svg: SvgComponent;
+  size?: number;
+  class?: string;
+}
+
+const { svg: Svg, size = 16, class: clase } = Astro.props;
+---
+
+<Svg width={size} height={size} aria-hidden='true' focusable='false' class={clase} />

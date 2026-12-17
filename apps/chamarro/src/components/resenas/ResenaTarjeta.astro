@@ -1,0 +1,137 @@
+---
+import Estrellas from '@/components/resenas/Estrellas.astro';
+import Icon from '@/components/Icon.astro';
+import quotes from '@/assets/icons/quotes-fill.svg';
+import respuestaIcono from '@/assets/icons/arrow-bend-down-right.svg';
+import type { ResenaGoogle } from '@/lib/contenido';
+import { t, type Locale } from '@/lib/i18n';
+import { haceCuanto, inicial } from '@/lib/resenas';
+
+interface Props {
+  resena: ResenaGoogle;
+  lang: Locale;
+  /** En la portada: texto recortado y sin la respuesta de la farmacia. */
+  compacta?: boolean;
+  class?: string;
+  [atributo: `data-${string}`]: string | undefined;
+}
+
+const { resena: r, lang, compacta = false, class: clase, ...datos } = Astro.props;
+const autor = r.autorNombre ?? t('resenas.anonimo', lang);
+---
+
+<article class:list={['resena', { 'resena--compacta': compacta }, clase]} {...datos}>
+  <div class='resena__cabecera'>
+    <Estrellas nota={r.rating} lang={lang} />
+    {r.destacada && <span class='resena__destacada'>{t('resenas.destacada', lang)}</span>}
+    <Icon svg={quotes} size={28} class='resena__comillas' />
+  </div>
+
+  {r.comentario && <p class='resena__texto' lang={r.comentarioIdioma}>{r.comentario}</p>}
+
+  {!compacta && r.respuestaOwner && (
+    <div class='resena__respuesta'>
+      <p class='resena__respuesta-titulo'>
+        <Icon svg={respuestaIcono} size={14} />
+        {t('resenas.respuestaFarmacia', lang)}
+      </p>
+      <p class='resena__respuesta-texto'>{r.respuestaOwner}</p>
+    </div>
+  )}
+
+  <footer class='resena__autor'>
+    {r.autorFotoUrl ? (
+      <img src={r.autorFotoUrl} alt='' width='40' height='40' loading='lazy' decoding='async' referrerpolicy='no-referrer' class='resena__foto' />
+    ) : (
+      <span class='resena__foto resena__foto--inicial' aria-hidden='true'>{inicial(autor)}</span>
+    )}
+    <div class='min-w-0'>
+      <p class='resena__nombre'>{autor}</p>
+      <time datetime={r.fechaPublicacion} class='resena__fecha'>{haceCuanto(r.fechaPublicacion, lang)}</time>
+    </div>
+  </footer>
+</article>
+
+<style>
+  .resena {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: clamp(1.25rem, 2vw, 1.6rem);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+  .resena__cabecera { display: flex; align-items: center; gap: 0.6rem; min-height: 28px; }
+  .resena__destacada {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--pastel-green-fg);
+  }
+  .resena :global(.resena__comillas) { margin-left: auto; color: var(--primary-soft); flex-shrink: 0; }
+
+  .resena__texto {
+    margin: 0;
+    color: var(--foreground);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .resena--compacta .resena__texto {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .resena__respuesta {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    background: var(--canvas-alt);
+  }
+  .resena__respuesta-titulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .resena__respuesta-texto { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted-foreground); overflow-wrap: anywhere; }
+
+  .resena__autor {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .resena__foto { width: 40px; height: 40px; border-radius: 999px; object-fit: cover; background: var(--primary-soft); }
+  .resena__foto--inicial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+  }
+  .resena__nombre {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--foreground-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .resena__fecha { font-size: 0.78rem; color: var(--muted); }
+</style>

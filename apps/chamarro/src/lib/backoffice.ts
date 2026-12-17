@@ -75,6 +75,7 @@ export async function obtenerResenasBackoffice(
   return {
     total,
     media: total ? todas.reduce((s, r) => s + r.rating, 0) / total : 0,
+    distribucion: [1, 2, 3, 4, 5].map((n) => todas.filter((r) => r.rating === n).length),
     destacadas: enWeb.filter((r) => r.destacada),
     recientes: enWeb.filter((r) => !r.destacada).slice(0, limite),
   };

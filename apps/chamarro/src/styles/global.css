@@ -97,6 +97,8 @@ html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* La cabecera es fija: sin esto, al ir a #servicios el título queda debajo. */
+  scroll-padding-top: calc(var(--alto-cabecera, 76px) + 12px);
 }
 
 body {
@@ -588,6 +590,14 @@ body {
 @keyframes vt-entrada {
   from { opacity: 0; transform: translateY(14px); }
 }
+
+/* La nota de opiniones viaja de la portada a /resenas (el nombre se pone al salir de la portada: ver BaseLayout). */
+::view-transition-group(resenas-nota) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-editorial);
+}
+::view-transition-old(resenas-nota),
+::view-transition-new(resenas-nota) { animation-duration: 520ms; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

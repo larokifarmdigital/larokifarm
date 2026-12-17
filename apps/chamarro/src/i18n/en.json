@@ -184,7 +184,13 @@
     "metaDescripcion": "All Google reviews of {nombre}. Real client testimonials.",
     "rangoNota": "{media} · {total} reviews",
     "filtroTodas": "All",
-    "filtroEstrellas": "{n} stars"
+    "filtroEstrellas": "{n} stars",
+    "opinionesEnGoogle": "{total} Google reviews",
+    "distribucion": "Reviews by star rating",
+    "mostrando": "Showing {n} of {total} reviews",
+    "verMas": "Show more reviews",
+    "filtrar": "Filter by stars",
+    "posicion": "{n} of {total}"
   },
   "p404": {
     "tituloMeta": "Page not found · {nombre}",

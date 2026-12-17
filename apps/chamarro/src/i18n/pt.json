@@ -184,7 +184,13 @@
     "metaDescripcion": "Todas as opiniões do Google sobre {nombre}. Testemunhos reais de clientes.",
     "rangoNota": "{media} · {total} opiniões",
     "filtroTodas": "Todas",
-    "filtroEstrellas": "{n} estrelas"
+    "filtroEstrellas": "{n} estrelas",
+    "opinionesEnGoogle": "{total} opiniões no Google",
+    "distribucion": "Opiniões por número de estrelas",
+    "mostrando": "A mostrar {n} de {total} opiniões",
+    "verMas": "Ver mais opiniões",
+    "filtrar": "Filtrar por estrelas",
+    "posicion": "{n} de {total}"
   },
   "p404": {
     "tituloMeta": "Página não encontrada · {nombre}",

@@ -184,7 +184,13 @@
     "metaDescripcion": "Tous les avis Google de {nombre}. Des témoignages réels de clients.",
     "rangoNota": "{media} · {total} avis",
     "filtroTodas": "Tous",
-    "filtroEstrellas": "{n} étoiles"
+    "filtroEstrellas": "{n} étoiles",
+    "opinionesEnGoogle": "{total} avis sur Google",
+    "distribucion": "Avis par nombre d'étoiles",
+    "mostrando": "{n} avis affichés sur {total}",
+    "verMas": "Voir plus d'avis",
+    "filtrar": "Filtrer par étoiles",
+    "posicion": "{n} sur {total}"
   },
   "p404": {
     "tituloMeta": "Page introuvable · {nombre}",

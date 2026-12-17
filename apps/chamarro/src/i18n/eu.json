@@ -184,7 +184,13 @@
     "metaDescripcion": "{nombre}(r)en Googleko iritzi guztiak. Bezeroen benetako testigantzak.",
     "rangoNota": "{media} · {total} iritzi",
     "filtroTodas": "Guztiak",
-    "filtroEstrellas": "{n} izar"
+    "filtroEstrellas": "{n} izar",
+    "opinionesEnGoogle": "{total} iritzi Googlen",
+    "distribucion": "Iritziak izar kopuruaren arabera",
+    "mostrando": "{total} iritzietatik {n} erakusten",
+    "verMas": "Iritzi gehiago ikusi",
+    "filtrar": "Izarren arabera iragazi",
+    "posicion": "{total}tik {n}"
   },
   "p404": {
     "tituloMeta": "Ez da orria aurkitu · {nombre}",
