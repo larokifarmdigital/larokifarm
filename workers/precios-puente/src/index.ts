@@ -4,6 +4,8 @@
  * Algunas farmacias online (Farmavázquez, Farmacia Senante) están tras
  * Cloudflare y responden 403 a las peticiones que salen de los servidores de
  * Vercel (centro de datos); desde aquí responden bien (comprobado 25-11-2026).
+ * Farmacia Market, Tedín y Farmaciasdirect no dejan pasar a GitHub Actions
+ * (donde se procesan las listas grandes): también van por aquí (22-12-2026).
  * El backoffice le manda UNA petición (sin seguir redirecciones: las sigue el
  * propio backoffice, que guarda las cookies) y el puente devuelve la respuesta
  * tal cual.
@@ -16,7 +18,15 @@ interface Env {
   CLAVE: string;
 }
 
-const PERMITIDOS = ['farmavazquez.com', 'farma-vazquez.com', 'farmaciasenante.com'];
+const PERMITIDOS = [
+  'farmavazquez.com',
+  'farma-vazquez.com',
+  'farmaciasenante.com',
+  'farmaciamarket.es',
+  'tedin.com',
+  'farmaciasdirect.es',
+  'farmaciasdirect.com',
+];
 const CABECERAS = ['user-agent', 'accept', 'accept-language', 'cookie', 'origin', 'referer', 'x-requested-with'];
 const TIMEOUT_MS = 12_000;
 const MAX_BYTES = 4 * 1024 * 1024;

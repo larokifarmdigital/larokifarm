@@ -43,4 +43,7 @@ jobs:
           RUN_ID: ${{ inputs.run_id }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           COMPARADOR_FARMACIA_USO: ${{ vars.COMPARADOR_FARMACIA_USO }}
+          # Worker puente: las webs que bloquean a los servidores (Senante, Farmavázquez...).
+          PRECIOS_PUENTE_URL: ${{ secrets.PRECIOS_PUENTE_URL }}
+          PRECIOS_PUENTE_CLAVE: ${{ secrets.PRECIOS_PUENTE_CLAVE }}
         run: pnpm precios:lista

@@ -13,7 +13,8 @@ import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
 
 const BASE = 'https://www.farmaciamarket.es';
-const web = new ClienteWeb(['farmaciamarket.es']);
+// Desde GitHub Actions (listas grandes) corta la conexión: va por el Worker puente.
+const web = new ClienteWeb(['farmaciamarket.es'], ['farmaciamarket.es']);
 
 interface HitPresta {
   reference?: string | null;

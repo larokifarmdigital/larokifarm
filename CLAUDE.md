@@ -4,7 +4,7 @@ Este archivo se carga en cualquier sesión con CWD dentro del repo. Da la vista
 global. Si trabajas en un subproyecto, además existe un `CLAUDE.md` más
 específico en su carpeta (ej. `apps/backoffice/CLAUDE.md`).
 
-Última actualización: 2026-12-16
+Última actualización: 2026-12-23
 
 ## Documentación del repo (público en GitHub)
 
@@ -120,7 +120,7 @@ Qué recurso vive en qué cuenta y cómo se redeployan los sitios públicos.
 | `apps/chamarro/` | Vercel | `larokifarm-chamarro` | farmaciachamarro.es |
 | `widgets/cima-chat/` | Cloudflare Pages | **Cuenta empresa** (`larokifarmdigital@gmail.com`, account ID `b541c31a1626d80fb24641caa2ce9d15`) | `larokifarm-cima-chat` |
 | `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Desplegado (cada 15 min); secret `CRON_SECRET` = el del backoffice |
-| `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez y Senante (403 desde Vercel). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice |
+| `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez, Senante, Farmacia Market, Tedín y Farmaciasdirect (bloquean a Vercel y a GitHub Actions). Sirve también al workflow `precios-lista.yml` (secrets del repo `PRECIOS_PUENTE_URL` y `PRECIOS_PUENTE_CLAVE`). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice |
 
 ### Flujo de deploy al publicar
 
@@ -176,11 +176,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-16T11:51:11Z).
+Actualizado automáticamente al hacer commit (2026-12-17T07:40:48Z).
 
+- `f470427` 2026-12-17 — Feat(chamarro): redesigned reviews section, reviews page and navigation
+- `4ada2a9` 2026-12-16 — Feat(resenas): daily Google reviews sync for every pharmacy
 - `3217f05` 2026-12-16 — Docs: client-facing README with services, billing and settings guide
 - `39527e2` 2026-12-16 — Feat(legalidad): supplier legality check for Appendix 12-2
 - `f86645a` 2026-12-15 — Feat(eventos): simpler event form and clearer Google listing settings
-- `27a293e` 2026-12-11 — Feat(eventos): create and schedule Google Maps events per pharmacy
-- `f064731` 2026-12-11 — Fix(conciliador): apply cascade discounts for Angelini delivery notes
 <!-- auto:recent-commits:end -->

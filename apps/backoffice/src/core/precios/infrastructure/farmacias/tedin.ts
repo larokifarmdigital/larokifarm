@@ -12,7 +12,9 @@ import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
 
 const HOME = 'https://www.tedin.com/';
-const web = new ClienteWeb(['tedin.com', 'doofinder.com']);
+// Desde GitHub Actions (listas grandes) la portada llega sin el buscador: su web
+// va por el Worker puente (Doofinder va directo).
+const web = new ClienteWeb(['tedin.com', 'doofinder.com'], ['tedin.com']);
 const sesion = Math.random().toString(36).slice(2);
 let doofinder: { hashid: string; zona: string } | null = null;
 

@@ -1,6 +1,6 @@
 # Backoffice larokifarm — contexto para Claude Code
 
-Última actualización: 2026-12-16
+Última actualización: 2026-12-23
 
 Este archivo se carga automáticamente cuando el CWD está dentro de
 `apps/backoffice`. Léelo primero en cualquier sesión nueva antes de tocar
@@ -888,6 +888,21 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     cada salto por el Worker (POST /pedir, Bearer); cookies y redirecciones
     las sigue el backoffice. Sin las variables, directo. Desde un Worker
     PromoFarma también carga (sin CN en la ficha), Druni/Sephora siguen 406/403.
+    (23-12-2026) Van también por el puente Farmacia Market y Tedín (desde
+    GitHub Actions cortaba la conexión / servía la portada sin el script de
+    Doofinder; Doofinder sigue directo) y Farmaciasdirect. Las listas de más de
+    50 productos corren en GitHub Actions (`.github/workflows/precios-lista.yml`),
+    que necesita los secrets del repo `PRECIOS_PUENTE_URL` y
+    `PRECIOS_PUENTE_CLAVE`; sin ellos Senante y Farmavázquez dan 403.
+    **Farmaciasdirect**: desde el 22-12-2026 la API de Empathy ya no devuelve CN
+    ni enlace, solo `externalIdProducto` (id de Shopify) y `nombre`. El
+    adaptador busca en Empathy y pide a la Storefront API de Shopify (GET
+    `/api/<version>/graphql.json?query=…`, cabecera
+    `x-shopify-storefront-access-token` con el token público
+    `PUBLIC_STOREFRONT_API_TOKEN` que la web publica en su HTML) los nodos
+    `Product`: handle (`/products/<handle>`), variantes con sku = CN, barcode =
+    EAN, price y compareAtPrice. No abre la ficha; mira los 3 primeros
+    resultados y vale el que verifica.
     Webs pedidas el 25-11-2026 (PromoFarma, Atida, Druni, Sephora, DosFarma,
     laparafarmaciaencasa): en pausa, motivos en `docs/scout-fase0/README.md`.
   - **Reportar un problema** (25-11-2026, `components/ReportarIncidencia`): en
