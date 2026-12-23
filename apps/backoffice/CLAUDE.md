@@ -824,7 +824,11 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     `RUN_ID`) → `procesarEjecucion`: cola continua con 20 productos a la vez y
     UNA sola recarga (antes cada trabajador metía el mismo lote = productos
     repetidos), cancelación en ≤5 s, `recontar` al empezar y al terminar,
-    reutiliza consultas completas de las últimas 24 h, sin búsqueda por nombre
+    reutiliza consultas completas del mismo CN de las últimas 24 h
+    (`consultaReciente`, `REUTILIZAR_MS`) salvo las que tengan alguna oferta
+    BLOCKED/ERROR (`FALLOS`; si no, un fallo del puente se quedaba 24 h);
+    `cuantosRecientes` (aviso «N ya consultados») usa la misma regla, sin
+    búsqueda por nombre
     (`sinBusquedaPorNombre`: 1 de 267 verificados, duplicaba peticiones). Se
     reanuda solo con lo PENDIENTE. Log solo con contadores (repo público).
   - `ClienteWeb`: 1 petición NUEVA/s por web y hasta 4 abiertas (antes en

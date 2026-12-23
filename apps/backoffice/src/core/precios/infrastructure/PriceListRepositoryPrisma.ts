@@ -1,4 +1,4 @@
-import { Prisma, type PriceListRunStatus, type PriceProductType } from '@prisma/client';
+import { Prisma, type PriceListRunStatus, type PriceOfferStatus, type PriceProductType } from '@prisma/client';
 import { prisma } from '@/shared/lib/prisma';
 import type { Ejecucion, EstadoEjecucion, FilaLista, FilaResultado, FiltroResultado, ListaResumen } from '../domain/lista';
 import type { TipoProducto } from '../domain/models';
@@ -63,6 +63,9 @@ function resumen(l: Prisma.PriceListGetPayload<{ select: typeof SELECT_LISTA }>)
     ultima: l.runs[0] ? ejecucion(l.runs[0]) : null,
   };
 }
+
+/** Una consulta con alguna farmacia así no se reutiliza: se vuelve a buscar. */
+const FALLOS: PriceOfferStatus[] = ['BLOCKED', 'ERROR'];
 
 const VERIFICADA = { status: 'VERIFIED' as const, price: { not: null } };
 
@@ -239,7 +242,7 @@ export class PriceListRepositoryPrisma {
   async cuantosRecientes(cns: string[], msMax: number): Promise<number> {
     if (cns.length === 0) return 0;
     const r = await prisma.priceCheck.findMany({
-      where: { cn: { in: cns }, createdAt: { gte: new Date(Date.now() - msMax) } },
+      where: { cn: { in: cns }, createdAt: { gte: new Date(Date.now() - msMax) }, offers: { none: { status: { in: FALLOS } } } },
       select: { cn: true },
       distinct: ['cn'],
     });
@@ -312,7 +315,8 @@ export class PriceListRepositoryPrisma {
 
   /**
    * Consulta reciente y completa del mismo CN (para no repetirla): de las
-   * últimas `msMax` y con respuesta de todas las farmacias que tocaba.
+   * últimas `msMax`, con respuesta de todas las farmacias que tocaba y sin
+   * ninguna que bloqueara o diera error (esas se vuelven a buscar).
    */
   async consultaReciente(cn: string, msMax: number, farmaciasEsperadas: (tipo: TipoProducto) => number) {
     const cs = await prisma.priceCheck.findMany({
@@ -321,7 +325,9 @@ export class PriceListRepositoryPrisma {
       orderBy: { createdAt: 'desc' },
       take: 3,
     });
-    const c = cs.find((x) => x.offers.length >= farmaciasEsperadas(TIPO_DE_DB[x.productType]));
+    const c = cs.find(
+      (x) => x.offers.length >= farmaciasEsperadas(TIPO_DE_DB[x.productType]) && !x.offers.some((o) => FALLOS.includes(o.status)),
+    );
     return c ? { id: c.id, conPrecio: c.offers.some((o) => o.status === 'VERIFIED' && o.price != null) } : null;
   }
 }
