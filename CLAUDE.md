@@ -176,11 +176,11 @@ Mira `~/.zshrc` para ver si está exportada permanentemente.
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-12-30T08:44:10Z).
+Actualizado automáticamente al hacer commit (2026-12-30T09:15:13Z).
 
+- `38133c4` 2026-12-30 — Feat(precios): replace Senante and add six pharmacies to reach fifteen
+- `aafab21` 2026-12-30 — Feat(precios): show unconfirmed prices in list results, summary and filters
 - `e31ff90` 2026-12-30 — Feat(precios): find more products in lists and export price and link per pharmacy
 - `23106bc` 2026-12-23 — Fix(precios): retry checks with blocked or failed pharmacies in lists
 - `9aac989` 2026-12-23 — Fix(precios): route blocked pharmacies through the bridge in bulk lists
-- `f470427` 2026-12-17 — Feat(chamarro): redesigned reviews section, reviews page and navigation
-- `4ada2a9` 2026-12-16 — Feat(resenas): daily Google reviews sync for every pharmacy
 <!-- auto:recent-commits:end -->

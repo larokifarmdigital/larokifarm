@@ -27,6 +27,7 @@ Todo en `src/app/globals.css` como CSS vars (`@theme`):
   #5F6E85` (≥4,5:1 en todos los fondos; antes #8A98AE daba 2,6:1).
 - **Acento** `--color-accent #1265b5` (azul) para acciones principales.
 - **Tipo**: Gilroy (sans) + Geist Mono (`.font-mono-tabular`).
+  Ambas se sirven desde `src/assets/fonts` con `next/font/local`. No usar `next/font/google` en el backoffice: la descarga al compilar tumbó 2 de 3 despliegues en Vercel el 30-12-2026.
 - **Capas CSS**: los estilos de componente (`.field`, `.card`, `.label`,
   `.chip`…) van DENTRO de `@layer components`, para que las utilidades de
   Tailwind que se les pasan manden. Fuera de capa pisaban `pl-9`/`pr-11` (la

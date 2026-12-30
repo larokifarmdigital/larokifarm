@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import { Geist_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import './globals.css';
@@ -14,10 +13,11 @@ const gilroy = localFont({
   display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
+// En el repo y no con next/font/google: la descarga al compilar tumbaba los despliegues.
+const geistMono = localFont({
+  src: '../assets/fonts/GeistMono-Variable.woff2',
   variable: '--font-mono-family',
-  weight: ['400', '500'],
+  weight: '100 900',
   display: 'swap',
 });
 
