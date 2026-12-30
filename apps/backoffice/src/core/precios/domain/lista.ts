@@ -145,14 +145,19 @@ export interface FilaResultado {
   mejorPrecio: number | null;
   mejorFarmacia: string | null;
   mejorUrl: string | null;
+  /** Farmacias con precio verificado. */
   conPrecio: number;
+  /** Farmacias con precio de una ficha que no muestra nuestro código. */
+  sinConfirmar: number;
+  /** El más barato sin confirmar: orientativo, nunca es el "mejor precio". */
+  mejorSinConfirmar: { precio: number; farmacia: string } | null;
   consultadas: number;
   consultadoEn: string | null;
   /** Lo que respondió cada farmacia (solo para el Excel). */
   porFarmacia?: Record<string, { estado: import('./models').EstadoOferta; precio: number | null; url: string | null; nombreFicha: string | null }>;
 }
 
-export type FiltroResultado = 'con_precio' | 'sin_precio' | 'receta' | 'pendiente';
+export type FiltroResultado = 'con_precio' | 'sin_confirmar' | 'sin_precio' | 'receta' | 'pendiente';
 
 /** "Comparando" sin latido en este tiempo = el proceso se ha caído (se puede reanudar). */
 export const LATIDO_MAX_MS = 5 * 60 * 1000;

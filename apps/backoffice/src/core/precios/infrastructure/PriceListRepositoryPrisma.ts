@@ -76,6 +76,7 @@ function resumen(l: Prisma.PriceListGetPayload<{ select: typeof SELECT_LISTA }>)
 const FALLOS: PriceOfferStatus[] = ['BLOCKED', 'ERROR'];
 
 const VERIFICADA = { status: 'VERIFIED' as const, price: { not: null } };
+const SIN_CONFIRMAR = { status: 'NO_CODE' as const, price: { not: null } };
 
 function whereResultados(runId: string, texto?: string, filtro?: FiltroResultado): Prisma.PriceListRunItemWhereInput {
   const t = texto?.trim();
@@ -91,7 +92,8 @@ function whereResultados(runId: string, texto?: string, filtro?: FiltroResultado
         }
       : {}),
     ...(filtro === 'con_precio' ? { check: { offers: { some: VERIFICADA } } } : {}),
-    ...(filtro === 'sin_precio' ? { status: 'DONE', check: { productType: { not: 'RECETA' }, offers: { none: VERIFICADA } } } : {}),
+    ...(filtro === 'sin_precio' ? { status: 'DONE', check: { productType: { not: 'RECETA' }, offers: { none: { OR: [VERIFICADA, SIN_CONFIRMAR] } } } } : {}),
+    ...(filtro === 'sin_confirmar' ? { check: { offers: { none: VERIFICADA, some: SIN_CONFIRMAR } } } : {}),
     ...(filtro === 'receta' ? { check: { productType: 'RECETA' } } : {}),
     ...(filtro === 'pendiente' ? { status: { in: ['PENDING', 'ERROR'] } } : {}),
   };
@@ -115,7 +117,10 @@ const SELECT_RESULTADO = {
 } satisfies Prisma.PriceListRunItemSelect;
 
 function fila(r: Prisma.PriceListRunItemGetPayload<{ select: typeof SELECT_RESULTADO }>, conPorFarmacia: boolean): FilaResultado {
-  const verificadas = (r.check?.offers ?? []).filter((o) => o.status === 'VERIFIED' && o.price != null).sort((a, b) => Number(a.price) - Number(b.price));
+  const conEstado = (estado: PriceOfferStatus) =>
+    (r.check?.offers ?? []).filter((o) => o.status === estado && o.price != null).sort((a, b) => Number(a.price) - Number(b.price));
+  const verificadas = conEstado('VERIFIED');
+  const sinConfirmar = conEstado('NO_CODE');
   const mejor = verificadas[0];
   return {
     posicion: r.item.position,
@@ -130,6 +135,8 @@ function fila(r: Prisma.PriceListRunItemGetPayload<{ select: typeof SELECT_RESUL
     mejorFarmacia: mejor?.pharmacy ?? null,
     mejorUrl: mejor?.url ?? null,
     conPrecio: verificadas.length,
+    sinConfirmar: sinConfirmar.length,
+    mejorSinConfirmar: sinConfirmar[0] ? { precio: Number(sinConfirmar[0].price), farmacia: sinConfirmar[0].pharmacy } : null,
     consultadas: r.check?.offers.length ?? 0,
     consultadoEn: r.check?.createdAt.toISOString() ?? null,
     ...(conPorFarmacia

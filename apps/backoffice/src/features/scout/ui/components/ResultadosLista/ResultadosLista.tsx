@@ -27,6 +27,16 @@ function Precio({ f }: { f: FilaResultado }) {
       <span className="text-[var(--color-muted)]">—<span className="sr-only">Con receta: no se vende en webs</span></span>
     );
   }
+  if (f.mejorPrecio == null && f.mejorSinConfirmar) {
+    const { precio, farmacia } = f.mejorSinConfirmar;
+    return (
+      <span className="inline-flex flex-col items-end">
+        <span className="tabular-nums text-[var(--color-ink-2)]">{EUR.format(precio)}</span>
+        <span className="text-[12.5px] text-[var(--color-muted)]">{NOMBRE[farmacia] ?? farmacia}</span>
+        <span className="text-[12.5px] text-[var(--color-yellow-ink)]">Sin confirmar</span>
+      </span>
+    );
+  }
   if (f.mejorPrecio == null) return <span className="text-[var(--color-muted)]">Sin precio</span>;
   return (
     <span className="inline-flex flex-col items-end">
@@ -37,7 +47,18 @@ function Precio({ f }: { f: FilaResultado }) {
 }
 
 const farmacias = (f: FilaResultado) =>
-  f.estado !== 'hecho' ? '' : f.producto?.tipo === 'receta' ? 'No se vende online' : `${f.conPrecio} de ${f.consultadas}`;
+  f.estado !== 'hecho' ? '' : f.producto?.tipo === 'receta' ? 'No se vende online' : `${f.conPrecio + f.sinConfirmar} de ${f.consultadas}`;
+
+function Farmacias({ f }: { f: FilaResultado }) {
+  const total = farmacias(f);
+  if (!total) return null;
+  return (
+    <>
+      <span className="block">{total}</span>
+      {f.estado === 'hecho' && f.sinConfirmar > 0 && <span className="block text-[12.5px] text-[var(--color-yellow-ink)]">{f.sinConfirmar} sin confirmar</span>}
+    </>
+  );
+}
 
 function Estado({ f }: { f: FilaResultado }) {
   if (f.estado === 'pendiente') return <span className="text-[var(--color-muted)]">Pendiente</span>;
@@ -86,7 +107,7 @@ export function ResultadosLista({ filas, listaId, runId }: { filas: FilaResultad
                   </td>
                   <td className="px-3 py-3"><Estado f={f} /></td>
                   <td className="px-3 py-3 text-right whitespace-nowrap"><Precio f={f} /></td>
-                  <td className="px-3 py-3 whitespace-nowrap text-[var(--color-ink-2)] tabular-nums">{farmacias(f)}</td>
+                  <td className="px-3 py-3 whitespace-nowrap text-[var(--color-ink-2)] tabular-nums"><Farmacias f={f} /></td>
                   <td className="px-4 py-3 text-right">{href && <NavIcon name="CaretRight" size={14} className="inline-block text-[var(--color-muted)]" />}</td>
                 </tr>
               );
@@ -109,7 +130,7 @@ export function ResultadosLista({ filas, listaId, runId }: { filas: FilaResultad
               </span>
               <span className="shrink-0 text-right text-[14px]">
                 <Precio f={f} />
-                {farmacias(f) && <span className="block text-[12.5px] text-[var(--color-muted)]">{farmacias(f)}</span>}
+                <span className="block text-[12.5px] text-[var(--color-muted)]"><Farmacias f={f} /></span>
               </span>
             </>
           );

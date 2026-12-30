@@ -18,6 +18,7 @@ export const valido = (v: string | null | undefined, opciones: { value: string }
 export const OPCIONES_RESULTADO_LISTA = [
   { value: '', label: 'Todos los resultados' },
   { value: 'con_precio', label: 'Con precio verificado' },
+  { value: 'sin_confirmar', label: 'Solo precio sin confirmar' },
   { value: 'sin_precio', label: 'Sin precio' },
   { value: 'receta', label: 'Con receta' },
   { value: 'pendiente', label: 'Pendientes' },

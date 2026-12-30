@@ -29,9 +29,10 @@ export async function ListaView({ id, params, esAdmin }: { id: string; params: L
   const filtro = valido(params.resultado, OPCIONES_RESULTADO_LISTA) as FiltroResultado | undefined;
   const q = params.q?.trim().slice(0, 80) || undefined;
   const pagina = Math.max(1, Number.parseInt(params.page ?? '1', 10) || 1);
-  const [resultados, recientes, sinPrecio, receta] = await Promise.all([
+  const [resultados, recientes, sinConfirmar, sinPrecio, receta] = await Promise.all([
     ejecucion ? repo.resultados(ejecucion.id, { pagina, porPagina: POR_PAGINA, texto: q, filtro }) : null,
     ejecucion ? 0 : repo.cuantosRecientes(await repo.cnsDeLista(id), REUTILIZAR_MS),
+    ejecucion ? repo.resultados(ejecucion.id, { pagina: 1, porPagina: 1, filtro: 'sin_confirmar' }).then((r) => r.total) : 0,
     // Para el resumen: los de receta no se buscan online y no cuentan como "sin precio".
     ejecucion ? repo.resultados(ejecucion.id, { pagina: 1, porPagina: 1, filtro: 'sin_precio' }).then((r) => r.total) : 0,
     ejecucion ? repo.resultados(ejecucion.id, { pagina: 1, porPagina: 1, filtro: 'receta' }).then((r) => r.total) : 0,
@@ -74,7 +75,7 @@ export async function ListaView({ id, params, esAdmin }: { id: string; params: L
       </header>
 
       <div className="flex flex-col gap-4 sm:gap-5">
-        <TarjetaComparacion listaId={id} ejecucion={ejecucion} ejecuciones={ejecuciones} esLaUltima={esLaUltima} productos={lista.productos} recientes={recientes} sinPrecio={sinPrecio} receta={receta} />
+        <TarjetaComparacion listaId={id} ejecucion={ejecucion} ejecuciones={ejecuciones} esLaUltima={esLaUltima} productos={lista.productos} recientes={recientes} sinConfirmar={sinConfirmar} sinPrecio={sinPrecio} receta={receta} />
 
         {ejecucion && resultados && (
           <section className="card p-5 sm:p-6" aria-labelledby="resultados-titulo">

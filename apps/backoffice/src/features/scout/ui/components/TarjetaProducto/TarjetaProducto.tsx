@@ -33,6 +33,7 @@ export function TarjetaProducto({
   const Titulo = esTituloDePagina ? 'h1' : 'h2';
   const receta = producto.tipo === 'receta';
   const mejor = mejorVerificado(ofertas);
+  const sinConfirmar = ofertas.filter((o) => o.estado === 'sin_codigo' && o.precio != null).length;
   const conPrecio = ofertas.filter((o) => o.estado === 'verificado' && o.precio != null);
   const donde = conPrecio.filter((o) => mejor != null && Math.abs((o.precio as number) - mejor) < 0.005).map((o) => nombresFarmacia[o.farmacia] ?? o.farmacia);
 
@@ -85,7 +86,7 @@ export function TarjetaProducto({
       <p className="m-0 mt-3 text-[13px] text-[var(--color-muted)]">
         {!receta && terminado && (
           <>
-            {conPrecio.length} de {totalFarmacias} farmacias con precio verificado ·{' '}
+            {conPrecio.length} de {totalFarmacias} farmacias con precio verificado{sinConfirmar > 0 && ` · ${sinConfirmar} sin confirmar`} ·{' '}
           </>
         )}
         Consultado <time dateTime={creadaEn}>{cuando(creadaEn)}</time>

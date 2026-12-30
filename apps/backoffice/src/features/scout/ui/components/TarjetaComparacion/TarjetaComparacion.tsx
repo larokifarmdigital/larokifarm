@@ -65,6 +65,7 @@ export function TarjetaComparacion({
   esLaUltima,
   productos,
   recientes,
+  sinConfirmar,
   sinPrecio,
   receta,
 }: {
@@ -75,6 +76,8 @@ export function TarjetaComparacion({
   productos: number;
   /** Productos con consulta en las últimas 24 h (no se vuelven a buscar). */
   recientes: number;
+  /** Productos cuyo único precio está sin confirmar. */
+  sinConfirmar: number;
   /** Productos que se buscaron online y ninguna farmacia tiene con el mismo código. */
   sinPrecio: number;
   /** Con receta: no se buscan online (tienen su precio oficial). */
@@ -255,6 +258,11 @@ export function TarjetaComparacion({
               <a href={filtro('con_precio')} className="font-medium text-[var(--color-accent)] underline underline-offset-[3px] min-h-11 sm:min-h-6 inline-flex items-center">
                 {numero(ejecucion.conPrecio)} con precio verificado
               </a>
+              {sinConfirmar > 0 && (
+                <a href={filtro('sin_confirmar')} className="font-medium text-[var(--color-accent)] underline underline-offset-[3px] min-h-11 sm:min-h-6 inline-flex items-center">
+                  {numero(sinConfirmar)} con precio sin confirmar
+                </a>
+              )}
               {sinPrecio > 0 && (
                 <a href={filtro('sin_precio')} className="font-medium text-[var(--color-accent)] underline underline-offset-[3px] min-h-11 sm:min-h-6 inline-flex items-center">
                   {numero(sinPrecio)} sin precio en ninguna web

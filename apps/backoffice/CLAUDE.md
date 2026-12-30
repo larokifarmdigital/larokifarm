@@ -840,7 +840,14 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     sin ningún precio verificado, con la marca dominante de las fichas de la
     lista (`domain/nombres.ts`). Lo que encuentra sin nuestro CN/EAN queda
     `sin_codigo` (NO_CODE, «Sin confirmar» en la UI) y NUNCA cuenta como mejor
-    precio. En el proceso directo (Vercel) no se empiezan búsquedas por nombre
+    precio.
+  - Sin confirmar en resultados (30-12-2026): cuentan en la columna
+    «Farmacias» («2 de 10» + «2 sin confirmar», también en el Excel); sin
+    ningún verificado se enseña el más barato sin confirmar, marcado como tal
+    (`mejorSinConfirmar`, nunca «mejor precio»). `conPrecio` sigue siendo solo
+    verificados. Filtro `sin_confirmar` = sin verificado y con sin confirmar;
+    `sin_precio` los excluye.
+  - En el proceso directo (Vercel) no se empiezan búsquedas por nombre
     pasados 240 s (`MAX_MS_NOMBRES`); en GitHub Actions no hay límite.
   - `ClienteWeb`: 1 petición NUEVA/s por web y hasta 4 abiertas (antes en
     serie: una web lenta, Farmavázquez, frenaba todo). Piloto de 200: ~32
@@ -906,16 +913,18 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     Senante) y, si existen `PRECIOS_PUENTE_URL` + `PRECIOS_PUENTE_CLAVE`, pide
     cada salto por el Worker (POST /pedir, Bearer); cookies y redirecciones
     las sigue el backoffice. Sin las variables, directo. El Worker fija
-    `[placement] region = "aws:eu-south-2"` (España) porque Senante da 403 a
-    peticiones desde Fráncfort/EE. UU.; es una HIPÓTESIS pendiente de
-    comprobar en producción. Desde un Worker
+    `[placement] region = "aws:eu-south-2"` (España) por los 403 de Senante,
+    pero NO lo resolvió (producción, 30-12-2026: 35/35 bloqueadas desde
+    Vercel; desde una conexión normal el mismo puente sí responde; causa
+    desconocida). Desde un Worker
     PromoFarma también carga (sin CN en la ficha), Druni/Sephora siguen 406/403.
     (23-12-2026) Van también por el puente Farmacia Market y Tedín (desde
     GitHub Actions cortaba la conexión / servía la portada sin el script de
     Doofinder; Doofinder sigue directo) y Farmaciasdirect. Las listas de más de
     50 productos corren en GitHub Actions (`.github/workflows/precios-lista.yml`),
     que necesita los secrets del repo `PRECIOS_PUENTE_URL` y
-    `PRECIOS_PUENTE_CLAVE`; sin ellos Senante y Farmavázquez dan 403.
+    `PRECIOS_PUENTE_CLAVE`; sin ellos Senante y Farmavázquez dan 403
+    (Senante, bloqueada desde Vercel aun con el puente; ver arriba).
     **Farmaciasdirect**: desde el 22-12-2026 la API de Empathy ya no devuelve CN
     ni enlace, solo `externalIdProducto` (id de Shopify) y `nombre`. El
     adaptador busca en Empathy y pide a la Storefront API de Shopify (GET
