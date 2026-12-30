@@ -21,3 +21,4 @@ export function getPriceListRepository(): PriceListRepositoryPrisma {
 export { ListaActivaError, type PriceListRepositoryPrisma } from './PriceListRepositoryPrisma';
 export { lanzarEjecucion } from './lanzador';
 export { procesarComparacion } from './proceso';
+export { excelComparacion } from './excelComparacion';

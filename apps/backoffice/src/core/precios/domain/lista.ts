@@ -148,8 +148,8 @@ export interface FilaResultado {
   conPrecio: number;
   consultadas: number;
   consultadoEn: string | null;
-  /** Precio verificado por farmacia (solo para el Excel). */
-  porFarmacia?: Record<string, number | null>;
+  /** Lo que respondió cada farmacia (solo para el Excel). */
+  porFarmacia?: Record<string, { estado: import('./models').EstadoOferta; precio: number | null; url: string | null; nombreFicha: string | null }>;
 }
 
 export type FiltroResultado = 'con_precio' | 'sin_precio' | 'receta' | 'pendiente';

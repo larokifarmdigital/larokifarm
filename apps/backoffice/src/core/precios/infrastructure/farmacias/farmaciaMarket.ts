@@ -11,12 +11,14 @@ import { cnDeCodigo, eanDeCn, parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const BASE = 'https://www.farmaciamarket.es';
 // Desde GitHub Actions (listas grandes) corta la conexión: va por el Worker puente.
 const web = new ClienteWeb(['farmaciamarket.es'], ['farmaciamarket.es']);
 
 interface HitPresta {
+  name?: string;
   reference?: string | null;
   url?: string;
 }
@@ -81,4 +83,6 @@ export const farmaciaMarket: AdaptadorFarmacia = {
   nombre: 'Farmacia Market',
   soloParafarmacia: true,
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorNombre: porNombre(async (q) =>
+    (await buscador(q)).filter((h) => h.url).map((h) => ({ titulo: h.name, leer: () => leerFicha(h.url!) }))),
 };

@@ -10,6 +10,7 @@ import { cnDeCodigo, parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const HOME = 'https://okfarma.es/';
 const web = new ClienteWeb(['okfarma.es', 'doofinder.com']);
@@ -72,8 +73,8 @@ async function leerFicha(url: string): Promise<DatosFicha | null> {
   };
 }
 
-async function buscar(p: Producto): Promise<ResultadoFarmacia> {
-  const vias = [p.cn, ...(p.ean ? [p.ean] : []), ...(conBusquedaPorNombre() ? [nombreParaBuscar(p.nombre)] : [])];
+async function buscar(p: Producto, soloEan = false): Promise<ResultadoFarmacia> {
+  const vias = soloEan ? [p.ean ?? ''].filter(Boolean) : [p.cn, ...(p.ean ? [p.ean] : []), ...(conBusquedaPorNombre() ? [nombreParaBuscar(p.nombre)] : [])];
   const abiertas = new Set<string>();
   let primera: ResultadoFarmacia | null = null;
   for (const q of vias) {
@@ -99,6 +100,8 @@ export const okfarma: AdaptadorFarmacia = {
   clave: 'okfarma',
   nombre: 'OKFarma',
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorEan: (p) => conErrores(() => buscar(p, true)),
+  buscarPorNombre: porNombre(async (q) => (await buscarDoofinder(q)).map((h) => ({ titulo: h.title, leer: () => leerFicha(h.link!.trim()) }))),
 };
 
 /**

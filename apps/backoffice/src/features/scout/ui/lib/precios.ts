@@ -5,7 +5,7 @@ export const EUR = new Intl.NumberFormat('es-ES', { style: 'currency', currency:
 
 export const ESTADO_LABEL: Record<EstadoOferta, string> = {
   verificado: 'Verificado',
-  sin_codigo: 'Sin código en la ficha',
+  sin_codigo: 'Sin confirmar',
   no_encontrado: 'No encontrado',
   bloquea: 'La web bloquea el acceso',
   error: 'Error',

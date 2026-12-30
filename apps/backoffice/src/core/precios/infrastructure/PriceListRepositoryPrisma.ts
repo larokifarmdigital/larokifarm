@@ -1,7 +1,7 @@
 import { Prisma, type PriceListRunStatus, type PriceOfferStatus, type PriceProductType } from '@prisma/client';
 import { prisma } from '@/shared/lib/prisma';
 import type { Ejecucion, EstadoEjecucion, FilaLista, FilaResultado, FiltroResultado, ListaResumen } from '../domain/lista';
-import type { TipoProducto } from '../domain/models';
+import type { EstadoOferta, Producto, TipoProducto } from '../domain/models';
 
 const ESTADO_DE_DB: Record<PriceListRunStatus, EstadoEjecucion> = {
   QUEUED: 'en_cola',
@@ -11,6 +11,14 @@ const ESTADO_DE_DB: Record<PriceListRunStatus, EstadoEjecucion> = {
   CANCELLED: 'cancelada',
 };
 const TIPO_DE_DB: Record<PriceProductType, TipoProducto> = { RECETA: 'receta', SIN_RECETA: 'sin_receta', PARAFARMACIA: 'parafarmacia' };
+
+const ESTADO_OFERTA: Record<PriceOfferStatus, EstadoOferta> = {
+  VERIFIED: 'verificado',
+  NO_CODE: 'sin_codigo',
+  NOT_FOUND: 'no_encontrado',
+  BLOCKED: 'bloquea',
+  ERROR: 'error',
+};
 
 const SELECT_RUN = {
   id: true,
@@ -101,7 +109,7 @@ const SELECT_RESULTADO = {
       ean: true,
       officialPrice: true,
       createdAt: true,
-      offers: { select: { pharmacy: true, status: true, price: true, url: true } },
+      offers: { select: { pharmacy: true, status: true, price: true, url: true, productName: true } },
     },
   },
 } satisfies Prisma.PriceListRunItemSelect;
@@ -125,7 +133,14 @@ function fila(r: Prisma.PriceListRunItemGetPayload<{ select: typeof SELECT_RESUL
     consultadas: r.check?.offers.length ?? 0,
     consultadoEn: r.check?.createdAt.toISOString() ?? null,
     ...(conPorFarmacia
-      ? { porFarmacia: Object.fromEntries((r.check?.offers ?? []).map((o) => [o.pharmacy, o.status === 'VERIFIED' && o.price != null ? Number(o.price) : null])) }
+      ? {
+          porFarmacia: Object.fromEntries(
+            (r.check?.offers ?? []).map((o) => [
+              o.pharmacy,
+              { estado: ESTADO_OFERTA[o.status], precio: o.price != null ? Number(o.price) : null, url: o.url, nombreFicha: o.productName },
+            ]),
+          ),
+        }
       : {}),
   };
 }
@@ -236,6 +251,32 @@ export class PriceListRepositoryPrisma {
   async todosResultados(runId: string): Promise<FilaResultado[]> {
     const filas = await prisma.priceListRunItem.findMany({ where: { runId }, select: SELECT_RESULTADO, orderBy: { item: { position: 'asc' } } });
     return filas.map((f) => fila(f, true));
+  }
+
+  /** Productos de parafarmacia ya consultados sin ningún precio verificado, y qué farmacias no los encontraron. */
+  async sinPrecioVerificado(runId: string): Promise<{ checkId: string; producto: Producto; noEncontrado: string[] }[]> {
+    const filas = await prisma.priceListRunItem.findMany({
+      where: { runId, status: 'DONE', check: { productType: 'PARAFARMACIA', offers: { none: VERIFICADA } } },
+      select: { check: { select: { id: true, cn: true, ean: true, productName: true, offers: { where: { status: 'NOT_FOUND' }, select: { pharmacy: true } } } } },
+      orderBy: { item: { position: 'asc' } },
+    });
+    return filas.flatMap(({ check: c }) =>
+      c && c.offers.length && c.productName !== `CN ${c.cn}`
+        ? [{ checkId: c.id, producto: { cn: c.cn, ean: c.ean, nombre: c.productName, tipo: 'parafarmacia' as const }, noEncontrado: c.offers.map((o) => o.pharmacy) }]
+        : [],
+    );
+  }
+
+  /** Nombre en las fichas verificadas de una ejecución, uno por producto. */
+  async nombresVerificados(runId: string): Promise<string[]> {
+    const filas = await prisma.priceListRunItem.findMany({
+      where: { runId, check: { offers: { some: VERIFICADA } } },
+      select: { check: { select: { offers: { where: { ...VERIFICADA, productName: { not: null } }, select: { productName: true } } } } },
+    });
+    return filas.flatMap((f) => {
+      const nombres = (f.check?.offers ?? []).map((o) => o.productName ?? '');
+      return nombres.length ? [nombres.join(' ')] : [];
+    });
   }
 
   /** Cuántos de estos CN ya tienen consulta en las últimas `msMax` (no se volverán a buscar). */

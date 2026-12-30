@@ -121,6 +121,8 @@ const NO_ARRANCA = 'No hemos podido poner en marcha la comparación. Vuelve a in
 
 /** Hasta aquí se compara en el propio backoffice (cabe en los 5 min de Vercel: ~32 productos/min). */
 const LIMITE_DIRECTO = 50;
+/** Pasado este tiempo no se empiezan búsquedas por nombre: Vercel corta a los 5 min. */
+const MAX_MS_NOMBRES = 240_000;
 
 /**
  * Pone a trabajar una comparación ya creada:
@@ -132,7 +134,7 @@ async function ponerEnMarcha(runId: string, total: number): Promise<ResultadoLan
   const enLocal = process.env.NODE_ENV !== 'production' && !process.env.GITHUB_DISPATCH_TOKEN;
   if (total <= LIMITE_DIRECTO || enLocal) {
     after(() =>
-      procesarComparacion(runId).catch((e) => console.error('[precios] comparación directa', (e as Error).name)),
+      procesarComparacion(runId, undefined, { maxMsNombres: MAX_MS_NOMBRES }).catch((e) => console.error('[precios] comparación directa', (e as Error).name)),
     );
     return { ok: true };
   }

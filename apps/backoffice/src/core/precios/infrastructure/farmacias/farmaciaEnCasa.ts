@@ -10,6 +10,7 @@ import { parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const BASE = 'https://www.farmaciaencasaonline.es';
 const web = new ClienteWeb(['farmaciaencasaonline.es']);
@@ -70,4 +71,5 @@ export const farmaciaEnCasa: AdaptadorFarmacia = {
   nombre: 'Farmacia en Casa Online',
   soloParafarmacia: true,
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorNombre: porNombre(async (q) => (await listado(q)).map((h) => ({ titulo: h.titulo, leer: () => leerFicha(h.url) }))),
 };

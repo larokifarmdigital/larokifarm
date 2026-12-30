@@ -1,10 +1,17 @@
 import type { Candidato, Consulta, ConsultaResumen, FarmaciaOnline, Oferta, Producto, TipoProducto } from './models';
 
 /** Resultado de un adaptador, sin la farmacia ni la hora (los pone quien lo llama). */
-export type ResultadoFarmacia = Omit<Oferta, 'farmacia' | 'consultadoEn'>;
+export type ResultadoFarmacia = Omit<Oferta, 'farmacia' | 'consultadoEn'> & {
+  /** EAN que muestra la ficha verificada (no se guarda): sirve para buscar en las demás. */
+  ean?: string | null;
+};
 
 export interface AdaptadorFarmacia extends FarmaciaOnline {
   buscar(producto: Producto): Promise<ResultadoFarmacia>;
+  /** Solo por `producto.ean` (las webs que lo indexan). */
+  buscarPorEan?(producto: Producto): Promise<ResultadoFarmacia>;
+  /** Ficha con el nombre más parecido: 'sin_codigo' salvo que muestre nuestro código. */
+  buscarPorNombre?(producto: Producto, marca: string | null): Promise<ResultadoFarmacia>;
 }
 
 /** CIMA (AEMPS): solo medicamentos. La parafarmacia no está. */

@@ -6,5 +6,10 @@ main = "src/index.ts"
 compatibility_date = "2026-01-15"
 workers_dev = true
 
+# Siempre desde España: Farmacia Senante da 403 si la petición sale de otro país
+# (Vercel está en Fráncfort y GitHub Actions en EE. UU.).
+[placement]
+region = "aws:eu-south-2"
+
 [observability]
 enabled = true

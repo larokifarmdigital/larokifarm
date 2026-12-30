@@ -5,14 +5,18 @@
 // (los registros de GitHub Actions de un repo público son públicos).
 import { eanDeCn } from '../domain/codigos';
 import type { Oferta, Producto } from '../domain/models';
+import { marcaDominante } from '../domain/nombres';
 import type { AdaptadorFarmacia, CatalogoMedicamentos, PrecioOficialPort, PriceCheckRepository } from '../domain/ports';
 import type { PriceListRepositoryPrisma } from '../infrastructure/PriceListRepositoryPrisma';
 import type { TipoProducto } from '../domain/models';
+import { descartarAjenas, rescatarPorEan, type RespuestaFarmacia } from './afinarOfertas';
 
 export const REUTILIZAR_MS = 24 * 60 * 60 * 1000;
 /** Productos en curso a la vez (cada web sigue a 1 petición/s con su propia cola). */
 const A_LA_VEZ = 20;
 const COMPROBAR_CANCELACION_MS = 5_000;
+/** Productos sin precio que se buscan por nombre a la vez. */
+const POR_NOMBRE_A_LA_VEZ = 8;
 
 export interface DepsProceso {
   listas: PriceListRepositoryPrisma;
@@ -22,6 +26,8 @@ export interface DepsProceso {
   farmaciasPara: (tipo: TipoProducto) => readonly AdaptadorFarmacia[];
   registrarUso: (userId: string, farmacias: number) => Promise<void>;
   log: (msg: string) => void;
+  /** Hora límite para empezar búsquedas por nombre (Vercel corta a los 5 min). Sin ella, sin límite. */
+  limiteNombres?: number;
 }
 
 /** Con CN: CIMA si es medicamento; si no, parafarmacia con el nombre del Excel. */
@@ -29,6 +35,43 @@ async function identificar(cn: string, nombreExcel: string | null, eanExcel: str
   const med = await deps.medicamentos.porCn(cn);
   if (med) return { cn, ean: eanDeCn(cn), nombre: med.nombre, tipo: med.tipo };
   return { cn, ean: eanExcel, nombre: nombreExcel || `CN ${cn}`, tipo: 'parafarmacia' };
+}
+
+function ofertaDe({ farmacia, r }: RespuestaFarmacia): Oferta {
+  const { estado, precio, precioAntes, url, nombreFicha, nota } = r;
+  return { estado, precio, precioAntes, url, nombreFicha, nota, farmacia: farmacia.clave, consultadoEn: new Date().toISOString() };
+}
+
+/**
+ * Productos de parafarmacia sin ningún precio verificado: se busca la ficha de
+ * nombre más parecido donde no lo encontraron. Va al final porque la marca sale
+ * de las fichas verificadas de la propia lista. Queda "sin confirmar": no
+ * cuenta como mejor precio.
+ */
+async function buscarPorNombre(runId: string, deps: DepsProceso): Promise<number> {
+  const faltan = await deps.listas.sinPrecioVerificado(runId);
+  if (!faltan.length) return 0;
+  const marca = marcaDominante(await deps.listas.nombresVerificados(runId));
+  let propuestos = 0;
+  async function trabajador() {
+    for (let it = faltan.shift(); it; it = faltan.shift()) {
+      if (deps.limiteNombres && Date.now() > deps.limiteNombres) return;
+      if ((await deps.listas.estado(runId)) !== 'comparando') return;
+      const { checkId, producto, noEncontrado } = it;
+      const farmacias = deps.farmaciasPara(producto.tipo).filter((f) => noEncontrado.includes(f.clave));
+      await Promise.all(
+        farmacias.map(async (farmacia) => {
+          const r = await farmacia.buscarPorNombre?.(producto, marca);
+          if (!r || r.precio == null) return;
+          await deps.consultas.guardarOferta(checkId, ofertaDe({ farmacia, r }));
+          propuestos++;
+        }),
+      );
+      await deps.listas.latido(runId);
+    }
+  }
+  await Promise.all(Array.from({ length: POR_NOMBRE_A_LA_VEZ }, trabajador));
+  return propuestos;
 }
 
 async function procesarUno(
@@ -43,14 +86,10 @@ async function procesarUno(
   const precioOficial = producto.tipo === 'receta' ? await deps.precioOficial.deCn(producto.cn) : null;
   const checkId = await deps.consultas.crear({ userId, consulta: `Lista: ${producto.cn}`, producto, precioOficial, desdeLista: true });
   const farmacias = deps.farmaciasPara(producto.tipo);
-  const ofertas = await Promise.all(
-    farmacias.map(async (f) => {
-      const r = await f.buscar(producto);
-      const o: Oferta = { ...r, farmacia: f.clave, consultadoEn: new Date().toISOString() };
-      await deps.consultas.guardarOferta(checkId, o);
-      return o;
-    }),
-  );
+  const primeras: RespuestaFarmacia[] = await Promise.all(farmacias.map(async (farmacia) => ({ farmacia, r: await farmacia.buscar(producto) })));
+  const propias = descartarAjenas(producto, primeras);
+  const ofertas = (await rescatarPorEan(producto, propias)).map((x) => ofertaDe(x));
+  await Promise.all(ofertas.map((o) => deps.consultas.guardarOferta(checkId, o)));
   await deps.registrarUso(userId, farmacias.length);
   await deps.listas.marcarHecho(ri.id, runId, checkId, false, ofertas.some((o) => o.estado === 'verificado' && o.precio != null));
 }
@@ -111,6 +150,8 @@ export async function procesarEjecucion(runId: string, deps: DepsProceso): Promi
     await Promise.all(Array.from({ length: A_LA_VEZ }, trabajador));
     await deps.listas.recontar(runId);
     if (cancelada) return deps.log(`Cancelada tras ${hechos} productos`);
+    deps.log(`Por nombre: ${await buscarPorNombre(runId, deps)} precios sin confirmar`);
+    await deps.listas.recontar(runId);
     await deps.listas.terminar(runId);
     deps.log(`Terminada: ${hechos} productos, ${errores} con error`);
   } catch (e) {

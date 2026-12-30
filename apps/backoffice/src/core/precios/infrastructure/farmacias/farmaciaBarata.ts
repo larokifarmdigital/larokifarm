@@ -8,16 +8,21 @@ import { parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const BASE = 'https://www.farmaciabarata.es';
 const web = new ClienteWeb(['farmaciabarata.es']);
 
-async function buscarAjax(q: string): Promise<string[]> {
+async function buscarAjax(q: string): Promise<{ url: string; titulo: string }[]> {
   const j = await web.json<{ content?: string }>(`${BASE}/module/is_searchbar/ajaxSearch?ajax=1&s=${encodeURIComponent(q)}`, {
     headers: { 'x-requested-with': 'XMLHttpRequest' },
   });
   const $ = cheerio.load(j.content ?? '');
-  return [...new Set($('a.product-miniature__name-link').map((_, e) => $(e).attr('href')).get())].filter(Boolean);
+  const hits = $('a.product-miniature__name-link')
+    .map((_, e) => ({ url: $(e).attr('href') ?? '', titulo: $(e).text().trim() }))
+    .get()
+    .filter((h) => h.url);
+  return [...new Map(hits.map((h) => [h.url, h])).values()];
 }
 
 async function leerFicha(url: string): Promise<DatosFicha | null> {
@@ -36,12 +41,12 @@ async function leerFicha(url: string): Promise<DatosFicha | null> {
   };
 }
 
-async function buscar(p: Producto): Promise<ResultadoFarmacia> {
-  const vias: string[] = [p.cn, ...(p.ean ? [p.ean] : []), ...(p.tipo === 'parafarmacia' && conBusquedaPorNombre() ? [nombreParaBuscar(p.nombre)] : [])];
+async function buscar(p: Producto, soloEan = false): Promise<ResultadoFarmacia> {
+  const vias: string[] = soloEan ? [p.ean ?? ''].filter(Boolean) : [p.cn, ...(p.ean ? [p.ean] : []), ...(p.tipo === 'parafarmacia' && conBusquedaPorNombre() ? [nombreParaBuscar(p.nombre)] : [])];
   let sinCodigo: ResultadoFarmacia | null = null;
   for (const [i, q] of vias.entries()) {
     const urls = await buscarAjax(q);
-    for (const url of urls.slice(0, 3)) {
+    for (const { url } of urls.slice(0, 3)) {
       const f = await leerFicha(url);
       if (!f) continue;
       const c = comprobarFicha(p, f);
@@ -58,4 +63,6 @@ export const farmaciaBarata: AdaptadorFarmacia = {
   clave: 'farmaciabarata',
   nombre: 'Farmacia Barata',
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorEan: (p) => conErrores(() => buscar(p, true)),
+  buscarPorNombre: porNombre(async (q) => (await buscarAjax(q)).map((h) => ({ titulo: h.titulo, leer: () => leerFicha(h.url) }))),
 };

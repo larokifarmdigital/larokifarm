@@ -10,12 +10,14 @@ import { cnDeCodigo, eanDeCn, parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const BASE = 'https://farmaciasenante.com';
 // Tras Cloudflare: desde Vercel da 403, así que va por el Worker puente.
 const web = new ClienteWeb(['farmaciasenante.com'], ['farmaciasenante.com']);
 
 interface HitPresta {
+  name?: string;
   reference?: string | null;
   url?: string;
 }
@@ -77,4 +79,6 @@ export const farmaciaSenante: AdaptadorFarmacia = {
   clave: 'farmaciasenante',
   nombre: 'Farmacia Senante',
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorNombre: porNombre(async (q) =>
+    (await buscador(q)).filter((h) => h.url).map((h) => ({ titulo: h.name, leer: () => leerFicha(h.url!) }))),
 };

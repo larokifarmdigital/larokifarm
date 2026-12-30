@@ -10,6 +10,7 @@ import { parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { precioUnidad, productoJsonLd, texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const HOME = 'https://www.tedin.com/';
 // Desde GitHub Actions (listas grandes) la portada llega sin el buscador: su web
@@ -19,6 +20,7 @@ const sesion = Math.random().toString(36).slice(2);
 let doofinder: { hashid: string; zona: string } | null = null;
 
 interface HitDoofinder {
+  title?: string;
   reference?: string;
   mpn?: string;
   link?: string;
@@ -89,4 +91,5 @@ export const tedin: AdaptadorFarmacia = {
   nombre: 'Tedín',
   soloParafarmacia: true,
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorNombre: porNombre(async (q) => (await buscarDoofinder(q)).map((h) => ({ titulo: h.title, leer: () => leerFicha(h.link!.trim()) }))),
 };

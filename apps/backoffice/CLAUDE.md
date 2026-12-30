@@ -1,6 +1,6 @@
 # Backoffice larokifarm — contexto para Claude Code
 
-Última actualización: 2026-12-23
+Última actualización: 2026-12-30
 
 Este archivo se carga automáticamente cuando el CWD está dentro de
 `apps/backoffice`. Léelo primero en cualquier sesión nueva antes de tocar
@@ -827,10 +827,21 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     reutiliza consultas completas del mismo CN de las últimas 24 h
     (`consultaReciente`, `REUTILIZAR_MS`) salvo las que tengan alguna oferta
     BLOCKED/ERROR (`FALLOS`; si no, un fallo del puente se quedaba 24 h);
-    `cuantosRecientes` (aviso «N ya consultados») usa la misma regla, sin
-    búsqueda por nombre
-    (`sinBusquedaPorNombre`: 1 de 267 verificados, duplicaba peticiones). Se
+    `cuantosRecientes` (aviso «N ya consultados») usa la misma regla. Se
     reanuda solo con lo PENDIENTE. Log solo con contadores (repo público).
+  - Orden de búsqueda en listas (`application/afinarOfertas.ts` +
+    `procesarEjecucion`): 1) por CN en todas, con la búsqueda por nombre de
+    cada adaptador apagada (`sinBusquedaPorNombre`: 1 de 267 verificados,
+    duplicaba peticiones); 2) `descartarAjenas`: fichas con nuestro número
+    pero de otro producto (Farmacia Barata 226017 = extracto de perejil);
+    3) `rescatarPorEan` con el EAN de las fichas verificadas (máx. 2;
+    `buscarPorEan` solo en Farma2go, Farmacia Barata, OKFarma y
+    Farmaciasdirect); 4) al final, `buscarPorNombre` solo para parafarmacia
+    sin ningún precio verificado, con la marca dominante de las fichas de la
+    lista (`domain/nombres.ts`). Lo que encuentra sin nuestro CN/EAN queda
+    `sin_codigo` (NO_CODE, «Sin confirmar» en la UI) y NUNCA cuenta como mejor
+    precio. En el proceso directo (Vercel) no se empiezan búsquedas por nombre
+    pasados 240 s (`MAX_MS_NOMBRES`); en GitHub Actions no hay límite.
   - `ClienteWeb`: 1 petición NUEVA/s por web y hasta 4 abiertas (antes en
     serie: una web lenta, Farmavázquez, frenaba todo). Piloto de 200: ~32
     productos/min, 0 bloqueos → 2.500 ≈ 1 h 15 min.
@@ -849,7 +860,11 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     `COMPARADOR_FARMACIA_USO`, `concurrency` = una lista detrás de otra).
   - "Interrumpida" = FAILED o RUNNING sin latido > 5 min (`ejecucionParada`)
     → "Reanudar". Excel: `GET /api/precios/comparaciones/[runId]/excel`
-    (se genera al momento, no caduca).
+    (se genera al momento, no caduca; `infrastructure/excelComparacion.ts`,
+    exceljs): por farmacia, columna de precio y de enlace; verde = mejor
+    precio, amarillo = sin confirmar (con nota). La cabecera va en UNA fila y
+    con «CN» y «Producto»: el cliente vuelve a subir ese archivo como lista,
+    no romperlo.
   - Tablas `price_checks` + `price_offers` (migración
     `20261124120000_price_checks`, ya ejecutada en Neon). Uso en
     `usage_entries` módulo SCOUT, coste 0, apuntado a la farmacia
@@ -890,7 +905,10 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     recibe `porPuente` (dominios que bloquean a Vercel: Farmavázquez y
     Senante) y, si existen `PRECIOS_PUENTE_URL` + `PRECIOS_PUENTE_CLAVE`, pide
     cada salto por el Worker (POST /pedir, Bearer); cookies y redirecciones
-    las sigue el backoffice. Sin las variables, directo. Desde un Worker
+    las sigue el backoffice. Sin las variables, directo. El Worker fija
+    `[placement] region = "aws:eu-south-2"` (España) porque Senante da 403 a
+    peticiones desde Fráncfort/EE. UU.; es una HIPÓTESIS pendiente de
+    comprobar en producción. Desde un Worker
     PromoFarma también carga (sin CN en la ficha), Druni/Sephora siguen 406/403.
     (23-12-2026) Van también por el puente Farmacia Market y Tedín (desde
     GitHub Actions cortaba la conexión / servía la portada sin el script de

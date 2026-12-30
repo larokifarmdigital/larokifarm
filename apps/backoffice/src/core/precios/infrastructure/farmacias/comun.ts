@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { cnDeCodigo, cnDeEanNacional, soloDigitos } from '../../domain/codigos';
+import { cnDeCodigo, cnDeEanNacional, eanValido, soloDigitos } from '../../domain/codigos';
 import type { Producto } from '../../domain/models';
 import type { ResultadoFarmacia } from '../../domain/ports';
 import { WebBloqueaError } from '../web/clienteWeb';
@@ -52,6 +52,7 @@ export function resultadoDeFicha(p: Producto, f: DatosFicha, nota?: string): Res
     // El enlace acaba en un href de la UI: solo https (nunca javascript: ni similares).
     url: /^https:\/\/[^\s"'<>]+$/.test(f.url) ? f.url : null,
     nombreFicha: f.nombre,
+    ean: c === 'verificado' && eanValido(soloDigitos(f.ean)) ? soloDigitos(f.ean) : null,
     nota: nota ?? null,
   };
 }

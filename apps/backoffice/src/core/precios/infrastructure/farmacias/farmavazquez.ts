@@ -10,6 +10,7 @@ import { cnDeCodigo, parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { texto } from '../web/ficha';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const HOME = 'https://www.farmavazquez.com/';
 // Tras Cloudflare: desde Vercel da 403, así que su web va por el Worker puente
@@ -93,6 +94,8 @@ export const farmavazquez: AdaptadorFarmacia = {
   clave: 'farmavazquez',
   nombre: 'Farmavázquez',
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorNombre: porNombre(async (q) =>
+    (await buscarDoofinder(q)).filter((h) => h.link).map((h) => ({ titulo: h.title, leer: () => leerFicha(h.link!.trim()) }))),
 };
 
 /** Catálogo por nombre/CN para parafarmacia (CIMA no la tiene). */

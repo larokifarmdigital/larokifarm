@@ -9,6 +9,7 @@ import type { AdaptadorFarmacia, ResultadoFarmacia } from '../../domain/ports';
 import { parsePrecio } from '../../domain/codigos';
 import { ClienteWeb } from '../web/clienteWeb';
 import { NO_ENCONTRADO, comprobarFicha, conErrores, conBusquedaPorNombre, nombreParaBuscar, resultadoDeFicha, type DatosFicha } from './comun';
+import { porNombre } from './porNombre';
 
 const BASE = 'https://www.farmaciasdirect.es';
 // La portada bloquea a GitHub Actions (listas grandes) y a veces a otros
@@ -91,13 +92,13 @@ async function fichasShopify(ids: string[]): Promise<DatosFicha[]> {
   );
 }
 
-async function buscar(p: Producto): Promise<ResultadoFarmacia> {
+async function buscar(p: Producto, soloEan = false): Promise<ResultadoFarmacia> {
   // El buscador es difuso: se miran los 3 primeros y vale el que verifica.
-  for (const q of p.ean ? [p.ean, p.cn] : [p.cn]) {
+  for (const q of soloEan ? [p.ean ?? ''].filter(Boolean) : p.ean ? [p.ean, p.cn] : [p.cn]) {
     const f = (await fichasShopify((await buscarEmpathy(q)).slice(0, 3))).find((x) => comprobarFicha(p, x) === 'verificado');
     if (f) return resultadoDeFicha(p, f);
   }
-  if (!conBusquedaPorNombre()) return NO_ENCONTRADO;
+  if (soloEan || !conBusquedaPorNombre()) return NO_ENCONTRADO;
   const fichas = await fichasShopify((await buscarEmpathy(nombreParaBuscar(p.nombre))).slice(0, 3));
   const verificada = fichas.find((f) => comprobarFicha(p, f) === 'verificado');
   if (verificada) return resultadoDeFicha(p, verificada, 'encontrado por nombre');
@@ -113,4 +114,6 @@ export const farmaciasDirect: AdaptadorFarmacia = {
   clave: 'farmaciasdirect',
   nombre: 'Farmaciasdirect',
   buscar: (p) => conErrores(() => buscar(p)),
+  buscarPorEan: (p) => conErrores(() => buscar(p, true)),
+  buscarPorNombre: porNombre(async (q) => (await fichasShopify(await buscarEmpathy(q))).map((f) => ({ titulo: f.nombre, leer: async () => f }))),
 };
