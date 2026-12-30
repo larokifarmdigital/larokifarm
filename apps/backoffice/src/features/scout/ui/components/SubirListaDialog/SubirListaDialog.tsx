@@ -8,7 +8,7 @@ import { Label } from '@/shared/components/atoms/Label';
 import { NavIcon } from '@/shared/components/atoms/NavIcon';
 import { Modal, ModalAcciones } from '@/shared/components/molecules/Modal';
 import { cn } from '@/shared/lib/cn';
-import { textoDuracion } from '@/core/precios/domain';
+import { TOTAL_FARMACIAS, textoDuracion } from '@/core/precios/domain';
 import { guardarListaAction, previsualizarListaAction, type VistaPrevia } from '../../../actions/listasActions';
 import { numero } from '../../lib/listas';
 
@@ -116,7 +116,7 @@ export function SubirListaDialog({ open, onOpenChange }: { open: boolean; onOpen
         if (!o) reiniciar();
       }}
       title="Subir lista"
-      description="Un Excel o CSV con los códigos nacionales de los productos. Al subirlo, compararemos sus precios en 10 farmacias online."
+      description={`Un Excel o CSV con los códigos nacionales de los productos. Al subirlo, compararemos sus precios en ${TOTAL_FARMACIAS} farmacias online.`}
       maxWidth="lg"
       footer={<ModalAcciones onCancelar={() => onOpenChange(false)} textoPrincipal="Subir y comparar" textoEnviando="Subiendo…" enviando={guardando} form={`${id}-form`} />}
     >

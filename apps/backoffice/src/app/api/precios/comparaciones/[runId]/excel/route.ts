@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { auth, puedeUsarModulo } from '@/core/auth';
-import { FARMACIAS, excelComparacion, getPriceListRepository } from '@/core/precios';
+import { excelComparacion, farmaciasConsultadas, getPriceListRepository } from '@/core/precios';
 import { ymdMadrid } from '@/shared/lib/fechasMadrid';
 
 export const runtime = 'nodejs';
@@ -20,7 +20,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ runId: 
   if (!run || !lista) return NextResponse.json({ error: 'Esa comparación ya no existe.' }, { status: 404 });
 
   const filas = await repo.todosResultados(runId);
-  const buf = await excelComparacion(filas, FARMACIAS);
+  const buf = await excelComparacion(filas, farmaciasConsultadas(filas.flatMap((f) => Object.keys(f.porFarmacia ?? {}))));
   const archivo = `${lista.lista.nombre.replace(/[\\/:*?"<>|]+/g, ' ').trim()} – precios ${ymdMadrid(new Date(run.creadaEn)).split('-').reverse().join('-')}.xlsx`;
   return new NextResponse(new Uint8Array(buf), {
     headers: {

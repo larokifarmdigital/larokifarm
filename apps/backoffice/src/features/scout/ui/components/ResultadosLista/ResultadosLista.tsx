@@ -2,11 +2,9 @@ import Link from 'next/link';
 import { Chip } from '@/shared/components/atoms/Chip';
 import { NavIcon } from '@/shared/components/atoms/NavIcon';
 import { cn } from '@/shared/lib/cn';
-import { FARMACIAS, TIPO_PRODUCTO_LABEL, type FilaResultado } from '@/core/precios';
+import { NOMBRES_FARMACIA, TIPO_PRODUCTO_LABEL, type FilaResultado } from '@/core/precios';
 import { EUR } from '../../lib/precios';
 import { numero } from '../../lib/listas';
-
-const NOMBRE = Object.fromEntries(FARMACIAS.map((f) => [f.clave, f.nombre]));
 
 function hrefDetalle(f: FilaResultado, listaId: string, runId: string) {
   return f.checkId ? `/scout/historial/${f.checkId}?lista=${listaId}&run=${runId}` : null;
@@ -32,7 +30,7 @@ function Precio({ f }: { f: FilaResultado }) {
     return (
       <span className="inline-flex flex-col items-end">
         <span className="tabular-nums text-[var(--color-ink-2)]">{EUR.format(precio)}</span>
-        <span className="text-[12.5px] text-[var(--color-muted)]">{NOMBRE[farmacia] ?? farmacia}</span>
+        <span className="text-[12.5px] text-[var(--color-muted)]">{NOMBRES_FARMACIA[farmacia] ?? farmacia}</span>
         <span className="text-[12.5px] text-[var(--color-yellow-ink)]">Sin confirmar</span>
       </span>
     );
@@ -41,7 +39,7 @@ function Precio({ f }: { f: FilaResultado }) {
   return (
     <span className="inline-flex flex-col items-end">
       <span className="tabular-nums font-semibold text-[var(--color-ink)]">{EUR.format(f.mejorPrecio)}</span>
-      {f.mejorFarmacia && <span className="text-[12.5px] text-[var(--color-muted)]">{NOMBRE[f.mejorFarmacia] ?? f.mejorFarmacia}</span>}
+      {f.mejorFarmacia && <span className="text-[12.5px] text-[var(--color-muted)]">{NOMBRES_FARMACIA[f.mejorFarmacia] ?? f.mejorFarmacia}</span>}
     </span>
   );
 }

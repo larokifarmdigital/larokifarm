@@ -10,7 +10,7 @@ import { Select } from '@/shared/components/atoms/Select';
 import { ConfirmDialog } from '@/shared/components/molecules/ConfirmDialog';
 import { cn } from '@/shared/lib/cn';
 import { fechaFila } from '@/shared/lib/fechasMadrid';
-import { estimarSegundos, textoDuracion, type Ejecucion } from '@/core/precios/domain';
+import { TOTAL_FARMACIAS, estimarSegundos, textoDuracion, type Ejecucion } from '@/core/precios/domain';
 import { cancelarComparacionAction, compararListaAction, reanudarComparacionAction, type ResultadoLanzar } from '../../../actions/listasActions';
 import { cuando } from '../../lib/precios';
 import { ESTADO_EJECUCION_LABEL, ESTADO_EJECUCION_TONO, duracion, estadoVisible, numero, type EstadoVisible } from '../../lib/listas';
@@ -219,7 +219,7 @@ export function TarjetaComparacion({
             <p className="m-0">
               {recientes >= productos
                 ? `Ya tenemos precios de hoy para los ${numero(productos)} productos: la comparación será casi inmediata.`
-                : `Buscaremos ${numero(productos - recientes)} productos en 10 farmacias online${recientes > 0 ? ` (los otros ${numero(recientes)} ya tienen precio de las últimas 24 horas)` : ''}. Tardará ${textoDuracion(estimarSegundos(productos - recientes))}.`}
+                : `Buscaremos ${numero(productos - recientes)} productos en ${TOTAL_FARMACIAS} farmacias online${recientes > 0 ? ` (los otros ${numero(recientes)} ya tienen precio de las últimas 24 horas)` : ''}. Tardará ${textoDuracion(estimarSegundos(productos - recientes))}.`}
             </p>
             {acciones(comparar('Comparar lista'))}
           </>

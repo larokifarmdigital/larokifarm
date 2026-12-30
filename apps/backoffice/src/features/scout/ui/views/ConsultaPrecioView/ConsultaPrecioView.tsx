@@ -5,7 +5,7 @@ import { NavIcon } from '@/shared/components/atoms/NavIcon';
 import { ANCHO_PAGINA } from '@/shared/components/molecules/PageHeader';
 import { cn } from '@/shared/lib/cn';
 import { cuando } from '../../lib/precios';
-import { FARMACIAS, farmaciasPara, getPriceCheckRepository } from '@/core/precios';
+import { NOMBRES_FARMACIA, farmaciasConsultadas, farmaciasPara, getPriceCheckRepository } from '@/core/precios';
 import { AvisoReceta, TarjetaProducto } from '../../components/TarjetaProducto';
 import { TablaPrecios } from '../../components/TablaPrecios';
 import { ReportarIncidenciaBoton } from '../../components/ReportarIncidencia';
@@ -14,9 +14,9 @@ import { ReportarIncidenciaBoton } from '../../components/ReportarIncidencia';
 export async function ConsultaPrecioView({ id, volverA }: { id: string; volverA?: { href: string; texto: string } }) {
   const c = await getPriceCheckRepository().obtener(id);
   if (!c) notFound();
-  const nombres = Object.fromEntries(FARMACIAS.map((f) => [f.clave, f.nombre]));
-  // Las farmacias de entonces: las que tienen resultado y, si alguna no llegó a responder, también.
-  const claves = [...new Set([...farmaciasPara(c.producto.tipo).map((f) => f.clave), ...c.ofertas.map((o) => o.farmacia)])];
+  // Las farmacias de entonces: las añadidas después no deben salir como "Error".
+  const consultadas = farmaciasConsultadas(c.ofertas.map((o) => o.farmacia));
+  const claves = (consultadas.length ? consultadas : farmaciasPara(c.producto.tipo)).map((f) => f.clave);
   const ofertas = Object.fromEntries(c.ofertas.map((o) => [o.farmacia, o]));
   const sinRespuesta = (clave: string) => ({
     farmacia: clave,
@@ -45,7 +45,7 @@ export async function ConsultaPrecioView({ id, volverA }: { id: string; volverA?
           totalFarmacias={claves.length}
           terminado
           creadaEn={c.creadaEn}
-          nombresFarmacia={nombres}
+          nombresFarmacia={NOMBRES_FARMACIA}
           esTituloDePagina
           accion={
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -75,7 +75,7 @@ export async function ConsultaPrecioView({ id, volverA }: { id: string; volverA?
               Precios consultados {cuando(c.creadaEn)}. Pueden haber cambiado.
             </p>
             <TablaPrecios
-              filas={claves.map((k) => ({ clave: k, nombre: nombres[k] ?? k, oferta: ofertas[k] ?? sinRespuesta(k) }))}
+              filas={claves.map((k) => ({ clave: k, nombre: NOMBRES_FARMACIA[k] ?? k, oferta: ofertas[k] ?? sinRespuesta(k) }))}
               terminado
             />
           </section>

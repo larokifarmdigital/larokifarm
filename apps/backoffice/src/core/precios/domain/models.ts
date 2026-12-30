@@ -46,6 +46,9 @@ export interface Oferta {
   consultadoEn: string;
 }
 
+/** Cuántas farmacias se consultan (los componentes de cliente no pueden importar la lista). */
+export const TOTAL_FARMACIAS = 15;
+
 /** Farmacia online de la lista fija elegida por gestión. */
 export interface FarmaciaOnline {
   clave: string;

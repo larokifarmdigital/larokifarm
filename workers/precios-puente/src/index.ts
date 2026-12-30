@@ -1,7 +1,7 @@
 /**
  * Puente del comparador de precios.
  *
- * Algunas farmacias online (Farmavázquez, Farmacia Senante) están tras
+ * Algunas farmacias online (Farmavázquez) están tras
  * Cloudflare y responden 403 a las peticiones que salen de los servidores de
  * Vercel (centro de datos); desde aquí responden bien (comprobado 25-11-2026).
  * Farmacia Market, Tedín y Farmaciasdirect no dejan pasar a GitHub Actions
@@ -21,7 +21,6 @@ interface Env {
 const PERMITIDOS = [
   'farmavazquez.com',
   'farma-vazquez.com',
-  'farmaciasenante.com',
   'farmaciamarket.es',
   'tedin.com',
   'farmaciasdirect.es',

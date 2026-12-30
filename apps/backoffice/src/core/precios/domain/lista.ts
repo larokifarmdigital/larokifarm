@@ -168,7 +168,7 @@ export function ejecucionParada(e: Pick<Ejecucion, 'estado' | 'latidoEn' | 'empe
   return !ultimo || ahora - new Date(ultimo).getTime() > LATIDO_MAX_MS;
 }
 
-/** Segundos por producto que no se reutiliza (10 webs a 1 petición/s, ~3 peticiones por producto y web). */
+/** Segundos por producto que no se reutiliza (cada web a 1 petición/s, ~3 peticiones por producto y web). */
 const SEGUNDOS_POR_PRODUCTO = 3.5;
 
 /** Arranque fijo (abrir las webs, primer producto) además de lo que cuesta cada producto. */

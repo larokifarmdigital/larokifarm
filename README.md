@@ -65,7 +65,7 @@ Se entra en **[larokifarm.vercel.app](https://larokifarm.vercel.app)** con el co
 | 🏠 **Inicio** | Resumen de lo pendiente | Se abre al entrar. |
 | 🏪 **Mi web / Farmacias** | Editar la web de la farmacia: horario, servicios, fotos, preguntas, textos legales, idiomas… | Se edita y se guarda solo. Para que se vea en internet, pulsa **«Publicar cambios»** (azul). En 1–2 min la web se actualiza. |
 | 🧾 **Albaranes** | Compara el albarán del proveedor (PDF) con el pedido (Excel) y marca diferencias de unidades y precios | *Nueva conciliación* → sube los PDF y Excel → revisa lo que sale en rojo/amarillo. Todo queda en *Historial*. Usa inteligencia artificial (Gemini). |
-| 💶 **Precios** | Compara el precio de un producto en ~10 farmacias online | *Comparar precio*: escribe el código nacional (CN) o el nombre. *Listas*: sube un Excel con muchos productos y se comparan solos. |
+| 💶 **Precios** | Compara el precio de un producto en 15 farmacias online | *Comparar precio*: escribe el código nacional (CN) o el nombre. *Listas*: sube un Excel con muchos productos y se comparan solos. |
 | 📅 **Eventos** | Publica eventos (talleres, campañas…) en la ficha de Google Maps y en la web | Crea el evento, elige «Publicar ahora» o programa un día. Los fijos (cada año) se publican solos. |
 | ⚖️ **Legalidad proveedores** | Rellena el **Apéndice 12-2** (registro de legalidad de proveedores) | Ver el apartado siguiente. |
 | ✨ **Uso de IA** (solo administración) | Cuánto se gasta en inteligencia artificial por farmacia y límite mensual | Revisar una vez al mes. |

@@ -842,7 +842,7 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     `sin_codigo` (NO_CODE, «Sin confirmar» en la UI) y NUNCA cuenta como mejor
     precio.
   - Sin confirmar en resultados (30-12-2026): cuentan en la columna
-    «Farmacias» («2 de 10» + «2 sin confirmar», también en el Excel); sin
+    «Farmacias» («2 de 15» + «2 sin confirmar», también en el Excel); sin
     ningún verificado se enseña el más barato sin confirmar, marcado como tal
     (`mejorSinConfirmar`, nunca «mejor precio»). `conPrecio` sigue siendo solo
     verificados. Filtro `sin_confirmar` = sin verificado y con sin confirmar;
@@ -850,8 +850,8 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
   - En el proceso directo (Vercel) no se empiezan búsquedas por nombre
     pasados 240 s (`MAX_MS_NOMBRES`); en GitHub Actions no hay límite.
   - `ClienteWeb`: 1 petición NUEVA/s por web y hasta 4 abiertas (antes en
-    serie: una web lenta, Farmavázquez, frenaba todo). Piloto de 200: ~32
-    productos/min, 0 bloqueos → 2.500 ≈ 1 h 15 min.
+    serie: una web lenta, Farmavázquez, frenaba todo). Piloto de 200 (con 10
+    farmacias): ~32 productos/min, 0 bloqueos → 2.500 ≈ 1 h 15 min.
   - Flujo (rehecho 24-11-2026 tras probarlo el usuario): el modal hace
     "Subir y comparar" (guarda + lanza) y lleva a la lista, que muestra al
     momento "Comparando…" con barra (animada sin productos hechos) y se
@@ -880,15 +880,32 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     pack —, `interpretarBusqueda`), `identificarProducto` (CN/EAN nacional →
     CIMA o parafarmacia de Farmavázquez; nombre → candidatos CIMA +
     Farmavázquez; EAN de fabricante → se pide CN o nombre, nunca se adivina),
-    10 adaptadores en `infrastructure/farmacias/` (lista en su `index.ts`;
-    5 de la Fase 0 + Farma2go, Farmacia Market, Farmacia Senante, OKFarma y
-    Tedin, añadidas el 24-11-2026; descartadas y por qué en el mismo archivo)
+    15 adaptadores en `infrastructure/farmacias/` (lista y descartadas, con
+    motivo, en su `index.ts`; ver "Farmacias consultadas")
     con `ClienteWeb` (1 petición/s
     por web, cookies, retos anti-bot → "bloquea", lista blanca de dominios),
     `comprobarFicha` = LA regla (mismo CN/EAN en la ficha), precio de 1 unidad
     (`precioUnidad`: nunca `lowPrice` de un AggregateOffer), Nomenclátor
     (`nomenclator.ts`, CSV del Ministerio en memoria 12 h) para el precio
     oficial de los medicamentos con receta (no se buscan en webs).
+  - **Farmacias consultadas** (15 desde el 30-12-2026):
+    - Al cambiar el número, actualizar `TOTAL_FARMACIAS` (`domain/models.ts`;
+      los componentes de cliente no pueden importar la lista) y el README.
+    - GT, Torrent, Baricentro y Cuadrado salen de la fábrica `crearPrestaShop`
+      (`farmacias/prestashop.ts`): para otra PrestaShop 1.7 basta el dominio y
+      la URL de su buscador. farmaciatorrent.com NO es la Farmacia Torrents
+      del cliente.
+    - Farmacias VIVO (Magento) y Farmaferoles (WooCommerce; SKU "302339.9" =
+      CN con control; los lotes juntan dos CN y no valen por ninguno).
+    - Estas 6 van directas (sin puente) y solo se han probado desde una
+      conexión normal (30-12-2026): pendiente ver si responden desde Vercel y
+      GitHub Actions. Si alguna bloquea: `porPuente` en su `ClienteWeb` +
+      `PERMITIDOS` del worker.
+    - Retirada Farmacia Senante (bloquea a Vercel aun con el puente):
+      `RETIRADAS` conserva su nombre para lo antiguo. Farmaten, descartada
+      (Canarias: otros impuestos).
+    - Histórico y Excel usan `farmaciasConsultadas`: solo las farmacias que se
+      consultaron entonces (las nuevas no salen como "Error" en lo antiguo).
   - UI `features/scout`: `/scout` (ComparadorView: buscador → candidatos →
     TarjetaProducto + TablaPrecios; una server action por farmacia en
     paralelo, filas progresivas, orden y "Más barato" solo al terminar, un
@@ -897,7 +914,7 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     `/scout?cn=…&auto=1`, que se limpia con `history.replaceState`).
   - Cada farmacia se consulta con `POST /api/precios/[checkId]/[farmacia]`
     (ruta de API, no server action: las server actions de Next van en cola y
-    aquí hacen falta en paralelo). 4–13 s por búsqueda con 10 farmacias.
+    aquí hacen falta en paralelo). 4–13 s por búsqueda (medido con 10 farmacias).
   - **Identificar parafarmacia por CN** (25-11-2026,
     `infrastructure/farmacias/catalogoParafarmacia.ts`): desde Vercel el
     buscador de Farmavázquez NO responde (comprobado: «physiorelax» 0
@@ -909,22 +926,18 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
     código ahora mismo". Motivo en los logs de Vercel. Por nombre: Farmavázquez y, si falla
     o no encuentra nada, el buscador de OKFarma (`catalogoOkfarma`, Doofinder).
     **Worker puente** (25-11-2026, `workers/precios-puente`): `ClienteWeb`
-    recibe `porPuente` (dominios que bloquean a Vercel: Farmavázquez y
-    Senante) y, si existen `PRECIOS_PUENTE_URL` + `PRECIOS_PUENTE_CLAVE`, pide
-    cada salto por el Worker (POST /pedir, Bearer); cookies y redirecciones
-    las sigue el backoffice. Sin las variables, directo. El Worker fija
-    `[placement] region = "aws:eu-south-2"` (España) por los 403 de Senante,
-    pero NO lo resolvió (producción, 30-12-2026: 35/35 bloqueadas desde
-    Vercel; desde una conexión normal el mismo puente sí responde; causa
-    desconocida). Desde un Worker
+    recibe `porPuente` (dominios que bloquean a Vercel o a GitHub Actions)
+    y, si existen `PRECIOS_PUENTE_URL` + `PRECIOS_PUENTE_CLAVE`, pide cada
+    salto por el Worker (POST /pedir, Bearer); cookies y redirecciones las
+    sigue el backoffice. Sin las variables, directo. El Worker fija
+    `[placement] region = "aws:eu-south-2"` (España). Desde un Worker
     PromoFarma también carga (sin CN en la ficha), Druni/Sephora siguen 406/403.
     (23-12-2026) Van también por el puente Farmacia Market y Tedín (desde
     GitHub Actions cortaba la conexión / servía la portada sin el script de
     Doofinder; Doofinder sigue directo) y Farmaciasdirect. Las listas de más de
     50 productos corren en GitHub Actions (`.github/workflows/precios-lista.yml`),
     que necesita los secrets del repo `PRECIOS_PUENTE_URL` y
-    `PRECIOS_PUENTE_CLAVE`; sin ellos Senante y Farmavázquez dan 403
-    (Senante, bloqueada desde Vercel aun con el puente; ver arriba).
+    `PRECIOS_PUENTE_CLAVE`; sin ellos Farmavázquez da 403.
     **Farmaciasdirect**: desde el 22-12-2026 la API de Empathy ya no devuelve CN
     ni enlace, solo `externalIdProducto` (id de Shopify) y `nombre`. El
     adaptador busca en Empathy y pide a la Storefront API de Shopify (GET
@@ -1074,11 +1087,11 @@ Diferencias con el antiguo schema de Sanity (por si se consulta el histórico):
 <!-- auto:recent-commits:start -->
 ## Cambios recientes
 
-Actualizado automáticamente al hacer commit (2026-11-25T12:01:28Z).
+Actualizado automáticamente al hacer commit (2026-12-30T09:12:12Z).
 
-- `5e59cc0` 2026-11-25 — Fix(conciliador): ignore national codes the AI copies from another line
-- `1768864` 2026-11-25 — Feat(backoffice): screenshots in reconciliation reports and CN column in tables
-- `eb84344` 2026-11-25 — Feat(precios): report a problem with screenshots from price checks and lists
-- `525df84` 2026-11-25 — Feat(precios): Cloudflare Worker bridge for pharmacies that block Vercel
-- `8a36531` 2026-11-25 — Fix(backoffice): name search works when Farmavázquez blocks the server
+- `aafab21` 2026-12-30 — Feat(precios): show unconfirmed prices in list results, summary and filters
+- `e31ff90` 2026-12-30 — Feat(precios): find more products in lists and export price and link per pharmacy
+- `23106bc` 2026-12-23 — Fix(precios): retry checks with blocked or failed pharmacies in lists
+- `9aac989` 2026-12-23 — Fix(precios): route blocked pharmacies through the bridge in bulk lists
+- `f470427` 2026-12-17 — Feat(chamarro): redesigned reviews section, reviews page and navigation
 <!-- auto:recent-commits:end -->

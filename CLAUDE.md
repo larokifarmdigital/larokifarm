@@ -120,7 +120,7 @@ Qué recurso vive en qué cuenta y cómo se redeployan los sitios públicos.
 | `apps/chamarro/` | Vercel | `larokifarm-chamarro` | farmaciachamarro.es |
 | `widgets/cima-chat/` | Cloudflare Pages | **Cuenta empresa** (`larokifarmdigital@gmail.com`, account ID `b541c31a1626d80fb24641caa2ce9d15`) | `larokifarm-cima-chat` |
 | `workers/eventos-cron/` | Cloudflare Workers | **Cuenta empresa** | Desplegado (cada 15 min); secret `CRON_SECRET` = el del backoffice |
-| `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez, Senante, Farmacia Market, Tedín y Farmaciasdirect (bloquean a Vercel y a GitHub Actions). Sirve también al workflow `precios-lista.yml` (secrets del repo `PRECIOS_PUENTE_URL` y `PRECIOS_PUENTE_CLAVE`). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice. Ubicado en España (`placement` en `wrangler.toml`) por los 403 de Senante, sin éxito: el 30-12-2026 seguía bloqueada desde Vercel (35/35) aunque desde una conexión normal el puente responde; causa desconocida |
+| `workers/precios-puente/` | Cloudflare Workers | **Cuenta empresa** | `larokifarm-precios-puente`: el comparador pide por él a Farmavázquez, Farmacia Market, Tedín y Farmaciasdirect (bloquean a Vercel y a GitHub Actions). Sirve también al workflow `precios-lista.yml` (secrets del repo `PRECIOS_PUENTE_URL` y `PRECIOS_PUENTE_CLAVE`). Secreto `CLAVE` = `PRECIOS_PUENTE_CLAVE` del backoffice. Ubicado en España (`placement` en `wrangler.toml`) |
 
 ### Flujo de deploy al publicar
 

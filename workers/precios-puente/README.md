@@ -1,9 +1,9 @@
 # Puente del comparador de precios
 
 Cloudflare Worker (cuenta de empresa) por el que el backoffice pide a las
-farmacias online que bloquean a los servidores de Vercel. Farmavázquez y
-Farmacia Senante están tras Cloudflare y responden **403** a Vercel (centro de
-datos); desde un Worker responden bien (comprobado el 25-11-2026).
+farmacias online que bloquean a los servidores de Vercel. Farmavázquez
+está tras Cloudflare y responde **403** a Vercel (centro de datos); desde un
+Worker responde bien (comprobado el 25-11-2026).
 
 - `POST /pedir` con `Authorization: Bearer <CLAVE>` y `{ "url", "headers" }`.
 - Responde `{ status, location, setCookie, body }` de UNA petición (sin seguir
